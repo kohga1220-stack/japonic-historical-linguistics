@@ -1,0 +1,11 @@
+grambank_glottocode,grambank_name,Language_ID,phase1_match_type,status
+cent2126,Central Okinawan,Okinawa,descendant,第1フェーズ対応の採用
+ikem1234,Ikema-Irabu,Ikema,ancestor,第1フェーズ対応の採用 (候補1変種のみ)
+irab1238,Irabu-Jima,Irafu,exact,第1フェーズ対応の採用
+nucl1643,Japanese,Tokyo,ancestor,要確認: 本土46変種が nucl1643 に集約。標準語の記述が主と見て Tokyo を暫定代表とした
+ogam1239,Ogami,Hirara,relative,第1フェーズ対応の採用
+okin1246,Oki-No-Erabu,,none,leejaponic に該当変種なし: 語彙は全欠測 (?) の Grambank 単独タクソン GB_okin1246 として加える
+sout2954,Southern Amami-Oshima,Naze,relative,第1フェーズ対応の採用
+tara1319,Tarama-Minna,Tarama,exact,第1フェーズ対応の採用
+yaey1239,Yaeyama,Ishigaki,ancestor,要確認: 候補 Hateruma/Ishigaki/Taketomi のうち Ishigaki を暫定代表とした
+yona1241,Yonaguni,Yonaguni,exact,第1フェーズ対応の採用

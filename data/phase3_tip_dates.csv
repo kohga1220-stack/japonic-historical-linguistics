@@ -1,0 +1,3 @@
+Language_ID,lower_bp,upper_bp,basis,status
+OldJapanese,1200,1300,"上代日本語 (奈良時代 710-794 年前後の文献語) の時代区分による幅。基準年 = 西暦2000年 (BP=2000-西暦)",暫定: leejaponic の出典資料の年代は要文献確認 (Gemini)
+MiddleJapanese,400,1200,"中古〜中世日本語 (おおむね西暦800-1600年) の時代区分による広い幅",暫定: leejaponic の出典資料の年代は要文献確認 (Gemini)。確認後に幅を狭める

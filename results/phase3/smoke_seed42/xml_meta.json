@@ -1,0 +1,88 @@
+{
+  "datasets": {
+    "A": "expert cognates",
+    "B": "auto cognates lexstat@0.65",
+    "C": "expert cognates + 06c borrowing mask",
+    "3B": "C on Grambank-mapped taxa + Grambank binary"
+  },
+  "root_prior_uniform_bp": [
+    1300.0,
+    6000.0
+  ],
+  "tree_prior": "auto",
+  "bdsky_rho": 0.1,
+  "tip_dates": [
+    {
+      "Language_ID": "OldJapanese",
+      "lower_bp": 1200,
+      "upper_bp": 1300,
+      "basis": "上代日本語 (奈良時代 710-794 年前後の文献語) の時代区分による幅。基準年 = 西暦2000年 (BP=2000-西暦)",
+      "status": "暫定: leejaponic の出典資料の年代は要文献確認 (Gemini)"
+    },
+    {
+      "Language_ID": "MiddleJapanese",
+      "lower_bp": 400,
+      "upper_bp": 1200,
+      "basis": "中古〜中世日本語 (おおむね西暦800-1600年) の時代区分による広い幅",
+      "status": "暫定: leejaponic の出典資料の年代は要文献確認 (Gemini)。確認後に幅を狭める"
+    }
+  ],
+  "grambank": {
+    "n_features": 189,
+    "n_multistate_excluded": 6,
+    "n_missing_cells": 341,
+    "n_variable_features": 64
+  },
+  "matrices": {
+    "A": {
+      "n_taxa": 59,
+      "n_cols": 677,
+      "frac_present": 0.28448038454798086,
+      "frac_missing": 0.048469068422502065
+    },
+    "B": {
+      "n_taxa": 59,
+      "n_cols": 558,
+      "frac_present": 0.3447542676629609,
+      "frac_missing": 0.04683798068161108
+    },
+    "C": {
+      "n_taxa": 59,
+      "n_cols": 677,
+      "frac_present": 0.284154920762086,
+      "frac_missing": 0.04879453220839697
+    },
+    "3B_lex": {
+      "n_taxa": 10,
+      "n_cols": 446,
+      "frac_present": 0.3834080717488789,
+      "frac_missing": 0.134304932735426
+    },
+    "3B_gb": {
+      "n_taxa": 10,
+      "n_cols": 189,
+      "frac_present": 0.2402116402116402,
+      "frac_missing": 0.18042328042328043
+    }
+  },
+  "inputs": {
+    "auto_tsv": {
+      "path": "data/derived/autocog_runs100_seed42.tsv",
+      "col": "lexstat@0.65",
+      "sha256": "c23c5038d04aa09f632d2a7f2ebc782da0e4bb09ec549d7a6e38584bba00f720"
+    },
+    "mask_tsv": {
+      "path": "data/derived/phase3/smoke_seed42/borrowing_mask.tsv",
+      "sha256": "ab8ef200e77dd822a3051a63daa859f8e0d916af8baec3944b18541be5091ea9",
+      "n_masked": 13
+    },
+    "grambank_values_sha256": "b5ad64804fb092496c4447938a1a5143f502c95e0799833db97b064c13d22363"
+  },
+  "versions": {
+    "python": "3.13.18",
+    "lingpy": "2.6.14",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5"
+  },
+  "beast_target": "BEAST 2.7.x (BEAST.base) + Babel >= 0.4.0 for sdollo"
+}
