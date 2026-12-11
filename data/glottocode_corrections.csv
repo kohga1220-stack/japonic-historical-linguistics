@@ -1,0 +1,7 @@
+Language_ID,original_glottocode,corrected_glottocode,mapping_level,status,evidence
+Hokkaido,hokk1243,hokk1249,exact,corrected,"hokk1243 = Northeastern Hokkaido (Ainu dialect) in Glottolog; forms (te, çi, midzu, me) are Japanese; hokk1249 = Hokkaidō (dialect of nucl1643)"
+Kagoshima,nort2935,sats1241,exact,corrected,"nort2935 = Northern Amami-Oshima (Ryukyuan); forms (aoka, ake, çi, me) match Kyushu Japanese, unlike Naze; sats1241 = Kagoshima (Japonic) in Glottolog"
+Aichi,gifu1238,gifu1238,shared,unresolved,"Aichi and Gifu both mapped to gifu1238 (Gifu-Aichi). Glottolog also has owar1237 Owari / mika1255 Mikawa, but the survey location in Aichi is not documented in the CLDF; kept as shared code"
+Gifu,gifu1238,gifu1238,shared,unresolved,"see Aichi"
+MiddleJapanese,,,none,no_code,"No Middle Japanese languoid in Glottolog (checked glottolog-cldf languages.csv, Japonic subtree); historical stage, excluded from Grambank mapping"
+Nara,,kink1238,parent,parent_level,"No Nara-specific languoid in Glottolog Japonic subtree; mapped to parent dialect group kink1238 (Kinki) for hierarchical mapping only"
