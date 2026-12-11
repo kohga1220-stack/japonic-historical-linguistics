@@ -103,11 +103,11 @@ def main():
 
     def table(by):
         t = mm.pivot_table(index=by, columns="type", values="concept", aggfunc="size", fill_value=0)
-        t["total"] = t.sum(1)
+        t["total"] = t.sum(axis=1)
         return t.to_markdown()
 
     by_concept = (mm.groupby(["concept", "type"]).size().unstack(fill_value=0)
-                  .assign(total=lambda x: x.sum(1)).sort_values("total", ascending=False).head(15))
+                  .assign(total=lambda x: x.sum(axis=1)).sort_values("total", ascending=False).head(15))
     md = [f"# 不一致分析 ({col}, tag={args.tag})", "",
           f"- 同一概念内の語形ペア: {n_pairs:,} / 不一致: {len(mm):,} ({len(mm) / n_pairs:.2%})",
           "- Type A 過剰統合 / Type B 過小統合 / Type C 部分同源・複合語疑い (発見的判定、direction に元方向)", "",

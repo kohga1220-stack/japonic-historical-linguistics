@@ -1,0 +1,5 @@
+method,threshold,macro_bcubed_p,macro_bcubed_r,macro_bcubed_f1,micro_bcubed_p,micro_bcubed_r,micro_bcubed_f1,pair_p,pair_r,pair_f1,pair[mainland-mainland]_p,pair[mainland-mainland]_r,pair[mainland-mainland]_f1,pair[ryukyu-ryukyu]_p,pair[ryukyu-ryukyu]_r,pair[ryukyu-ryukyu]_f1,pair[mainland-ryukyu]_p,pair[mainland-ryukyu]_r,pair[mainland-ryukyu]_f1,macro_bcubed_f1[K1-2],n_concepts[K1-2],macro_bcubed_f1[K3-5],n_concepts[K3-5],macro_bcubed_f1[K6+],n_concepts[K6+]
+lexstat,0.6,0.9319,0.9323,0.9274,0.9318,0.9305,0.9312,0.9505,0.9444,0.9475,0.9791,0.9577,0.9683,0.8893,0.8592,0.874,0.8601,0.9054,0.8821,0.9675,106,0.8932,76,0.8684,28
+sca,0.5,0.9342,0.9194,0.9221,0.931,0.9141,0.9225,0.9477,0.92,0.9336,0.9724,0.9563,0.9642,0.906,0.801,0.8503,0.8578,0.8012,0.8285,0.9607,106,0.8906,76,0.8614,28
+edit-dist,0.8,0.899,0.9482,0.9136,0.8975,0.9442,0.9202,0.9079,0.947,0.927,0.9432,0.9738,0.9583,0.8498,0.8831,0.8661,0.7915,0.8563,0.8226,0.9556,106,0.8941,76,0.8077,28
+turchin,,0.9726,0.7469,0.8336,0.9702,0.7344,0.836,0.982,0.727,0.8355,0.9898,0.8152,0.894,0.9604,0.5424,0.6933,0.9344,0.4272,0.5863,0.8469,106,0.8161,76,0.8309,28
