@@ -46,14 +46,26 @@
   - ※smoke 基準（13 語形）との差（-2 語形）は、本番 `main_seed42`（`runs=10000` の `f5` 更新）に伴う上位 1% 境界の変動による。
   - 内訳（11 語形）: 琉球 8 語形（Hateruma 3, Naze 2, Okinawa 1, Taketomi 1, Yonaguni 1）、本土 3 語形（Hyogo 1, Kochi 1, Kyoto 1）。例: `Okinawa ʃina` (`93_sand`), `Naze akubi` (`3_toyawn`), `Kyoto/Kochi hai` (`148_ash`)。
 
-### 2.3 `08_prepare_beast2_xml.py`（Dataset A / B / C / 3B 二値マトリクス・XML 8 本）
+### 2.3 `08_prepare_beast2_xml.py`（Dataset A / B / C / 3B 二値マトリクス・XML 12 本、`cb324b4` 反映済）
 
-| XML (`results/phase3/main_seed42/xml/`) | タクソン数 | 語彙列数 | Grambank 列数 | 備考 |
-| :--- | ---: | ---: | ---: | :--- |
-| `stage3a_A_{sdollo,ctmc}.xml` | 59 | 677 | — | expert 全語形, BDSKY `rho=0.25` |
-| `stage3a_B_{sdollo,ctmc}.xml` | 59 | **659** | — | 本番 `lexstat@0.65`（smoke 558 列から expert 677 列へ大幅接近） |
-| `stage3a_C_{sdollo,ctmc}.xml` | 59 | 677 | — | **主解析**（A に 11 語形マスク適用）, BDSKY `rho=0.25` |
-| `stage3b_3B_{sdollo,ctmc}.xml` | **9** | 447 | 189 | 沖永良部語除外, Gernhard08 |
+`cb324b4` の新 `08` で本番再実行（`--bdsky-rho 0.25 --rho-sensitivity 0.1 0.3 --root-lower 1300 --root-upper 6000 --tag main_seed42`）した結果、**既存 8 本はすべて SHA256 バイト単位で完全一致（差分ゼロ）**、新規の rho 感度 XML 4 本を含む **全 12 本で XML パース・ID 重複ゼロ・`@参照` 切れゼロ** を確認済み。
+
+| XML (`results/phase3/main_seed42/xml/`) | タクソン数 | 語彙列 | Grambank 列 | 樹事前分布 | `rho` | tip date (BP) | 検証 |
+| :--- | ---: | ---: | ---: | :--- | :---: | :--- | :---: |
+| `stage3a_A_sdollo.xml` | 59 | 677 | — | BDSKY | 0.25 | OJ 1200–1300 / MJ 350–650 | OK (0 dup / 0 ref) |
+| `stage3a_A_ctmc.xml` | 59 | 677 | — | BDSKY | 0.25 | OJ 1200–1300 / MJ 350–650 | OK (0 dup / 0 ref) |
+| `stage3a_B_sdollo.xml` | 59 | 659 | — | BDSKY | 0.25 | OJ 1200–1300 / MJ 350–650 | OK (0 dup / 0 ref) |
+| `stage3a_B_ctmc.xml` | 59 | 659 | — | BDSKY | 0.25 | OJ 1200–1300 / MJ 350–650 | OK (0 dup / 0 ref) |
+| `stage3a_C_sdollo.xml` | 59 | 677 | — | BDSKY | 0.25 | OJ 1200–1300 / MJ 350–650 | OK (0 dup / 0 ref) |
+| `stage3a_C_ctmc.xml` | 59 | 677 | — | BDSKY | 0.25 | OJ 1200–1300 / MJ 350–650 | OK (0 dup / 0 ref) |
+| `stage3a_C_sdollo_rho0.1.xml` | 59 | 677 | — | BDSKY | **0.10** | OJ 1200–1300 / MJ 350–650 | OK (0 dup / 0 ref) |
+| `stage3a_C_ctmc_rho0.1.xml` | 59 | 677 | — | BDSKY | **0.10** | OJ 1200–1300 / MJ 350–650 | OK (0 dup / 0 ref) |
+| `stage3a_C_sdollo_rho0.3.xml` | 59 | 677 | — | BDSKY | **0.30** | OJ 1200–1300 / MJ 350–650 | OK (0 dup / 0 ref) |
+| `stage3a_C_ctmc_rho0.3.xml` | 59 | 677 | — | BDSKY | **0.30** | OJ 1200–1300 / MJ 350–650 | OK (0 dup / 0 ref) |
+| `stage3b_3B_sdollo.xml` | **9** | 447 | 189 | Gernhard08 | — | なし（沖永良部語除外） | OK (0 dup / 0 ref) |
+| `stage3b_3B_ctmc.xml` | **9** | 447 | 189 | Gernhard08 | — | なし（沖永良部語除外） | OK (0 dup / 0 ref) |
+
+- 全 12 本で `rootAge.distr = Uniform(1300, 6000) BP` を確認。本番 MCMC は未実行（Colab 事前確認待ち）。
 
 ---
 
@@ -106,9 +118,9 @@
 
 - **実行時間**: `06c` 約 1 秒、`08` 約 2 秒、`07` 本番（5 データセット）約 51 秒、`07` 層別（6 サブセット）23 秒。
 - **不要物削除・容量影響**: 層別用の一時行列（`matrix_*_{mainland,ryukyu}.tsv`）を削除済み。
-  - `results/phase3/main_seed42/`: **3.9 MB**（XML 8 本・Neighbor-Net 一式・マスク表）
+  - `results/phase3/main_seed42/`: **4.1 MB**（XML 12 本 [640 KB]・Neighbor-Net 一式・マスク表）
   - `data/derived/phase3/main_seed42/`（`.gitignore`）: **1.4 MB**
-  - 空き容量（`/`）: 開始前 `91,085,056 KB`（86.87 GiB）→ 終了後 `91,022,572 KB`（86.81 GiB、差分約 **-61 MiB**、R パッケージ `ape`/`phangorn` 導入含む）。原データ無改変。
+  - 空き容量（`/`）: 今回再実行前 `91,130,004 KB`（86.91 GiB）→ 終了後 `91,129,104 KB`（86.91 GiB、差分約 **-0.9 MiB**、rho 感度 XML 4 本約 240 KB 追加のみ）。原データ無改変、不要物削除済。
 
 ---
 
@@ -122,7 +134,7 @@
   - 所見: 実CSVの直接添付による再アノテーションが必要。ただし統計基準Cでの先行検証・Colab事前確認はブロックされない
 - Gemini確定仕様を反映: MiddleJapanese tip date 350–650 BP、BDSKY rho=0.25、Stage 3B から沖永良部語除外（9タクソン）、ルート Uniform(1300,6000) BP・OldJapanese 1200–1300 BP 維持
 - 06c（統計基準）: 11/11,363語形マスク（smoke 13語形から -2、runs=10000 の f5 更新に伴う境界差）
-- 08 本番（XML 8本）: 3A A/C 59taxa×677列、B 59taxa×659列、3B 9taxa×(447語彙+189 Grambank)
+- 08 本番（cb324b4 反映・XML 12本）: 既存8本はSHA256完全一致、新規rho感度4本（Dataset C×Dollo/CTMC×rho 0.1/0.3）追加、全12本パース・ID重複0・参照切れ0確認（本番MCMC未実行）
 - 07 Neighbor-Net 本番（phangorn 照合全一致）:
   - 全59変種: A Delta 0.3477 (Q 0.00751) / B 0.3531 (0.00730) / C 0.3475 (0.00748)
   - 層別: 本土49変種 A 0.3920 / C 0.3924（高網状性）、琉球10変種 A 0.2035 → C 0.1960（強樹状・マスクで改善）、3B語彙 0.1853 / 3B Grambank 0.4441
