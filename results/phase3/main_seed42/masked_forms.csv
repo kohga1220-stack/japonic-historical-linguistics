@@ -1,0 +1,12 @@
+Form_ID,Language_ID,Parameter_ID,Value,cogid,n_segments,decision,via,borrowing_status,note,borrowing_suspicion_score,n_strong_features,candidate_layer_tag,mask,reason
+Yonaguni-174_old-1,Yonaguni,174_old,Furumunu,271,8,,,,,0.8865294631629999,2,irregular_correspondence;auto_expert_disagreement,True,statistical
+Naze-24_lightening-1,Naze,24_lightening,çikjara,390,7,,,,,0.8802178759275415,2,irregular_correspondence;auto_expert_disagreement,True,statistical
+Hateruma-142_tosleep-1,Hateruma,142_tosleep,nuQFuɴ,169,6,,,,,0.8764223263459556,2,irregular_correspondence;auto_expert_disagreement,True,statistical
+Okinawa-93_sand-1,Okinawa,93_sand,ʃina,643,4,,,,,0.8739307443680104,2,ryukyu_form_close_to_mainland_set,True,statistical
+Hyogo-86_tongue-1,Hyogo,86_tongue,ʃita,616,4,,,,,0.8688048539690101,2,irregular_correspondence,True,statistical
+Kochi-148_ash-1,Kochi,148_ash,hai,180,3,,,,,0.8652888258179099,2,irregular_correspondence;auto_expert_disagreement,True,statistical
+Kyoto-148_ash-1,Kyoto,148_ash,hai,180,3,,,,,0.8652888258179099,2,irregular_correspondence;auto_expert_disagreement,True,statistical
+Naze-3_toyawn-1,Naze,3_toyawn,akubi,406,5,,,,,0.8613268408581618,2,ryukyu_form_close_to_mainland_set,True,statistical
+Hateruma-56_dry-1,Hateruma,56_dry,karuguɴ,511,7,,,,,0.8595618320288299,2,irregular_correspondence;auto_expert_disagreement,True,statistical
+Hateruma-160_intestines-1,Hateruma,160_intestines,bata,231,4,,,,,0.8520579414088723,2,irregular_correspondence,True,statistical
+Taketomi-160_intestines-1,Taketomi,160_intestines,bata,231,4,,,,,0.8520579414088723,2,irregular_correspondence,True,statistical

@@ -1,0 +1,9 @@
+xml,stage,dataset,model,n_taxa,n_sites_lex,n_tipdated,tree_prior,bytes,sha256,n_sites_grambank
+stage3a_A_sdollo.xml,3A,A,sdollo,59,677,2,bdsky,60041,d97ae16ca19c6218643707d667079214518cc729240663e56dcd2f9026a95303,
+stage3a_A_ctmc.xml,3A,A,ctmc,59,677,2,bdsky,60428,5b9cf8961d9429fcb739385bfd73c20a920380f52b05261bd1da0c8dbfadf4b2,
+stage3a_B_sdollo.xml,3A,B,sdollo,59,659,2,bdsky,58979,d28b94fb2c5235bd21eb9094ca2740dfe51c515ee4aac3978bff4af2f23d1838,
+stage3a_B_ctmc.xml,3A,B,ctmc,59,659,2,bdsky,59366,84ea736610b06156e31381d7e0ab7f9b26d8b22c07ee7d77271cd04461226542,
+stage3a_C_sdollo.xml,3A,C,sdollo,59,677,2,bdsky,60041,b65dc3ce0c5858c6feb5e2b8ceea32d49456cc1916cef03a30894abd2825acec,
+stage3a_C_ctmc.xml,3A,C,ctmc,59,677,2,bdsky,60428,f3e6d5d480b5345cf0c08e420ec85a1a6d5a6396b3ec75006422af780d8dd6cf,
+stage3b_3B_sdollo.xml,3B,3B,sdollo,9,447,0,gernhard08,19198,bcd6c1921e5b5356f799d68a65d496c7445c65b61e37026a48e375006879a3e8,189.0
+stage3b_3B_ctmc.xml,3B,3B,ctmc,9,447,0,gernhard08,19535,4b1090a389c437cdd4335db4562f70203e01d93a467755d5542d9f3fce34c214,189.0
