@@ -1,0 +1,5 @@
+# 取得データ本体はリポジトリに含めない
+data/leejaponic/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
