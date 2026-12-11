@@ -10,28 +10,38 @@
     6000.0
   ],
   "tree_prior": "auto",
-  "bdsky_rho": 0.1,
+  "bdsky_rho": 0.25,
+  "rho_sensitivity": [
+    0.1,
+    0.3
+  ],
   "tip_dates": [
     {
       "Language_ID": "OldJapanese",
       "lower_bp": 1200,
       "upper_bp": 1300,
       "basis": "上代日本語 (奈良時代 710-794 年前後の文献語) の時代区分による幅。基準年 = 西暦2000年 (BP=2000-西暦)",
-      "status": "暫定: leejaponic の出典資料の年代は要文献確認 (Gemini)"
+      "status": "確定 (Gemini 検証, 2026-12): 1200-1300 BP 維持。Source = Jodaigojiten1967;YasumotoHonda1978 (時代別国語大辞典 上代編 ほか)"
     },
     {
       "Language_ID": "MiddleJapanese",
-      "lower_bp": 400,
-      "upper_bp": 1200,
-      "basis": "中古〜中世日本語 (おおむね西暦800-1600年) の時代区分による広い幅",
-      "status": "暫定: leejaponic の出典資料の年代は要文献確認 (Gemini)。確認後に幅を狭める"
+      "lower_bp": 350,
+      "upper_bp": 650,
+      "basis": "leejaponic forms.csv の MiddleJapanese 208 語形の Source は全て Muromachijidaigo2001 (時代別国語大辞典 室町時代編, 三省堂 2001)。室町期 (おおむね西暦1336-1573年) を中心に西暦1350-1650年 = 650-350 BP。基準年 = 西暦2000年",
+      "status": "確定 (Gemini 検証, 2026-12): 350-650 BP。平安期資料が混在する場合でも上限は 800 BP まで。sources.bib 上は平安期資料の混在なし"
     }
   ],
   "grambank": {
     "n_features": 189,
     "n_multistate_excluded": 6,
-    "n_missing_cells": 341,
-    "n_variable_features": 64
+    "n_missing_cells": 308,
+    "n_variable_features": 63,
+    "excluded": [
+      {
+        "grambank_glottocode": "okin1246",
+        "grambank_name": "Oki-No-Erabu"
+      }
+    ]
   },
   "matrices": {
     "A": {
@@ -53,16 +63,16 @@
       "frac_missing": 0.04879453220839697
     },
     "3B_lex": {
-      "n_taxa": 10,
+      "n_taxa": 9,
       "n_cols": 446,
-      "frac_present": 0.3834080717488789,
-      "frac_missing": 0.134304932735426
+      "frac_present": 0.4260089686098655,
+      "frac_missing": 0.03811659192825112
     },
     "3B_gb": {
-      "n_taxa": 10,
+      "n_taxa": 9,
       "n_cols": 189,
-      "frac_present": 0.2402116402116402,
-      "frac_missing": 0.18042328042328043
+      "frac_present": 0.24162257495590828,
+      "frac_missing": 0.18106995884773663
     }
   },
   "inputs": {

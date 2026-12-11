@@ -166,7 +166,7 @@ Kanagawa=0,
 Kochi=0,
 Kumamoto=0,
 Kyoto=0,
-MiddleJapanese=800,
+MiddleJapanese=500,
 Mie=0,
 Miyagi=0,
 Miyazaki=0,
@@ -219,7 +219,7 @@ Yonaguni=0
     <distribution id="posterior" spec="beast.base.inference.CompoundDistribution">
         <distribution id="prior" spec="beast.base.inference.CompoundDistribution">
             <distribution id="BirthDeath" spec="bdsky.evolution.speciation.BirthDeathSkylineModel" tree="@Tree" conditionOnRoot="true" birthRate="@BDSKY.birthRate" deathRate="@BDSKY.deathRate" samplingRate="@BDSKY.samplingRate">
-                <parameter id="BDSKY.rho" spec="parameter.RealParameter" estimate="false" lower="0.0" upper="1.0" name="rho">0.1</parameter>
+                <parameter id="BDSKY.rho" spec="parameter.RealParameter" estimate="false" lower="0.0" upper="1.0" name="rho">0.25</parameter>
             </distribution>
             <prior id="BDSKYBirthRatePrior" name="distribution" x="@BDSKY.birthRate"><LogNormal id="BDSKYBirthRatePrior.distr" name="distr" meanInRealSpace="false"><parameter id="BDSKYBirthRatePrior.distr.M" spec="parameter.RealParameter" estimate="false" name="M">-6.9</parameter><parameter id="BDSKYBirthRatePrior.distr.S" spec="parameter.RealParameter" estimate="false" name="S">2.0</parameter></LogNormal></prior>
             <prior id="BDSKYDeathRatePrior" name="distribution" x="@BDSKY.deathRate"><LogNormal id="BDSKYDeathRatePrior.distr" name="distr" meanInRealSpace="false"><parameter id="BDSKYDeathRatePrior.distr.M" spec="parameter.RealParameter" estimate="false" name="M">-6.9</parameter><parameter id="BDSKYDeathRatePrior.distr.S" spec="parameter.RealParameter" estimate="false" name="S">2.0</parameter></LogNormal></prior>
@@ -234,7 +234,7 @@ Yonaguni=0
             </distribution>
             <distribution id="tipDate.MiddleJapanese.prior" spec="beast.base.evolution.tree.MRCAPrior" tree="@Tree" tipsonly="true">
                 <taxonset id="tipSet.MiddleJapanese" spec="TaxonSet"><taxon idref="MiddleJapanese"/></taxonset>
-                <Uniform id="tipDate.MiddleJapanese.distr" name="distr" lower="400" upper="1200"/>
+                <Uniform id="tipDate.MiddleJapanese.distr" name="distr" lower="350" upper="650"/>
             </distribution>
             <prior id="GammaShapePrior.lex" name="distribution" x="@gammaShape.lex"><Exponential id="GammaShapePrior.lex.distr" name="distr"><parameter id="GammaShapePrior.lex.distr.mean" spec="parameter.RealParameter" estimate="false" name="mean">1.0</parameter></Exponential></prior>
             <prior id="ucldMeanPrior" name="distribution" x="@ucldMean"><LogNormal id="ucldMeanPrior.distr" name="distr" meanInRealSpace="false"><parameter id="ucldMeanPrior.distr.M" spec="parameter.RealParameter" estimate="false" name="M">-9.21</parameter><parameter id="ucldMeanPrior.distr.S" spec="parameter.RealParameter" estimate="false" name="S">2.0</parameter></LogNormal></prior>

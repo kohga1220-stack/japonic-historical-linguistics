@@ -1,8 +1,8 @@
 {
   "name": "stage3b_3B_ctmc",
   "chains": [
-    "stage3b_3B_ctmc_s42",
-    "stage3b_3B_ctmc_s43"
+    "s42",
+    "s43"
   ],
   "burnin": 0.1,
   "n_samples_per_chain": [
@@ -13,14 +13,14 @@
     181,
     181
   ],
-  "min_ess": 8.318111815031502,
-  "min_ess_parameter": "ucldStdev",
-  "max_clade_diff": 0.3425414364640884,
-  "asdsf_ge_0.1": 0.1414845063656017,
-  "n_clades_compared": 34,
-  "mcc_source_index": 18,
-  "mcc_log_clade_credibility": -3.652855946557333,
-  "root_height_median": 2098.4685523871676,
+  "min_ess": 14.134112062347416,
+  "min_ess_parameter": "freqParam.lex.2",
+  "max_clade_diff": 0.049723756906077346,
+  "asdsf_ge_0.1": 0.019889502762430934,
+  "n_clades_compared": 19,
+  "mcc_source_index": 5,
+  "mcc_log_clade_credibility": -1.5964156570470027,
+  "root_height_median": 2007.1309577812324,
   "rf": [
     {
       "reference": "nj_phase1",

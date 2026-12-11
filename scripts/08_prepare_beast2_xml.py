@@ -4,8 +4,9 @@
   A : 専門家同源判定 (leejaponic cognates.csv) の全語形
   B : 自動同源判定 (第1フェーズ 02 の --auto-tsv / --auto-col、既定 lexstat@0.65 runs=10000)
   C : A から 06c の借用マスク (mask=True) の語形を欠測化したもの
-  3B: C を Grambank 日琉語族 10 変種に対応するタクソン (data/phase3_grambank_tip_map.csv) に絞り、
-      Grambank 二値特徴の分割を加えた結合解析 (樹と時計は共有)
+  3B: C を Grambank 日琉語族変種に対応するタクソン (data/phase3_grambank_tip_map.csv の stage3b=yes、9 変種) に絞り、
+      Grambank 二値特徴の分割を加えた結合解析 (樹と時計は共有)。沖永良部 (okin1246) は leejaponic に対応変種が無く
+      語彙が全欠測となるため除外 (確定仕様。rogue taxon 化の防止)。代表変種 Japanese→Tokyo、Yaeyama→Ishigaki
 
 モデル
   sdollo : Stochastic Dollo (主解析)。Babel パッケージの ALSTreeLikelihood + AnyTipObservationProcess
@@ -16,7 +17,10 @@
   共通   : UCLD (UCRelaxedClockModel, rateCategories 方式)、Birth-death
            (tip date あり = BDSKY BirthDeathSkylineModel 1区間 / なし = BirthDeathGernhard08Model。
             Gernhard08 は年代付き tip を扱えないと BEAST 自身が警告するため)、
-           歴史変種の tip date (data/phase3_tip_dates.csv の幅で一様事前分布 + TipDatesRandomWalker)、
+           BDSKY の現代変種抽出率 rho は固定 (既定 0.25、確定仕様)。--rho-sensitivity の値で Dataset C の
+            感度比較用 XML (<name>_rho<値>.xml) を追加生成 (既定 0.1 0.3)、
+           歴史変種の tip date (data/phase3_tip_dates.csv の幅で一様事前分布 + TipDatesRandomWalker。
+            確定値 OldJapanese 1200–1300 BP、MiddleJapanese 350–650 BP)、
            ルート年代 = 一様分布 [--root-lower, --root-upper] 年 BP (既定 1300–6000、広い事前分布)
   MCMC   : chainLength="$(chainLength=20000000)"、logEvery="$(logEvery=10000)"。
            smoke では beast -D chainLength=...,logEvery=... で上書きする (XML 本体は本番と同一)
@@ -44,12 +48,11 @@ NAMESPACE = ("beast.pkgmgmt:beast.base.core:beast.base.inference:beast.base.evol
              "beast.base.evolution.tree.coalescent:beast.base.inference.util:beast.evolution.nuc:"
              "beast.base.evolution.operator:beast.base.inference.operator:beast.base.evolution.sitemodel:"
              "beast.base.evolution.substitutionmodel:beast.base.evolution.likelihood")
-GB_ONLY_PREFIX = "GB_"
 
 
 # ---------------------------------------------------------------- データ
 def grambank_matrix(tip_map: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
-    """Grambank 10 変種 × 二値特徴。多値特徴 (コード数 > 2) は除外、'?' は欠測、全欠測特徴は除外。"""
+    """Grambank 変種 (tip_map の行) × 二値特徴。多値特徴 (コード数 > 2) は除外、'?' は欠測、全欠測特徴は除外。"""
     v = pd.read_csv(GRAMBANK / "values.csv", dtype=str, keep_default_na=False,
                     usecols=["Language_ID", "Parameter_ID", "Value"])
     codes = pd.read_csv(GRAMBANK / "codes.csv", dtype=str, keep_default_na=False)
@@ -61,8 +64,10 @@ def grambank_matrix(tip_map: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     W = W.fillna("?").replace({"": "?"})
     W = W.loc[:, (W != "?").any(axis=0)]
     W = W[sorted(W.columns)]
-    taxon = {r.grambank_glottocode: (r.Language_ID if isinstance(r.Language_ID, str) and r.Language_ID
-                                     else GB_ONLY_PREFIX + r.grambank_glottocode) for r in tip_map.itertuples()}
+    if (tip_map.Language_ID == "").any():
+        raise ValueError("Stage 3B に leejaponic 対応の無い Grambank 変種が残っている: "
+                         + ", ".join(tip_map.grambank_glottocode[tip_map.Language_ID == ""]))
+    taxon = dict(zip(tip_map.grambank_glottocode, tip_map.Language_ID))
     W.index = [taxon[g] for g in W.index]
     info = {"n_features": int(W.shape[1]), "n_multistate_excluded": int((n_codes > 2).sum()),
             "n_missing_cells": int((W == "?").sum().sum()),
@@ -199,7 +204,7 @@ def tree_prior_xml(kind: str, rho: float) -> tuple[str, list[str], list[str], li
 
 def build_xml(name: str, taxa: list[str], data_blocks: str, parts: list[tuple], model: str,
               tip_dates: pd.DataFrame, root_lower: float, root_upper: float,
-              tree_prior: str = "auto", rho: float = 0.1) -> str:
+              tree_prior: str = "auto", rho: float = 0.25) -> str:
     n = len(taxa)
     td = tip_dates[tip_dates.Language_ID.isin(taxa)]
     if tree_prior == "auto":
@@ -355,8 +360,10 @@ def main():
     ap.add_argument("--root-upper", type=float, default=6000.0)
     ap.add_argument("--tree-prior", choices=["auto", "bdsky", "gernhard08"], default="auto",
                     help="auto: tip date を含む解析は bdsky、含まない解析 (3B) は gernhard08")
-    ap.add_argument("--bdsky-rho", type=float, default=0.1,
-                    help="現代変種の抽出率 rho (固定値、暫定。感度確認の対象)")
+    ap.add_argument("--bdsky-rho", type=float, default=0.25,
+                    help="現代変種の抽出率 rho (固定値。確定仕様 0.25)")
+    ap.add_argument("--rho-sensitivity", type=float, nargs="*", default=[0.1, 0.3],
+                    help="感度比較用に Dataset C (tip date あり、bdsky) の XML を追加生成する rho の値。空で無効")
     ap.add_argument("--tag", default="main_seed42")
     args = ap.parse_args()
 
@@ -390,12 +397,11 @@ def main():
         inputs["mask_tsv"] = {"path": rel(mask_tsv), "sha256": sha256(mask_tsv), "n_masked": len(masked)}
     gb_info = {}
     if "3B" in args.datasets:
-        gb_taxa_lex = [t for t in tip_map.Language_ID if t]
-        Mlex, meta_all["3B_lex"] = presence_matrix(df, "cogid", gb_taxa_lex, masked)
-        G, gb_info = grambank_matrix(tip_map)
-        gb_only = [t for t in G.index if t.startswith(GB_ONLY_PREFIX)]
-        for t in gb_only:  # 語彙データの無い Grambank 単独タクソン
-            Mlex.loc[t] = "?"
+        excluded = tip_map[tip_map.stage3b != "yes"]
+        tip3b = tip_map[tip_map.stage3b == "yes"].reset_index(drop=True)
+        G, gb_info = grambank_matrix(tip3b)
+        gb_info["excluded"] = excluded[["grambank_glottocode", "grambank_name"]].to_dict("records")
+        Mlex, meta_all["3B_lex"] = presence_matrix(df, "cogid", list(G.index), masked)
         Mlex = Mlex.loc[list(G.index)]
         mats["3B_lex"], mats["3B_gb"] = Mlex, G
         inputs["grambank_values_sha256"] = sha256(GRAMBANK / "values.csv")
@@ -403,39 +409,43 @@ def main():
     for k, M in mats.items():
         write_matrix(M, out_der / f"matrix_{k}.tsv")
 
+    jobs = [(ds, model, args.bdsky_rho, "") for ds in args.datasets for model in args.models]
+    if "C" in args.datasets and args.tree_prior != "gernhard08":  # rho 感度比較 (Dataset C のみ)
+        jobs += [("C", model, r, f"_rho{r:g}") for r in args.rho_sensitivity if r != args.bdsky_rho
+                 for model in args.models]
     rows = []
-    for ds in args.datasets:
-        for model in args.models:
-            name = f"{'stage3b' if ds == '3B' else 'stage3a'}_{ds}_{model}"
-            if ds == "3B":
-                Mlex, G = mats["3B_lex"], mats["3B_gb"]
-                tx = list(G.index)
-                lex_extra, lex_prefix = ("", "")
-                if model == "ctmc":
-                    lex_extra, lex_prefix = (' ascertained="true" excludefrom="0" excludeto="1"', "0")
-                blocks = (seq_block("lex", Mlex, "integer" if model == "sdollo" else "binary", lex_extra, lex_prefix)
-                          + seq_block("grambank", G, "binary"))
-                parts = [("lex", lexical_likelihood(model, "lex")), ("grambank", grambank_likelihood("grambank"))]
-                n_sites = {"lex": Mlex.shape[1], "grambank": G.shape[1]}
+    for ds, model, rho, suffix in jobs:
+        name = f"{'stage3b' if ds == '3B' else 'stage3a'}_{ds}_{model}{suffix}"
+        if ds == "3B":
+            Mlex, G = mats["3B_lex"], mats["3B_gb"]
+            tx = list(G.index)
+            lex_extra, lex_prefix = ("", "")
+            if model == "ctmc":
+                lex_extra, lex_prefix = (' ascertained="true" excludefrom="0" excludeto="1"', "0")
+            blocks = (seq_block("lex", Mlex, "integer" if model == "sdollo" else "binary", lex_extra, lex_prefix)
+                      + seq_block("grambank", G, "binary"))
+            parts = [("lex", lexical_likelihood(model, "lex")), ("grambank", grambank_likelihood("grambank"))]
+            n_sites = {"lex": Mlex.shape[1], "grambank": G.shape[1]}
+        else:
+            M = mats[ds]
+            tx = list(M.index)
+            if model == "sdollo":
+                blocks = seq_block("lex", M, "integer")
             else:
-                M = mats[ds]
-                tx = list(M.index)
-                if model == "sdollo":
-                    blocks = seq_block("lex", M, "integer")
-                else:
-                    blocks = seq_block("lex", M, "binary", ' ascertained="true" excludefrom="0" excludeto="1"', "0")
-                parts = [("lex", lexical_likelihood(model, "lex"))]
-                n_sites = {"lex": M.shape[1]}
-            xml = build_xml(name, tx, blocks, parts, model, tip_dates, args.root_lower, args.root_upper,
-                            args.tree_prior, args.bdsky_rho)
-            tp = args.tree_prior if args.tree_prior != "auto" else (
-                "bdsky" if tip_dates.Language_ID.isin(tx).any() else "gernhard08")
-            p = out_xml / f"{name}.xml"
-            p.write_text(xml, encoding="utf-8")
-            rows.append({"xml": p.name, "stage": "3B" if ds == "3B" else "3A", "dataset": ds, "model": model,
-                         "n_taxa": len(tx), **{f"n_sites_{k}": v for k, v in n_sites.items()},
-                         "n_tipdated": int(tip_dates.Language_ID.isin(tx).sum()), "tree_prior": tp, "bytes": p.stat().st_size,
-                         "sha256": sha256(p)})
+                blocks = seq_block("lex", M, "binary", ' ascertained="true" excludefrom="0" excludeto="1"', "0")
+            parts = [("lex", lexical_likelihood(model, "lex"))]
+            n_sites = {"lex": M.shape[1]}
+        xml = build_xml(name, tx, blocks, parts, model, tip_dates, args.root_lower, args.root_upper,
+                        args.tree_prior, rho)
+        tp = args.tree_prior if args.tree_prior != "auto" else (
+            "bdsky" if tip_dates.Language_ID.isin(tx).any() else "gernhard08")
+        p = out_xml / f"{name}.xml"
+        p.write_text(xml, encoding="utf-8")
+        rows.append({"xml": p.name, "stage": "3B" if ds == "3B" else "3A", "dataset": ds, "model": model,
+                     "n_taxa": len(tx), **{f"n_sites_{k}": v for k, v in n_sites.items()},
+                     "n_tipdated": int(tip_dates.Language_ID.isin(tx).sum()), "tree_prior": tp,
+                     "bdsky_rho": rho if tp == "bdsky" else None, "bytes": p.stat().st_size,
+                     "sha256": sha256(p)})
     summ = pd.DataFrame(rows)
     summ.to_csv(out_res / "xml_summary.csv", index=False)
 
@@ -446,11 +456,11 @@ def main():
         "datasets": {"A": "expert cognates", "B": f"auto cognates {args.auto_col}",
                      "C": "expert cognates + 06c borrowing mask", "3B": "C on Grambank-mapped taxa + Grambank binary"},
         "root_prior_uniform_bp": [args.root_lower, args.root_upper], "tree_prior": args.tree_prior,
-        "bdsky_rho": args.bdsky_rho, "tip_dates": tip_dates.to_dict("records"),
+        "bdsky_rho": args.bdsky_rho, "rho_sensitivity": args.rho_sensitivity, "tip_dates": tip_dates.to_dict("records"),
         "grambank": gb_info, "matrices": mstats, "inputs": inputs, "versions": versions(),
         "beast_target": "BEAST 2.7.x (BEAST.base) + Babel >= 0.4.0 for sdollo",
     })
-    print(summ[["xml", "n_taxa", *[c for c in summ.columns if c.startswith("n_sites")]]].to_string(index=False))
+    print(summ[["xml", "n_taxa", *[c for c in summ.columns if c.startswith("n_sites")], "tree_prior", "bdsky_rho"]].to_string(index=False))
 
 
 if __name__ == "__main__":
