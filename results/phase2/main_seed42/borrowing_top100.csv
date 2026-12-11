@@ -1,0 +1,101 @@
+rank,ID,Language_ID,region,Parameter_ID,Value,Segments,cogid,autocog,f1_corr_irregularity,f2_cross_region_similarity,f3_own_region_rarity,f4_cogset_other_region_share,f5_expert_auto_disagreement,f1_n_sites,n_features_used,borrowing_suspicion_score,candidate_layer_tag
+1,Chiba-133_at-2,Chiba,mainland,133_at,ɴ,ɴ,131,1030,,1.0,1.0,1.0,0.7959,,4,0.9749,mainland_form_close_to_ryukyu_set;auto_expert_disagreement
+2,MiddleJapanese-176_stickwood-1,MiddleJapanese,mainland,176_stickwood,bau,b a u,281,2362,0.6667,1.0,0.9792,0.6667,0.8621,3.0,5,0.925,irregular_correspondence;auto_expert_disagreement;historical_variety
+3,Irafu-176_stickwood-1,Irafu,ryukyu,176_stickwood,boː,b oː,280,2373,0.5,1.0,0.5556,0.92,0.9615,2.0,5,0.9214,ryukyu_form_close_to_mainland_set;auto_expert_disagreement
+4,Ikema-133_at-2,Ikema,ryukyu,133_at,ɴ,ɴ,131,1030,,1.0,0.625,0.25,0.7959,,4,0.9206,auto_expert_disagreement
+5,Hirara-133_at-2,Hirara,ryukyu,133_at,ɴ,ɴ,131,1030,,1.0,0.625,0.25,0.7959,,4,0.9206,auto_expert_disagreement
+6,Tarama-133_at-2,Tarama,ryukyu,133_at,ɴ,ɴ,131,1030,,1.0,0.625,0.25,0.7959,,4,0.9206,auto_expert_disagreement
+7,Irafu-133_at-2,Irafu,ryukyu,133_at,ɴ,ɴ,131,1030,,1.0,0.625,0.25,0.7959,,4,0.9206,auto_expert_disagreement
+8,Hiroshima-178_dust-1,Hiroshima,mainland,178_dust,gomi,g o m i,291,2440,0.6667,1.0,0.9167,0.4286,0.7419,3.0,5,0.9178,irregular_correspondence;auto_expert_disagreement
+9,Ikema-24_lightening-1,Ikema,ryukyu,24_lightening,ɴnabikai,ɴ n a b i k a i,390,3474,,0.875,0.5556,0.9245,0.1134,,4,0.911,ryukyu_form_close_to_mainland_set;auto_expert_disagreement
+10,Naze-176_stickwood-1,Naze,ryukyu,176_stickwood,boː,b oː,280,2362,1.0,1.0,0.5556,0.92,0.0476,1.0,5,0.9008,ryukyu_form_close_to_mainland_set;irregular_correspondence
+11,Ishigaki-176_stickwood-1,Ishigaki,ryukyu,176_stickwood,boː,b oː,280,2362,1.0,1.0,0.5556,0.92,0.0476,1.0,5,0.9008,ryukyu_form_close_to_mainland_set;irregular_correspondence
+12,OldJapanese-94_tosit-1,OldJapanese,mainland,94_tosit,wiru,w i r u,654,5509,,0.6,1.0,1.0,0.9524,,4,0.8996,auto_expert_disagreement;historical_variety
+13,Miyazaki-127_tohit-1,Miyazaki,mainland,127_tohit,kurasuru,k u r a s u r u,111,823,0.75,0.75,1.0,1.0,0.1429,8.0,5,0.8993,irregular_correspondence;auto_expert_disagreement
+14,Kagoshima-150_tovomit-1,Kagoshima,mainland,150_tovomit,aguQ,a g u ʔ,191,1588,,0.6,1.0,1.0,0.931,,4,0.8988,auto_expert_disagreement
+15,Yonaguni-6_new-1,Yonaguni,ryukyu,6_new,atarasaɴ,a t a r a s a ɴ,533,4765,0.8,0.75,1.0,1.0,0.1059,5.0,5,0.896,irregular_correspondence;auto_expert_disagreement
+16,Tarama-178_dust-1,Tarama,ryukyu,178_dust,gomi,g o m i,291,2440,0.3333,1.0,0.7778,0.7143,0.7419,3.0,5,0.8954,ryukyu_form_close_to_mainland_set;auto_expert_disagreement
+17,OldJapanese-15_that-1,OldJapanese,mainland,15_that,kare,k a r e,189,1810,0.3333,0.75,1.0,1.0,0.8,3.0,5,0.8941,auto_expert_disagreement;historical_variety
+18,Okinawa-176_stickwood-1,Okinawa,ryukyu,176_stickwood,boː,b oː,280,2362,,1.0,0.5556,0.92,0.0476,,4,0.8938,ryukyu_form_close_to_mainland_set
+19,Hachijyo-64_toeat-1,Hachijyo,mainland,64_toeat,kamu,k a m u,548,4537,,0.6667,1.0,1.0,0.2,,4,0.893,auto_expert_disagreement
+20,Naze-64_toeat-1,Naze,ryukyu,64_toeat,kamjuɴ,k a m j u ɴ,548,4537,,0.6667,1.0,1.0,0.2,,4,0.893,auto_expert_disagreement
+21,Yonaguni-21_painfulsick-1,Yonaguni,ryukyu,21_painfulsick,damuɴ,d a m u ɴ,380,3440,0.6667,0.6,1.0,1.0,0.9333,3.0,5,0.8869,irregular_correspondence;auto_expert_disagreement
+22,Yonaguni-174_old-1,Yonaguni,ryukyu,174_old,Furumunu,β u r u m u n u,271,2294,1.0,0.625,0.5,0.9245,0.9643,1.0,5,0.8865,irregular_correspondence;auto_expert_disagreement
+23,Naze-24_lightening-1,Naze,ryukyu,24_lightening,çikjara,ç i k j a r a,390,3474,1.0,0.7143,0.5556,0.9245,0.1134,3.0,5,0.8802,irregular_correspondence;auto_expert_disagreement
+24,Akita-21_painfulsick-1,Akita,mainland,21_painfulsick,jamu,j a m u,381,3440,0.6667,0.8,0.9524,0.8571,0.0588,3.0,5,0.8785,mainland_form_close_to_ryukyu_set;irregular_correspondence
+25,Hateruma-142_tosleep-1,Hateruma,ryukyu,142_tosleep,nuQFuɴ,n u ʔ β u ɴ,169,1293,1.0,0.5,1.0,1.0,0.9333,5.0,5,0.8764,irregular_correspondence;auto_expert_disagreement
+26,Okinawa-148_ash-1,Okinawa,ryukyu,148_ash,heː,h eː,180,1436,,1.0,0.1111,0.8298,0.9231,,4,0.8764,ryukyu_form_close_to_mainland_set;auto_expert_disagreement
+27,Okinawa-93_sand-1,Okinawa,ryukyu,93_sand,ʃina,ʃ i n a,643,5498,0.5,1.0,0.8889,0.9792,0.0297,2.0,5,0.8739,ryukyu_form_close_to_mainland_set
+28,Ikema-28_thin-1,Ikema,ryukyu,28_thin,Qsukai,ʔ s u k a i,402,3624,0.5,0.6667,0.6667,0.9423,0.963,2.0,5,0.8736,auto_expert_disagreement
+29,Naze-118_what-1,Naze,ryukyu,118_what,dïɴ,d ï/ɨ ɴ,81,600,,0.6667,1.0,,0.5,,3,0.871,auto_expert_disagreement
+30,Hyogo-86_tongue-1,Hyogo,mainland,86_tongue,ʃita,ʃ i t a,616,5263,1.0,1.0,0.3333,0.2381,0.0488,1.0,5,0.8688,irregular_correspondence
+31,Taketomi-3_toyawn-1,Taketomi,ryukyu,3_toyawn,nubi,n u b i,408,3954,,0.6,1.0,,0.9636,,3,0.8682,auto_expert_disagreement
+32,Yonaguni-93_sand-1,Yonaguni,ryukyu,93_sand,tʃinaɴ,tʃ i n a ɴ,647,5498,,0.6,1.0,,0.9623,,3,0.8678,auto_expert_disagreement
+33,OldJapanese-10_heshe-1,OldJapanese,mainland,10_heshe,?anuQtʃu,ʔ a n u ʔ tʃ u,5,460,0.6,0.5714,1.0,1.0,0.5,5.0,5,0.8677,irregular_correspondence;auto_expert_disagreement;historical_variety
+34,Kochi-148_ash-1,Kochi,mainland,148_ash,hai,h a i,180,1447,1.0,1.0,0.2083,0.1915,0.1034,1.0,5,0.8653,irregular_correspondence;auto_expert_disagreement
+35,Kyoto-148_ash-1,Kyoto,mainland,148_ash,hai,h a i,180,1447,1.0,1.0,0.2083,0.1915,0.1034,1.0,5,0.8653,irregular_correspondence;auto_expert_disagreement
+36,Oita-133_at-1,Oita,mainland,133_at,dʒi,dʒ i,60,1082,,0.5,1.0,1.0,0.9643,,4,0.865,auto_expert_disagreement
+37,Okinawa-133_at-2,Okinawa,ryukyu,133_at,neː,n eː,130,1030,,0.5,1.0,1.0,0.9592,,4,0.8642,auto_expert_disagreement
+38,Fukui-176_stickwood-1,Fukui,mainland,176_stickwood,bai,b a i,281,2362,0.5,0.6667,0.9792,0.6667,0.8621,2.0,5,0.8635,auto_expert_disagreement
+39,Ishigaki-150_tovomit-1,Ishigaki,ryukyu,150_tovomit,agiruɴ,a g i r u ɴ,191,1588,,0.5,1.0,1.0,0.931,,4,0.8629,auto_expert_disagreement
+40,Taketomi-102_egg-1,Taketomi,ryukyu,102_egg,koːma,k oː m a,12,113,,0.5,1.0,1.0,0.9273,,4,0.8625,auto_expert_disagreement
+41,Naze-3_toyawn-1,Naze,ryukyu,3_toyawn,akubi,a k u b i,406,3954,0.5,1.0,0.3333,0.8889,0.0459,2.0,5,0.8613,ryukyu_form_close_to_mainland_set
+42,Akita-157_mother-1,Akita,mainland,157_mother,aba,a b a,218,1765,0.2,0.6667,0.9787,0.9091,0.6,5.0,5,0.8599,auto_expert_disagreement
+43,Hateruma-56_dry-1,Hateruma,ryukyu,56_dry,karuguɴ,k a r u g u ɴ,511,4345,1.0,0.5714,0.8889,0.9756,0.0889,1.0,5,0.8596,irregular_correspondence;auto_expert_disagreement
+44,Gunma-61_fog-1,Gunma,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+45,Tochigi-61_fog-1,Tochigi,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+46,Saitama-61_fog-1,Saitama,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+47,Hiroshima-61_fog-1,Hiroshima,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+48,Gifu-61_fog-1,Gifu,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+49,Oita-61_fog-1,Oita,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+50,Kanagawa-61_fog-1,Kanagawa,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+51,Fukui-61_fog-1,Fukui,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+52,MiddleJapanese-61_fog-1,MiddleJapanese,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement;historical_variety
+53,Nagasaki-61_fog-1,Nagasaki,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+54,Niigata-61_fog-1,Niigata,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+55,Miyazaki-61_fog-1,Miyazaki,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+56,Hokkaido-61_fog-1,Hokkaido,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+57,Wakayama-61_fog-1,Wakayama,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+58,Shiga-61_fog-1,Shiga,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+59,Nara-61_fog-1,Nara,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+60,Kumamoto-61_fog-1,Kumamoto,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+61,Hachijyo-61_fog-1,Hachijyo,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+62,Kyoto-61_fog-1,Kyoto,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+63,Fukuoka-61_fog-1,Fukuoka,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+64,Tottori-61_fog-1,Tottori,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+65,Yamanashi-61_fog-1,Yamanashi,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+66,Miyagi-61_fog-1,Miyagi,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+67,Chiba-61_fog-1,Chiba,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+68,Aichi-61_fog-1,Aichi,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+69,Ishikawa-61_fog-1,Ishikawa,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+70,Fukushima-61_fog-1,Fukushima,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+71,Nagano-61_fog-1,Nagano,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+72,Okayama-61_fog-1,Okayama,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+73,Tokyo-61_fog-1,Tokyo,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+74,Kochi-61_fog-1,Kochi,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+75,Yamaguchi-61_fog-1,Yamaguchi,mainland,61_fog,kiri,k i r i,538,4498,,1.0,0.2708,0.2222,0.0722,,4,0.8584,auto_expert_disagreement
+76,Tokushima-45_tosniffsmell-1,Tokushima,mainland,45_tosniffsmell,kadzamu,k a d z a m u,465,4107,0.5,0.75,0.7708,0.4211,0.2571,2.0,5,0.8582,auto_expert_disagreement
+77,Miyazaki-45_tosniffsmell-1,Miyazaki,mainland,45_tosniffsmell,kadzamu,k a d z a m u,465,4107,0.5,0.75,0.7708,0.4211,0.2571,2.0,5,0.8582,auto_expert_disagreement
+78,Kagoshima-45_tosniffsmell-1,Kagoshima,mainland,45_tosniffsmell,kadzuN,k a d z u ɴ,465,4107,0.5,0.75,0.7708,0.4211,0.2571,2.0,5,0.8582,auto_expert_disagreement
+79,Okinawa-15_that-1,Okinawa,ryukyu,15_that,ari,a r i,187,1810,,0.6667,0.8333,0.9792,0.068,,4,0.8547,auto_expert_disagreement
+80,Naze-15_that-1,Naze,ryukyu,15_that,arï,a r ï/ɨ,187,1810,,0.6667,0.8333,0.9792,0.068,,4,0.8547,auto_expert_disagreement
+81,Aichi-86_tongue-1,Aichi,mainland,86_tongue,ʃita,ʃ i t a,616,5263,,1.0,0.3333,0.2381,0.0488,,4,0.8537,no_strong_signal
+82,Kyoto-86_tongue-1,Kyoto,mainland,86_tongue,ʃita,ʃ i t a,616,5263,,1.0,0.3333,0.2381,0.0488,,4,0.8537,no_strong_signal
+83,Mie-86_tongue-1,Mie,mainland,86_tongue,ʃita,ʃ i t a,616,5263,,1.0,0.3333,0.2381,0.0488,,4,0.8537,no_strong_signal
+84,Kagawa-86_tongue-1,Kagawa,mainland,86_tongue,ʃita,ʃ i t a,616,5263,,1.0,0.3333,0.2381,0.0488,,4,0.8537,no_strong_signal
+85,Kochi-86_tongue-1,Kochi,mainland,86_tongue,ʃita,ʃ i t a,616,5263,,1.0,0.3333,0.2381,0.0488,,4,0.8537,no_strong_signal
+86,Oita-86_tongue-1,Oita,mainland,86_tongue,ʃita,ʃ i t a,616,5263,,1.0,0.3333,0.2381,0.0488,,4,0.8537,no_strong_signal
+87,Saga-86_tongue-1,Saga,mainland,86_tongue,ʃita,ʃ i t a,616,5263,,1.0,0.3333,0.2381,0.0488,,4,0.8537,no_strong_signal
+88,Yamaguchi-86_tongue-1,Yamaguchi,mainland,86_tongue,ʃita,ʃ i t a,616,5263,,1.0,0.3333,0.2381,0.0488,,4,0.8537,no_strong_signal
+89,Hachijyo-86_tongue-1,Hachijyo,mainland,86_tongue,ʃita,ʃ i t a,616,5263,,1.0,0.3333,0.2381,0.0488,,4,0.8537,no_strong_signal
+90,Kanagawa-86_tongue-1,Kanagawa,mainland,86_tongue,ʃita,ʃ i t a,616,5263,,1.0,0.3333,0.2381,0.0488,,4,0.8537,no_strong_signal
+91,Kumamoto-86_tongue-1,Kumamoto,mainland,86_tongue,ʃita,ʃ i t a,616,5263,,1.0,0.3333,0.2381,0.0488,,4,0.8537,no_strong_signal
+92,MiddleJapanese-86_tongue-1,MiddleJapanese,mainland,86_tongue,ʃita,ʃ i t a,616,5263,,1.0,0.3333,0.2381,0.0488,,4,0.8537,historical_variety
+93,OldJapanese-86_tongue-1,OldJapanese,mainland,86_tongue,ʃita,ʃ i t a,616,5263,,1.0,0.3333,0.2381,0.0488,,4,0.8537,historical_variety
+94,Osaka-86_tongue-1,Osaka,mainland,86_tongue,ʃita,ʃ i t a,616,5263,,1.0,0.3333,0.2381,0.0488,,4,0.8537,no_strong_signal
+95,Fukuoka-86_tongue-1,Fukuoka,mainland,86_tongue,ʃita,ʃ i t a,616,5263,,1.0,0.3333,0.2381,0.0488,,4,0.8537,no_strong_signal
+96,Tottori-86_tongue-1,Tottori,mainland,86_tongue,ʃita,ʃ i t a,616,5263,,1.0,0.3333,0.2381,0.0488,,4,0.8537,no_strong_signal
+97,Yamanashi-86_tongue-1,Yamanashi,mainland,86_tongue,ʃita,ʃ i t a,616,5263,,1.0,0.3333,0.2381,0.0488,,4,0.8537,no_strong_signal
+98,Kagoshima-86_tongue-1,Kagoshima,mainland,86_tongue,ʃita,ʃ i t a,616,5263,,1.0,0.3333,0.2381,0.0488,,4,0.8537,no_strong_signal
+99,Shiga-86_tongue-1,Shiga,mainland,86_tongue,ʃita,ʃ i t a,616,5263,,1.0,0.3333,0.2381,0.0488,,4,0.8537,no_strong_signal
+100,Shimane-86_tongue-1,Shimane,mainland,86_tongue,ʃita,ʃ i t a,616,5263,,1.0,0.3333,0.2381,0.0488,,4,0.8537,no_strong_signal
