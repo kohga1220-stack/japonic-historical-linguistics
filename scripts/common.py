@@ -70,6 +70,7 @@ def f1(p: float, r: float) -> float:
     return 0.0 if p + r == 0 else 2 * p * r / (p + r)
 
 
+MIN_FORMS_SENSITIVITY = 10
 STRATA = ("mainland-mainland", "ryukyu-ryukyu", "mainland-ryukyu")
 
 
@@ -102,16 +103,20 @@ def evaluate(prep: list[dict], test: np.ndarray) -> dict:
         p, r = _bcubed_arrays(c["gold"], t)
         bp_all.append(p)
         br_all.append(r)
-        macro.append((c["concept"], c["K"], p.mean(), r.mean(), f1(p.mean(), r.mean())))
+        macro.append((c["concept"], c["K"], p.mean(), r.mean(), f1(p.mean(), r.mean()), len(t)))
         sg, st = c["sg"], t[c["iu"]] == t[c["ju"]]
         tp, fp, fn = sg & st, ~sg & st, sg & ~st
         counts["all"] += [tp.sum(), fp.sum(), fn.sum()]
         for s, m in c["masks"].items():
             counts[s] += [(tp & m).sum(), (fp & m).sum(), (fn & m).sum()]
-    mac = pd.DataFrame(macro, columns=["concept", "K", "p", "r", "f"])
+    mac = pd.DataFrame(macro, columns=["concept", "K", "p", "r", "f", "n"])
     bp, br = np.concatenate(bp_all), np.concatenate(br_all)
+    dense = mac[mac.n >= MIN_FORMS_SENSITIVITY]
     out = {
         "macro_bcubed_p": mac.p.mean(), "macro_bcubed_r": mac.r.mean(), "macro_bcubed_f1": mac.f.mean(),
+        # 感度分析: 語形が少ない概念 (1語形なら自明に F1=1) を除いたマクロ平均
+        f"macro_bcubed_f1[n>={MIN_FORMS_SENSITIVITY}]": dense.f.mean(),
+        f"n_concepts[n>={MIN_FORMS_SENSITIVITY}]": len(dense),
         "micro_bcubed_p": bp.mean(), "micro_bcubed_r": br.mean(),
         "micro_bcubed_f1": f1(bp.mean(), br.mean()),
     }

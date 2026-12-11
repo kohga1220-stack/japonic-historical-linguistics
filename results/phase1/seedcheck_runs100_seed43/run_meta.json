@@ -42,11 +42,11 @@
   "best_lexstat_threshold": 0.65,
   "best_lexstat_macro_bcubed_f1": 0.9261,
   "timing": {
-    "load_s": 2.95,
-    "scorer_s": 32.24,
-    "matrix_lexstat_s": 15.77,
-    "matrix_sca_s": 9.86,
-    "matrix_edit-dist_s": 2.61,
-    "turchin_s": 9.42
+    "load_s": 2.51,
+    "scorer_s": 24.57,
+    "matrix_lexstat_s": 14.94,
+    "matrix_sca_s": 7.65,
+    "matrix_edit-dist_s": 2.68,
+    "turchin_s": 9.74
   }
 }
