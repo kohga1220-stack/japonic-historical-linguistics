@@ -8,13 +8,29 @@
 
 ---
 
-## 1. 返却アノテーション CSV 2 本の受領状況・重要な食い違いの報告
+## 1. 返却アノテーション CSV 2 本の検証結果（不一致のため保留）
 
-1. **CSV 未添付による保留**: 指示メッセージ内で「返却されたアノテーション CSV 2 本の全文をメッセージ内に渡す」とされていたが、メッセージ本文・リモートブランチ・Google Drive のいずれにも `annotated_patterns_top50.csv` / `annotated_borrowing_top100.csv` は存在しなかった。そのため **CSV 保存・`06c` の照合スキーマ検証は CSV 受領待ち** とし、先行して統計基準（`mask_in_dataset_c=true` 0 件想定と等価）で `06c` → `08` → `07` 本番まで実行した。
-2. **Gemini 返却内容と実際の `borrowing_top100.csv` の重大な食い違い**:
-   - 共有論点（指示6）では「上位 100 が `133_at`（92 件）と `134_in`（8 件）に集中し、`176_stickwood` や `178_dust` は上位 100 に現れていない」と報告されているが、実際の `results/phase2/main_seed42/borrowing_top100.csv`（および `docs/phase2_annotation_packet.md`）の概念内訳は以下のとおりである：
-     - `61_fog`: 32 件、`86_tongue`: 21 件、`133_at`: **7 件**、`176_stickwood`: **6 件**（Rank 2 `bau`, Rank 3/10/11/18 `boː` 等）、`15_that`: 3 件、`148_ash`: 3 件、`45_tosniffsmell`: 3 件、`178_dust`: **2 件**（Rank 8/16 `gomi`）、`134_in`: **0 件**（全 32 グループ）。
-   - すなわち Gemini の評価対象となった入力（または Gemini の出力生成過程）が実際の `docs/phase2_annotation_packet.md` と一致していない可能性が高い。返却 CSV 2 本の全文送付時に、`form_id` / `Parameter_ID` の整合性確認が必要である。
+受領した 2 本の CSV（`annotated_patterns_top50.csv` 50 行、`annotated_borrowing_top100.csv` 100 行）を実データと機械照合した結果、以下のとおり深刻な不一致が確認されたため、**いずれも正規成果物としてはコミットせず「不一致のため保留」** とし、先行確定済みの統計基準 `06c`（11 語形マスク）→ `08` → `07` を維持する（一時検証ファイルは削除済み）。
+
+### 1.1 `annotated_borrowing_top100.csv` の検証結果（`06c` 検証 ERROR・0/100 一致）
+- **`06c_validate_and_mask.py` 検証**: **ERROR**（100/100 行すべて `forms.csv` に存在しない `form_id`、例: `133_at-Hokkaido-1`）。
+- **実データとの照合**:
+  - 実 `results/phase2/main_seed42/borrowing_top100.csv` との `form_id` 完全一致: **0 / 100**
+  - 実 `forms.csv`（全 11,363 語形）との `form_id` 完全一致: **0 / 100**
+  - ID 形式を `Lang-Parameter-1` に反転して照合しても、実 `borrowing_top100.csv` との一致は **1 / 100** のみ。
+  - `leejaponic` に**実在しない 36 変種名**（`Amami`, `Aragusuku`, `Atetsu`, `Chatan`, `Ginowan`, `Hatoma`, `Higawa`, `Ie`, `Iriomote`, `Izena`, `Kadena`, `Kakeroma`, `Kayauchi`, `Kikai`, `Kohama`, `Koniya`, `Kubura`, `Kunigami`, `Kuroshima`, `Miyako`, `Motobu`, `Naha`, `Nakijin`, `Okinoerabu`, `Onna`, `Oshima`, `Setouchi`, `Shuri`, `Sonai`, `Tokunoshima`, `Tomigusuku`, `Uken`, `Urasoe`, `Yomitan`, `Yoron`, `Yuwan`）が含まれていた。
+  - 概念構成も実 `borrowing_top100.csv`（`61_fog` 32, `86_tongue` 21, `133_at` 7, `176_stickwood` 6, `15_that` 3, `148_ash` 3, `45_tosniffsmell` 3, `178_dust` 2, `134_in` 0 の計 32 グループ）と完全に乖離（返却 CSV は `133_at` 92 件・`134_in` 8 件）。
+
+### 1.2 `annotated_patterns_top50.csv` の検証結果（15/50 一致・35 行不一致）
+- 実 `results/phase2/main_seed42/top50_patterns_track1.csv`（`minrefs=3, env=prosodic`）全 50 行との `rank` 別照合:
+  - `struc` 一致: **20 / 50**、`n_sites` 一致: **29 / 50**、`n_cogsets` 一致: **36 / 50**、`gap_rate` 一致: **22 / 50**、`flag (high_gap)` 一致: **39 / 50**。
+  - **4 項目（`struc`, `n_sites`, `n_cogsets`, `gap_rate`）すべて一致したのは 15 / 50 行のみ（不一致 35 行）**。
+  - 例: Rank 2（実データ `N, sites=45, cogs=45, gap=0.898` vs 返却 `X, sites=32, cogs=27, gap=0.500`）、Rank 5（実データ `B, sites=30, cogs=29, gap=0.017` vs 返却 `A, sites=25, cogs=25, gap=0.000`）。
+
+### 1.3 再アノテーションの要否所見
+- **要再アノテーション（高優先度）**: 2 本とも実パケットからの参照に失敗（転記漏れ・ハルシネーション）しているため、質的照合の根拠としては採用できない。
+- **再実施の運用推奨**: 57 KB の Markdown 転記を避け、`results/phase2/main_seed42/borrowing_top100.csv`（14 KB）および `top50_patterns_track1.csv`（`m3 prosodic` 50 行抜粋）を CSV のまま直接添付（または 10〜15 行単位で分割入力）し、返却時に `form_id` / `rank` の機械照合を通す運用を推奨する。
+- **Colab MCMC との関係**: 統計基準の Dataset C（11 語形マスク）および A / B / 3B の XML 8 本は確定済みであり、Colab 事前確認（2,000 ステップ）や A/B/統計 C の先行実行はブロックされない。再アノテーション後に `mask_in_dataset_c=true` が生じた場合のみ `06c` → `08`（計 3 秒）を再実行すればよい。
 
 ---
 
@@ -76,13 +92,13 @@
 
 ---
 
-## 4. 共有論点への所見（06 借用候補スコア設計の見直し・次フェーズ向け）
+## 4. 共有論点への所見（実データ構成を踏まえた 06 借用候補スコア設計の再評価・次フェーズ向け）
 
-今回の実行では 06 のコードは改変せず、次フェーズ以降の改善論点として所見を整理する：
+今回の実行では 06 のコードは改変せず、実 `borrowing_top100.csv` の構成を踏まえて次フェーズ向けの改善論点を整理する。Gemini 評価が言及した「`133_at` 92 件・`134_in` 8 件」自体は架空データだったが、**実データの上位 100 にも本質的に同型の構造課題（特定概念の大量占有・`f5` 過大寄与・短語形バイアス）が存在する**：
 
-1. **機能語・短語形バイアス**: 実際の `borrowing_top100.csv` でも `133_at` の 1 分節語形 `ɴ` や、`61_fog`（32 変種同スコア `kiri`）・`86_tongue`（21 変種）など、同一同源セット内の多数変種が一斉に上位を占める構造がある。機能語概念の別枠化・語長（分節数 ≤ 2）の下限フィルタまたは補正が有効。
-2. **`f5`（自動-専門家不一致）の過大寄与**: 上位 100 の 73% が `auto_expert_disagreement` タグを持ち、`f5` は「借用」ではなく「自動クラスタリングの誤分割・細分化」を拾いやすい（例: `61_fog` の `kiri` 32 変種が同点ランクイン）。`f5` をスコア主成分から外し、独立の診断フラグとして分離する設計が望ましい。
-3. **概念 × 同源セット単位での集約スコア化**: 現行の語形単位スコアでは、1 つの同源セットが上位 100 の数十枠を占有してしまう。`(Parameter_ID, cogid)` 単位または地域ブロック単位で集約・代表抽出した上でランキングすると、上位 100 の網羅性と質的照合効率が大きく向上する。
+1. **特定概念（`61_fog`・`86_tongue`）による上位 100 の過半数占有**: 実データでは `61_fog`（32 件・本土 `kiri` 群が全員同スコア `0.8539`）と `86_tongue`（21 件）の 2 概念だけで上位 100 の **53%** を占めている。語形単位ランキングでは同一同源セット内の多数変種が同点で枠を埋め尽くすため、**`(Parameter_ID, cogid)` 単位（または地域ブロック単位）で集約・代表抽出してからランキングする設計**が最も効果的である。
+2. **`f5`（自動-専門家不一致）の過大寄与**: 上位 100 の 73% に `auto_expert_disagreement` タグが付いており、`61_fog` 32 件のような「自動クラスタリングの細分化誤差」が借用候補スコアを押し上げている。`f5` を主スコアから外し独立の診断フラグへ分離すべきである。
+3. **短語形・機能語バイアス**: 実データでも `133_at` の 1 分節語形 `ɴ`（7 件）が Rank 1・4–7 に入っている。語長下限フィルタ（例: 3 分節以上、現行 06c 統計基準と同様）や機能語概念の別枠化が有効である。一方、実データ上位 20 には `176_stickwood`（`bau`, `boː` 6 件）や `178_dust`（`gomi` 2 件）など本物の要文献照合候補も浮上しており、上記 3 点の調整で質的照合の効率は大幅に向上する見込み。
 
 ---
 
@@ -99,14 +115,18 @@
 ## 6. Drive 進捗欄 貼り付け用文面
 
 ```text
-[2026-12-12 Antigravity] 第3フェーズ 06c/08/07 本番実行完了・Go/No-Go 判定（phase3-phylogeny, seed=42）
-- ゲート1注意: 返却アノテーション CSV 2本が未添付のため保存・照合検証は受領待ち。なお実際の borrowing_top100.csv は 61_fog(32), 86_tongue(21), 133_at(7), 176_stickwood(6), 178_dust(2) 等（134_in は 0件）であり、Gemini評価報告（133_at 92件・134_in 8件）と大きく食い違うため要確認
+[2026-12-12 Antigravity] 第3フェーズ 06c/08/07 本番実行完了・受領CSV検証・Go/No-Go 判定（phase3-phylogeny, seed=42）
+- ゲート1受領CSV検証（不一致のため2本とも保留・未コミット）:
+  - annotated_borrowing_top100.csv: 06c検証ERROR（100/100行がforms.csvに不在）、実borrowing_top100.csv一致 0/100、架空36変種名混入
+  - annotated_patterns_top50.csv: 実top50(m3 prosodic)と4項目全一致 15/50行のみ（35行不一致）
+  - 所見: 実CSVの直接添付による再アノテーションが必要。ただし統計基準Cでの先行検証・Colab事前確認はブロックされない
 - Gemini確定仕様を反映: MiddleJapanese tip date 350–650 BP、BDSKY rho=0.25、Stage 3B から沖永良部語除外（9タクソン）、ルート Uniform(1300,6000) BP・OldJapanese 1200–1300 BP 維持
 - 06c（統計基準）: 11/11,363語形マスク（smoke 13語形から -2、runs=10000 の f5 更新に伴う境界差）
 - 08 本番（XML 8本）: 3A A/C 59taxa×677列、B 59taxa×659列、3B 9taxa×(447語彙+189 Grambank)
 - 07 Neighbor-Net 本番（phangorn 照合全一致）:
   - 全59変種: A Delta 0.3477 (Q 0.00751) / B 0.3531 (0.00730) / C 0.3475 (0.00748)
   - 層別: 本土49変種 A 0.3920 / C 0.3924（高網状性）、琉球10変種 A 0.2035 → C 0.1960（強樹状・マスクで改善）、3B語彙 0.1853 / 3B Grambank 0.4441
-- Go/No-Go 判定: 条件付き Go（全体・琉球・3B語彙は樹状シグナル十分。本土内微細分岐は Neighbor-Net 併読、CSV受領検証後に Colab MCMC 開始推奨）
+- Go/No-Go 判定: 条件付き Go（全体・琉球・3B語彙は樹状シグナル十分。本土内微細分岐は Neighbor-Net 併読）
+- 06スコア設計所見（次フェーズ向け）: 実データでも61_fog(32)・86_tongue(21)で53%占有、f5過大寄与、133_at短語形ɴ混入あり→(概念×cogid)集約・f5分離・語長フィルタを推奨
 - 容量影響: results/phase3/main_seed42 3.9MB、data/derived/phase3 1.4MB、空き容量 86.87 GiB → 86.81 GiB（-61 MiB）、原データ非改変
 ```
