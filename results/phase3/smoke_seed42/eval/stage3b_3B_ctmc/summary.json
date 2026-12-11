@@ -1,0 +1,42 @@
+{
+  "name": "stage3b_3B_ctmc",
+  "chains": [
+    "s42",
+    "s43"
+  ],
+  "burnin": 0.1,
+  "n_samples_per_chain": [
+    181,
+    181
+  ],
+  "n_trees_per_chain": [
+    181,
+    181
+  ],
+  "min_ess": 14.134112062347416,
+  "min_ess_parameter": "freqParam.lex.2",
+  "max_clade_diff": 0.049723756906077346,
+  "asdsf_ge_0.1": 0.019889502762430934,
+  "n_clades_compared": 19,
+  "mcc_source_index": 5,
+  "mcc_log_clade_credibility": -1.5964156570470027,
+  "root_height_median": 2007.1309577812324,
+  "rf": [
+    {
+      "reference": "nj_phase1",
+      "path": "results/language_tree/nj_tree.nwk",
+      "n_taxa": 9,
+      "splits_a": 6,
+      "splits_b": 6,
+      "shared": 4,
+      "rf": 4,
+      "rf_max": 12,
+      "rf_norm": 0.3333333333333333
+    }
+  ],
+  "pass": false,
+  "criteria": {
+    "min_ess": 200.0,
+    "max_clade_diff": 0.1
+  }
+}

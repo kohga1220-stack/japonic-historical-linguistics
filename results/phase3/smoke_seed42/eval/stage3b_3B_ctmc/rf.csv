@@ -1,0 +1,2 @@
+reference,path,n_taxa,splits_a,splits_b,shared,rf,rf_max,rf_norm
+nj_phase1,results/language_tree/nj_tree.nwk,9,6,6,4,4,12,0.3333333333333333

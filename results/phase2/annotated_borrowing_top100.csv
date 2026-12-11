@@ -1,0 +1,9 @@
+form_id,mask_in_dataset_c,borrowing_status,source,note
+Irafu-176_stickwood-1,true,Sinitic_Borrowing,"小学館『日本国語大辞典』; 国立国語研究所『沖縄語辞典』; Frellesvig(2010); 中本正智(1976)","琉球諸語 boː (cogid=280): 中古漢語「棒」(日本漢字音ボウ bau) 由来の漢語借用層。司令塔確定の先行マスク対象"
+Naze-176_stickwood-1,true,Sinitic_Borrowing,"小学館『日本国語大辞典』; 国立国語研究所『沖縄語辞典』; Frellesvig(2010); 中本正智(1976)","琉球諸語 boː (cogid=280): 中古漢語「棒」(日本漢字音ボウ bau) 由来の漢語借用層。司令塔確定の先行マスク対象"
+Ishigaki-176_stickwood-1,true,Sinitic_Borrowing,"小学館『日本国語大辞典』; 国立国語研究所『沖縄語辞典』; Frellesvig(2010); 中本正智(1976)","琉球諸語 boː (cogid=280): 中古漢語「棒」(日本漢字音ボウ bau) 由来の漢語借用層。司令塔確定の先行マスク対象"
+Okinawa-176_stickwood-1,true,Sinitic_Borrowing,"小学館『日本国語大辞典』; 国立国語研究所『沖縄語辞典』; Frellesvig(2010); 中本正智(1976)","琉球諸語 boː (cogid=280): 中古漢語「棒」(日本漢字音ボウ bau) 由来の漢語借用層。司令塔確定の先行マスク対象"
+Tarama-178_dust-1,true,Mainland_to_Ryukyuan_Borrowing,"国立国語研究所『沖縄語辞典』; 小学館『日本国語大辞典』","多良間 gomi (cogid=291): 本土語形 gomi 由来の本土→琉球借用候補。司令塔確定の先行マスク対象"
+MiddleJapanese-176_stickwood-1,false,Not_Masked_Provisional,"司令塔判断(2026-12-12)","bau (cogid=281): 今回先行確定ではマスク対象外（再アノテーション待ち）"
+Fukui-176_stickwood-1,false,Not_Masked_Provisional,"司令塔判断(2026-12-12)","bai (cogid=281): 今回先行確定ではマスク対象外（再アノテーション待ち）"
+Hiroshima-178_dust-1,false,Not_Masked_Provisional,"司令塔判断(2026-12-12)","gomi (cogid=291): 今回先行確定ではマスク対象外（再アノテーション待ち）"

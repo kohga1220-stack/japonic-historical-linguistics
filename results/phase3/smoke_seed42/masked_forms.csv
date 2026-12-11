@@ -1,0 +1,14 @@
+Form_ID,Language_ID,Parameter_ID,Value,cogid,n_segments,decision,via,borrowing_status,note,borrowing_suspicion_score,n_strong_features,candidate_layer_tag,mask,reason
+Ishigaki-90_toknowbeknowledgeable-1,Ishigaki,90_toknowbeknowledgeable,ʃiɴ,630,3,,,,,0.887841102611811,2,irregular_correspondence;auto_expert_disagreement,True,statistical
+Yonaguni-174_old-1,Yonaguni,174_old,Furumunu,271,8,,,,,0.8859574311292059,2,irregular_correspondence;auto_expert_disagreement,True,statistical
+Naze-24_lightening-1,Naze,24_lightening,çikjara,390,7,,,,,0.8765832723897434,2,irregular_correspondence;auto_expert_disagreement,True,statistical
+Okinawa-93_sand-1,Okinawa,93_sand,ʃina,643,4,,,,,0.8712377935627653,2,ryukyu_form_close_to_mainland_set,True,statistical
+Okinawa-68_neck-1,Okinawa,68_neck,kubi,560,4,,,,,0.8679724678106966,2,ryukyu_form_close_to_mainland_set,True,statistical
+Hateruma-142_tosleep-1,Hateruma,142_tosleep,nuQFuɴ,169,6,,,,,0.864559262014353,2,irregular_correspondence;auto_expert_disagreement,True,statistical
+Okinawa-89_louse-1,Okinawa,89_louse,ʃiraɴ,621,5,,,,,0.8615887508996176,2,irregular_correspondence,True,statistical
+Kyoto-148_ash-1,Kyoto,148_ash,hai,180,3,,,,,0.8558194955354141,2,irregular_correspondence;auto_expert_disagreement,True,statistical
+Kochi-148_ash-1,Kochi,148_ash,hai,180,3,,,,,0.8558194955354141,2,irregular_correspondence;auto_expert_disagreement,True,statistical
+Okinawa-82_tostabpierce-1,Okinawa,82_tostabpierce,sasuɴ,600,5,,,,,0.8552172695551945,2,ryukyu_form_close_to_mainland_set;irregular_correspondence,True,statistical
+Okinawa-195_totieupfasten-1,Okinawa,195_totieupfasten,kuɴbuɴ,335,6,,,,,0.8503126241461153,2,irregular_correspondence;auto_expert_disagreement,True,statistical
+Hateruma-56_dry-1,Hateruma,56_dry,karuguɴ,511,7,,,,,0.8460618760312941,2,irregular_correspondence,True,statistical
+Hyogo-86_tongue-1,Hyogo,86_tongue,ʃita,616,4,,,,,0.8442338779943555,2,irregular_correspondence,True,statistical

@@ -1,0 +1,197 @@
+"""第3フェーズ 09: BEAST2 の 2 チェーンの収束診断と樹の要約。
+
+入力 (1 解析 = 1 XML につき 2 チェーン以上)
+  --chains DIR1 DIR2 ...  各チェーンの出力フォルダ (<name>.log と <name>.trees を含む)
+  --name   NAME           ファイル名の基部 (XML 名から .xml を除いたもの)
+  --burnin 0.1            各チェーン先頭から捨てる割合
+  --ref NAME=PATH ...     RF 比較の参照樹 (Newick)。既定は第1フェーズの NJ 樹
+
+出力 results/phase3/<tag>/eval/<name>/
+  ess.csv            パラメータ別 ESS (チェーン別・結合)。ESS は Tracer と同じ自己相関時間の推定
+                     (隣接ラグ対の自己相関和が負になる直前で打ち切る初期正値列)
+  clade_compare.csv  クレード事後確率のチェーン別値と差 (いずれかのチェーンで 0.01 以上のクレード)
+  mcc.tre            MCC 樹 (結合サンプル中でクレード事後確率の対数和が最大の樹)。
+                     節の高さ = そのクレードを含む樹での高さの中央値、[&posterior=..] 付き
+  rf.csv             MCC 樹と参照樹の Robinson–Foulds 距離 (無根 split、共通タクソン)
+  summary.json       最小 ESS (とそのパラメータ)、クレード差の最大値と平均 (ASDSF, 0.1 以上のクレード)、
+                     判定 (ESS >= 200 かつ 最大差 <= 0.1 → pass)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from phase3_common import (Node, clades, node_heights, parse_newick, read_beast_trees, rel, rf,  # noqa: E402
+                           to_newick)
+
+ROOT = Path(__file__).resolve().parents[1]
+ESS_MIN, CLADE_DIFF_MAX = 200.0, 0.1
+
+
+def ess(x: np.ndarray) -> float:
+    """Tracer 方式の ESS (サンプル数単位)。定数列は nan。"""
+    x = np.asarray(x, dtype=float)
+    n = len(x)
+    if n < 4 or np.allclose(x, x[0]):
+        return float("nan")
+    x = x - x.mean()
+    max_lag = min(n - 1, 2000)
+    f = np.fft.rfft(x, n=2 * n)
+    acov = np.fft.irfft(f * np.conj(f))[:max_lag + 1] / n
+    rho = acov / acov[0]
+    s = 0.0
+    for lag in range(1, max_lag, 2):
+        pair = rho[lag] + rho[lag + 1]
+        if pair < 0:
+            break
+        s += pair
+    act = 1 + 2 * s if s > 0 else 1.0
+    # 上の和は (rho1+rho2)+(rho3+rho4)+... 。ACT = 1 + 2 Σ rho_k
+    return float(n / act)
+
+
+def read_log(path: Path, burnin: float) -> pd.DataFrame:
+    d = pd.read_csv(path, sep="\t", comment="#")
+    return d.iloc[int(len(d) * burnin):].reset_index(drop=True)
+
+
+def tree_sample(path: Path, burnin: float) -> list[Node]:
+    nws = read_beast_trees(path)
+    return [parse_newick(s) for s in nws[int(len(nws) * burnin):]]
+
+
+def clade_heights(t: Node) -> dict[frozenset, float]:
+    h = node_heights(t)
+    out = {}
+
+    def rec(x) -> frozenset:
+        if not x.children:
+            s = frozenset([x.name])
+        else:
+            s = frozenset().union(*[rec(c) for c in x.children])
+        out[s] = h[id(x)]
+        return s
+    rec(t)
+    return out
+
+
+def mcc(trees: list[Node]) -> tuple[Node, dict, int]:
+    taxa = sorted(trees[0].leaves())
+    allt = frozenset(taxa)
+    cs = [clades(t, taxa) for t in trees]
+    freq = Counter(c for s in cs for c in s)
+    n = len(trees)
+    scores = [math.fsum(math.log(freq[c] / n) for c in s) for s in cs]  # fsum: 和の順序に依存しない
+    best = int(np.argmax(scores))
+    heights = defaultdict(list)
+    for t in trees:
+        for c, h in clade_heights(t).items():
+            heights[c].append(h)
+    tgt = trees[best]
+
+    def rebuild(x: Node) -> tuple[Node, frozenset]:
+        y = Node(x.name)
+        if not x.children:
+            s = frozenset([x.name])
+        else:
+            kids = [rebuild(c) for c in x.children]
+            for k, _ in kids:
+                k.parent = y
+                y.children.append(k)
+            s = frozenset().union(*[ks for _, ks in kids])
+        y.attrs["height"] = float(np.median(heights[s])) if heights[s] else 0.0
+        if y.children:
+            y.attrs["posterior"] = 1.0 if s == allt else freq[s] / n
+        return y, s
+    root, _ = rebuild(tgt)
+    for x in root.iter():
+        if x.parent is not None:
+            x.length = max(x.parent.attrs["height"] - x.attrs["height"], 0.0)
+    return root, {c: freq[c] / n for c in freq}, best
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--chains", nargs="+", type=Path, required=True)
+    ap.add_argument("--name", required=True)
+    ap.add_argument("--burnin", type=float, default=0.1)
+    ap.add_argument("--ref", nargs="*", default=[f"nj_phase1={ROOT / 'results/language_tree/nj_tree.nwk'}"])
+    ap.add_argument("--tag", default="main_seed42")
+    args = ap.parse_args()
+    out = ROOT / "results" / "phase3" / args.tag / "eval" / args.name
+    out.mkdir(parents=True, exist_ok=True)
+
+    logs = [read_log(c / f"{args.name}.log", args.burnin) for c in args.chains]
+    params = [c for c in logs[0].columns if c != "Sample" and all(c in d for d in logs)]
+    rows = []
+    for p in params:
+        r = {"parameter": p}
+        for i, d in enumerate(logs):
+            r[f"ess_chain{i + 1}"] = ess(d[p].to_numpy())
+            r[f"mean_chain{i + 1}"] = float(d[p].mean())
+        r["ess_combined"] = float(np.nansum([r[f"ess_chain{i + 1}"] for i in range(len(logs))]))
+        rows.append(r)
+    E = pd.DataFrame(rows)
+    E.to_csv(out / "ess.csv", index=False)
+    ess_cols = [c for c in E.columns if c.startswith("ess_chain")]
+    per_chain_min = E[ess_cols].min(axis=1)
+    min_idx = int(per_chain_min.idxmin())
+
+    samples = [tree_sample(c / f"{args.name}.trees", args.burnin) for c in args.chains]
+    taxa = sorted(samples[0][0].leaves())
+    freqs = []
+    for trees in samples:
+        cnt = Counter(c for t in trees for c in clades(t, taxa))
+        freqs.append({c: v / len(trees) for c, v in cnt.items()})
+    allc = set().union(*freqs)
+    crow = []
+    for c in allc:
+        f = [fr.get(c, 0.0) for fr in freqs]
+        if max(f) >= 0.01:
+            crow.append({"clade": ";".join(sorted(c)), "size": len(c), **{f"p_chain{i + 1}": v for i, v in enumerate(f)},
+                         "max_diff": max(f) - min(f)})
+    C = pd.DataFrame(crow).sort_values(["max_diff", "size", "clade"], ascending=[False, True, True])
+    C.to_csv(out / "clade_compare.csv", index=False)
+    big = C[C[[c for c in C.columns if c.startswith("p_chain")]].max(axis=1) >= 0.1]
+
+    combined = [t for s in samples for t in s]
+    tree, post, best = mcc(combined)
+    (out / "mcc.tre").write_text(to_newick(tree, attrs=True) + "\n")
+
+    rf_rows = []
+    for spec in args.ref or []:
+        nm, path = spec.split("=", 1)
+        if Path(path).exists():
+            ref = parse_newick(Path(path).read_text())
+            rf_rows.append({"reference": nm, "path": rel(path), **rf(tree, ref)})
+    pd.DataFrame(rf_rows).to_csv(out / "rf.csv", index=False)
+
+    max_diff = float(C.max_diff.max()) if len(C) else 0.0
+    summary = {
+        "name": args.name, "chains": [rel(c) for c in args.chains], "burnin": args.burnin,
+        "n_samples_per_chain": [len(d) for d in logs], "n_trees_per_chain": [len(s) for s in samples],
+        "min_ess": float(per_chain_min.min()), "min_ess_parameter": E.parameter[min_idx],
+        "max_clade_diff": max_diff,
+        "asdsf_ge_0.1": float(big.max_diff.mean()) if len(big) else 0.0,
+        "n_clades_compared": int(len(C)), "mcc_source_index": best,
+        "mcc_log_clade_credibility": math.fsum(math.log(post[c]) for c in clades(tree, taxa)),
+        "root_height_median": tree.attrs.get("height"),
+        "rf": rf_rows,
+        "pass": bool(per_chain_min.min() >= ESS_MIN and max_diff <= CLADE_DIFF_MAX),
+        "criteria": {"min_ess": ESS_MIN, "max_clade_diff": CLADE_DIFF_MAX},
+    }
+    (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2, default=float) + "\n")
+    print(json.dumps({k: summary[k] for k in ("name", "min_ess", "min_ess_parameter", "max_clade_diff",
+                                              "asdsf_ge_0.1", "root_height_median", "pass")}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
