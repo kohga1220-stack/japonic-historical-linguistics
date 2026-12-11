@@ -1,0 +1,52 @@
+{
+  "tag": "runs10000_seed42",
+  "seed": 42,
+  "runs": 10000,
+  "versions": {
+    "python": "3.14.4",
+    "lingpy": "2.6.14",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "thresholds": [
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8
+  ],
+  "cluster_method": "upgma",
+  "cluster_kw": {
+    "scale": 0.5,
+    "factor": 0.3,
+    "restricted_chars": "_T",
+    "mode": "overlap",
+    "gop": -2,
+    "restriction": ""
+  },
+  "n_forms": 11363,
+  "n_concepts": 210,
+  "n_varieties": 59,
+  "n_expert_sets": 677,
+  "n_forms_multi_cogset": 3,
+  "data_sha256": {
+    "forms.csv": "db0e57beb555a221b1f620337b002a31502db4e808c974c735880c73a0136c19",
+    "cognates.csv": "0eb09cb52053175dd8f078b5a8f1a43c82d9aa85f669cfd2e8db59b190bf6ae4"
+  },
+  "best_lexstat_threshold": 0.65,
+  "best_lexstat_macro_bcubed_f1": 0.9417,
+  "timing": {
+    "load_s": 1.31,
+    "scorer_s": 416.37,
+    "matrix_lexstat_s": 8.79,
+    "matrix_sca_s": 4.83,
+    "matrix_edit-dist_s": 1.42,
+    "turchin_s": 6.4
+  }
+}
