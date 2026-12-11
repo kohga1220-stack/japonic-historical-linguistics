@@ -1,0 +1,53 @@
+{
+  "tag": "smoke_seed42",
+  "seed": 42,
+  "minrefs": [
+    2,
+    3,
+    5
+  ],
+  "envs": [
+    "none",
+    "prosodic"
+  ],
+  "folds": 5,
+  "cv": "default",
+  "mask": "one",
+  "min_support": 2,
+  "auto_tsv": "data/derived/autocog_runs100_seed42.tsv",
+  "auto_col": "lexstat@0.65",
+  "auto_tsv_sha256": "c23c5038d04aa09f632d2a7f2ebc782da0e4bb09ec549d7a6e38584bba00f720",
+  "data_sha256": {
+    "forms.csv": "ce7f4ea5c0387be225107faade664e67d5d9207894467a47bdea61b6596950e2",
+    "cognates.csv": "0df0da43f1fc8eb7ece4e5de71d1019d6a08f37691fd68bd998ee24eab01da34"
+  },
+  "n_forms_multi_cogset": 3,
+  "versions": {
+    "python": "3.13.18",
+    "lingpy": "2.6.14",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "lingrex": "1.4.2"
+  },
+  "timing": {
+    "align_track1_expert_none_s": 1.51,
+    "align_track2_auto_none_s": 1.33,
+    "copar_track1_expert_m2_none_s": 21.79,
+    "copar_track2_auto_m2_none_s": 23.42,
+    "copar_track1_expert_m3_none_s": 21.05,
+    "copar_track2_auto_m3_none_s": 22.22,
+    "copar_track1_expert_m5_none_s": 19.75,
+    "copar_track2_auto_m5_none_s": 20.13,
+    "align_track1_expert_prosodic_s": 1.27,
+    "align_track2_auto_prosodic_s": 1.5,
+    "copar_track1_expert_m2_prosodic_s": 22.79,
+    "copar_track2_auto_m2_prosodic_s": 22.18,
+    "copar_track1_expert_m3_prosodic_s": 21.26,
+    "copar_track2_auto_m3_prosodic_s": 19.56,
+    "cv_track1_expert_m3_prosodic_s": 70.94,
+    "cv_track2_auto_m3_prosodic_s": 74.43,
+    "copar_track1_expert_m5_prosodic_s": 18.31,
+    "copar_track2_auto_m5_prosodic_s": 20.69,
+    "total_s": 425.45
+  }
+}

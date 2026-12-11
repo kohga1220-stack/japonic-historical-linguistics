@@ -1,0 +1,7 @@
+# 取得データ本体はリポジトリに含めない
+data/leejaponic/
+data/grambank/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/derived/
