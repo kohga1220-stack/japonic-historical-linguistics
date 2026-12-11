@@ -59,14 +59,14 @@
     "C": {
       "n_taxa": 59,
       "n_cols": 677,
-      "frac_present": 0.2842049921137621,
-      "frac_missing": 0.04874446085672083
+      "frac_present": 0.28407981373457175,
+      "frac_missing": 0.04886963923591117
     },
     "3B_lex": {
       "n_taxa": 9,
       "n_cols": 447,
-      "frac_present": 0.4260502112851106,
-      "frac_missing": 0.037285607755406416
+      "frac_present": 0.4248073576932637,
+      "frac_missing": 0.038528461347253296
     },
     "3B_gb": {
       "n_taxa": 9,
@@ -83,8 +83,8 @@
     },
     "mask_tsv": {
       "path": "data/derived/phase3/main_seed42/borrowing_mask.tsv",
-      "sha256": "40c182707cee89f23755577e0aa5ee9decbe06f730a5e59c49eca8879bd5252a",
-      "n_masked": 11
+      "sha256": "487904b0084836a14bd9a47c05fab6ace4f2e5f0d53f432cca481705dd4c8a6a",
+      "n_masked": 16
     },
     "grambank_values_sha256": "adf6913fd3747a3b19bf43bc9f1a60815c660ccf3b50868c42587ab1ae8a8ac1"
   },

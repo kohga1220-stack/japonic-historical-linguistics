@@ -1,4 +1,9 @@
 Form_ID,Language_ID,Parameter_ID,Value,cogid,n_segments,decision,via,borrowing_status,note,borrowing_suspicion_score,n_strong_features,candidate_layer_tag,mask,reason
+Irafu-176_stickwood-1,Irafu,176_stickwood,boː,280,2,mask,form,Sinitic_Borrowing,琉球諸語 boː (cogid=280): 中古漢語「棒」(日本漢字音ボウ bau) 由来の漢語借用層。司令塔確定の先行マスク対象,0.9214180060753862,2,ryukyu_form_close_to_mainland_set;auto_expert_disagreement,True,annotation
+Naze-176_stickwood-1,Naze,176_stickwood,boː,280,2,mask,form,Sinitic_Borrowing,琉球諸語 boː (cogid=280): 中古漢語「棒」(日本漢字音ボウ bau) 由来の漢語借用層。司令塔確定の先行マスク対象,0.9008156222749125,3,ryukyu_form_close_to_mainland_set;irregular_correspondence,True,annotation
+Ishigaki-176_stickwood-1,Ishigaki,176_stickwood,boː,280,2,mask,form,Sinitic_Borrowing,琉球諸語 boː (cogid=280): 中古漢語「棒」(日本漢字音ボウ bau) 由来の漢語借用層。司令塔確定の先行マスク対象,0.9008156222749125,3,ryukyu_form_close_to_mainland_set;irregular_correspondence,True,annotation
+Tarama-178_dust-1,Tarama,178_dust,gomi,291,4,mask,form,Mainland_to_Ryukyuan_Borrowing,多良間 gomi (cogid=291): 本土語形 gomi 由来の本土→琉球借用候補。司令塔確定の先行マスク対象,0.8954083184520722,1,ryukyu_form_close_to_mainland_set;auto_expert_disagreement,True,annotation
+Okinawa-176_stickwood-1,Okinawa,176_stickwood,boː,280,2,mask,form,Sinitic_Borrowing,琉球諸語 boː (cogid=280): 中古漢語「棒」(日本漢字音ボウ bau) 由来の漢語借用層。司令塔確定の先行マスク対象,0.8937570619542832,2,ryukyu_form_close_to_mainland_set,True,annotation
 Yonaguni-174_old-1,Yonaguni,174_old,Furumunu,271,8,,,,,0.8865294631629999,2,irregular_correspondence;auto_expert_disagreement,True,statistical
 Naze-24_lightening-1,Naze,24_lightening,çikjara,390,7,,,,,0.8802178759275415,2,irregular_correspondence;auto_expert_disagreement,True,statistical
 Hateruma-142_tosleep-1,Hateruma,142_tosleep,nuQFuɴ,169,6,,,,,0.8764223263459556,2,irregular_correspondence;auto_expert_disagreement,True,statistical
