@@ -132,8 +132,8 @@ def main():
     df = df.merge(irr, on=["cogid", "Language_ID"], how="left")
 
     pct = df[FEATURES].rank(pct=True)
-    df["n_features_used"] = pct.notna().sum(1)
-    df["borrowing_suspicion_score"] = pct.mean(1).where(df.n_features_used >= 3)
+    df["n_features_used"] = pct.notna().sum(axis=1)
+    df["borrowing_suspicion_score"] = pct.mean(axis=1).where(df.n_features_used >= 3)
 
     def tags(i, r):
         t = []
