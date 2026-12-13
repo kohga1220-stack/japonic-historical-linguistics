@@ -1,0 +1,2 @@
+xml,stage,dataset,model,clock,death_rate_prior,bdsky_prior_s,updown_bdsky,n_taxa,n_sites_lex,n_tipdated,tree_prior,bdsky_rho,bytes,sha256
+stage3a_C_sdollo_ucld_reg.xml,3A,C,sdollo,ucld-reg,lognormal,1.0,True,59,677,2,bdsky,0.25,60358,3e898c4a2494d5f597b7981b5a669e3973d941d8147e2562c9f08170a355eb0e

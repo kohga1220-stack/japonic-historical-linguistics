@@ -229,3 +229,18 @@ Duet「言語の木」による 100 万ステップ×2 チェーンパイロッ�
 - 1M パイロット時点で琉球主要 6 クレードはすでに完全収束（`Ryukyuan(10)`: 1.000/1.000, `N-Ryukyuan(2)`: 1.000/1.000, `S-Ryukyuan(8)`: 1.000/1.000, `Miyako(4)`: 1.000/1.000, `Yaeyama(3)`: 0.999/0.996, `Yaeyama+Yonaguni(4)`: 0.741/0.801, `diff <= 0.060`）。
 - `max_diff > 0.1` の 65 クレードはすべて本土方言内部の網状領域（Neighbor-Net `Delta = 0.392` に対応）に集中。
 - 事前指定コア・クレード集合（琉球 6 系統＋本土単系統／八丈の位置）を `max_diff <= 0.10` のゲート対象とし、本土内部の全クレード差は記述的指標として分離報告する案を提示（未決事項として司令塔・Kohga 判断待ち）。
+
+
+---
+
+## v2 再設計・事前登録・長め再パイロット準備（2026-12-14, Duet 案確定）
+
+5 診断モデル結果の分析に基づき、Duet 案の全 7 項目を実施した（再パイロット本体・本番 MCMC は未実行）。
+
+1. **時間尺度の固定**: 年 BP（`date-backward`, 基準年 2000 CE、`OldJapanese 1200–1300 BP`, `MiddleJapanese 350–650 BP`）を固定し、`DeathRateSDolloPrior` を `LogNormal(M=-8.5, S=1.0)`（中央値 `2.03e-4/yr`, 95% CI `[2.86e-5, 1.44e-3]/yr`）、初期根高さ `2,500 BP` に設定。
+2. **BDSKY パラメータ化点検・修正**: `BDSKYBirthRatePrior` / `BDSKYDeathRatePrior` を `LogNormal(M=-6.9, S=1.0)`（97.5% 点 `0.00715/yr`）へ引き締め、`sdolloUpDownOperator`（`weight=5.0`）の `<up>` に `BDSKY.birthRate`・`deathRate`・`samplingRate` を追加（`rho=0.25` 固定、感度 `0.1/0.3`）。
+3. **prior-only 確認**: ローカルで解析的事前分布監査（`scripts/08c_verify_repilot_priors.py`, `results/phase3/repilot_v2_seed42/prior_analytical_audit.csv`）を完了。Mac mini に BEAST2 非導入のため、BEAST2 `sampleFromPrior="true"`（各 200 万ステップ）は Colab ノートブックの Cell 4 に組み込み済み（再パイロット本体の前に自動実行）。
+4. **主モデル（厳格時計＋SDollo）**: `results/phase3/repilot_v2_seed42/xml/stage3a_C_sdollo_strict.xml`（＋対照 `A` 版・`rho=0.1/0.3` 版）を生成・構造検証（重複 ID `0`・参照切れ `0`）。
+5. **感度分析（正則化 UCLD＋SDollo）**: `results/phase3/repilot_v2_seed42/xml/stage3a_C_sdollo_ucld_reg.xml`（`ucldStdev upper="0.5"`, `Exponential(mean=0.10)`）を生成・構造検証。
+6. **長め再パイロット準備**: `notebooks/repilot_5M_beast2_colab.ipynb`（Drive ID: `1E_GAug0AHDa05VMjBkbPygCSzlCe-gL5`、5M ステップ×2 並列、burn-in 25%、完了スキップ再開対応）を配置。
+7. **判定基準の事前登録**: `docs/phase3_repilot_preregistration.json`・`docs/phase3_execution_protocol.md` §6・`scripts/09_evaluate_beast2_trees.py --prereg` に事前登録し、`diag3_strict_clock` 実測データで機械判定の単体検証を完了。

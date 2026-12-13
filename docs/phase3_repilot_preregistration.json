@@ -1,0 +1,230 @@
+{
+  "preregistration_version": "phase3_repilot_v2_2026-12-14",
+  "status": "PRE_REGISTERED_BEFORE_EXECUTION",
+  "branch": "phase3-phylogeny",
+  "tag": "repilot_v2_seed42",
+  "models": {
+    "primary": "stage3a_C_sdollo_strict",
+    "sensitivity_clock": "stage3a_C_sdollo_ucld_reg",
+    "sensitivity_dataset": "stage3a_A_sdollo_strict",
+    "sensitivity_rho": [
+      "stage3a_C_sdollo_strict_rho0.1",
+      "stage3a_C_sdollo_strict_rho0.3"
+    ]
+  },
+  "time_scale": {
+    "unit": "years_BP_ref_2000CE",
+    "tip_dates_bp": {
+      "OldJapanese": [
+        1200,
+        1300
+      ],
+      "MiddleJapanese": [
+        350,
+        650
+      ]
+    },
+    "root_prior_uniform_bp": [
+      1300,
+      6000
+    ],
+    "death_rate_prior": "LogNormal(M=-8.5, S=1.0)",
+    "bdsky_birth_death_prior": "LogNormal(M=-6.9, S=1.0)",
+    "bdsky_sampling_prior": "Exponential(mean=1.0E-4)",
+    "bdsky_rho_fixed": 0.25
+  },
+  "repilot_design": {
+    "chain_length": 5000000,
+    "chains": 2,
+    "seeds": [
+      42,
+      43
+    ],
+    "log_every": 1000,
+    "burnin": 0.25,
+    "prior_only_steps": 2000000
+  },
+  "go_criteria_repilot_to_production": {
+    "max_extrapolated_steps_for_ess200": 60000000,
+    "min_ess_repilot_soft_floor": 17,
+    "max_psrf": 1.05,
+    "core_clades_max_diff": 0.1,
+    "root_height_lower_bound_min_bp": 1350.0,
+    "root_height_upper_bound_max_bp": 5900.0,
+    "prior_vs_posterior_min_width_shrinkage": 0.1,
+    "fallback_if_root_pinned": "If ESS/PSRF/core_clades pass but root_height 95% CI remains pinned to 1300 or 6000 BP, explicitly restrict interpretation to topology/clade-support only (no dated root-age claims) pending commander approval."
+  },
+  "production_pass_criteria": {
+    "min_ess_per_chain": 200.0,
+    "max_psrf": 1.05,
+    "core_clades_max_diff": 0.1
+  },
+  "core_clades": [
+    {
+      "name": "Ryukyuan_10",
+      "taxa": [
+        "Hateruma",
+        "Hirara",
+        "Ikema",
+        "Irafu",
+        "Ishigaki",
+        "Naze",
+        "Okinawa",
+        "Taketomi",
+        "Tarama",
+        "Yonaguni"
+      ]
+    },
+    {
+      "name": "Northern_Ryukyuan_2",
+      "taxa": [
+        "Naze",
+        "Okinawa"
+      ]
+    },
+    {
+      "name": "Southern_Ryukyuan_8",
+      "taxa": [
+        "Hateruma",
+        "Hirara",
+        "Ikema",
+        "Irafu",
+        "Ishigaki",
+        "Taketomi",
+        "Tarama",
+        "Yonaguni"
+      ]
+    },
+    {
+      "name": "Miyako_4",
+      "taxa": [
+        "Hirara",
+        "Ikema",
+        "Irafu",
+        "Tarama"
+      ]
+    },
+    {
+      "name": "Yaeyama_3",
+      "taxa": [
+        "Hateruma",
+        "Ishigaki",
+        "Taketomi"
+      ]
+    },
+    {
+      "name": "Yaeyama_Yonaguni_4",
+      "taxa": [
+        "Hateruma",
+        "Ishigaki",
+        "Taketomi",
+        "Yonaguni"
+      ]
+    },
+    {
+      "name": "Non_Ryukyuan_49",
+      "taxa": [
+        "Aichi",
+        "Akita",
+        "Aomori",
+        "Chiba",
+        "Ehime",
+        "Fukui",
+        "Fukuoka",
+        "Fukushima",
+        "Gifu",
+        "Gunma",
+        "Hachijyo",
+        "Hiroshima",
+        "Hokkaido",
+        "Hyogo",
+        "Ibaraki",
+        "Ishikawa",
+        "Iwate",
+        "Kagawa",
+        "Kagoshima",
+        "Kanagawa",
+        "Kochi",
+        "Kumamoto",
+        "Kyoto",
+        "MiddleJapanese",
+        "Mie",
+        "Miyagi",
+        "Miyazaki",
+        "Nagano",
+        "Nagasaki",
+        "Nara",
+        "Niigata",
+        "Oita",
+        "Okayama",
+        "OldJapanese",
+        "Osaka",
+        "Saga",
+        "Saitama",
+        "Shiga",
+        "Shimane",
+        "Shizuoka",
+        "Tochigi",
+        "Tokushima",
+        "Tokyo",
+        "Tottori",
+        "Toyama",
+        "Wakayama",
+        "Yamagata",
+        "Yamaguchi",
+        "Yamanashi"
+      ]
+    },
+    {
+      "name": "Mainland_Modern_Excl_Hachijyo_46",
+      "taxa": [
+        "Aichi",
+        "Akita",
+        "Aomori",
+        "Chiba",
+        "Ehime",
+        "Fukui",
+        "Fukuoka",
+        "Fukushima",
+        "Gifu",
+        "Gunma",
+        "Hiroshima",
+        "Hokkaido",
+        "Hyogo",
+        "Ibaraki",
+        "Ishikawa",
+        "Iwate",
+        "Kagawa",
+        "Kagoshima",
+        "Kanagawa",
+        "Kochi",
+        "Kumamoto",
+        "Kyoto",
+        "Mie",
+        "Miyagi",
+        "Miyazaki",
+        "Nagano",
+        "Nagasaki",
+        "Nara",
+        "Niigata",
+        "Oita",
+        "Okayama",
+        "Osaka",
+        "Saga",
+        "Saitama",
+        "Shiga",
+        "Shimane",
+        "Shizuoka",
+        "Tochigi",
+        "Tokushima",
+        "Tokyo",
+        "Tottori",
+        "Toyama",
+        "Wakayama",
+        "Yamagata",
+        "Yamaguchi",
+        "Yamanashi"
+      ]
+    }
+  ]
+}

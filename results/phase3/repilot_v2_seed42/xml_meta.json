@@ -1,0 +1,60 @@
+{
+  "datasets": {
+    "A": "expert cognates",
+    "B": "auto cognates lexstat@0.65",
+    "C": "expert cognates + 06c borrowing mask",
+    "3B": "C on Grambank-mapped taxa + Grambank binary"
+  },
+  "root_prior_uniform_bp": [
+    1300.0,
+    6000.0
+  ],
+  "tree_prior": "auto",
+  "bdsky_rho": 0.25,
+  "rho_sensitivity": [],
+  "tip_dates": [
+    {
+      "Language_ID": "OldJapanese",
+      "lower_bp": 1200,
+      "upper_bp": 1300,
+      "basis": "上代日本語 (奈良時代 710-794 年前後の文献語) の時代区分による幅。基準年 = 西暦2000年 (BP=2000-西暦)",
+      "status": "確定 (Gemini 検証, 2026-12): 1200-1300 BP 維持。Source = Jodaigojiten1967;YasumotoHonda1978 (時代別国語大辞典 上代編 ほか)"
+    },
+    {
+      "Language_ID": "MiddleJapanese",
+      "lower_bp": 350,
+      "upper_bp": 650,
+      "basis": "leejaponic forms.csv の MiddleJapanese 208 語形の Source は全て Muromachijidaigo2001 (時代別国語大辞典 室町時代編, 三省堂 2001)。室町期 (おおむね西暦1336-1573年) を中心に西暦1350-1650年 = 650-350 BP。基準年 = 西暦2000年",
+      "status": "確定 (Gemini 検証, 2026-12): 350-650 BP。平安期資料が混在する場合でも上限は 800 BP まで。sources.bib 上は平安期資料の混在なし"
+    }
+  ],
+  "grambank": {},
+  "matrices": {
+    "A": {
+      "n_taxa": 59,
+      "n_cols": 677,
+      "frac_present": 0.28448038454798086,
+      "frac_missing": 0.048469068422502065
+    },
+    "C": {
+      "n_taxa": 59,
+      "n_cols": 677,
+      "frac_present": 0.28407981373457175,
+      "frac_missing": 0.04886963923591117
+    }
+  },
+  "inputs": {
+    "mask_tsv": {
+      "path": "data/derived/phase3/main_seed42/borrowing_mask.tsv",
+      "sha256": "79d3f8070b93294095b42cd5f1b123df501d96e8b3e3227754c0a4403b8e82ec",
+      "n_masked": 16
+    }
+  },
+  "versions": {
+    "python": "3.14.4",
+    "lingpy": "2.6.14",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "beast_target": "BEAST 2.7.x (BEAST.base) + Babel >= 0.4.0 for sdollo"
+}

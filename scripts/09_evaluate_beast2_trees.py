@@ -173,6 +173,8 @@ def main():
     ap.add_argument("--burnin", type=float, default=0.1)
     ap.add_argument("--ref", nargs="*", default=[f"nj_phase1={ROOT / 'results/language_tree/nj_tree.nwk'}"])
     ap.add_argument("--prior-log", type=Path, default=None, help="prior-only の .log (指定時は prior_vs_posterior.csv を出力)")
+    ap.add_argument("--prereg", type=Path, default=None, help="事前登録 JSON (docs/phase3_repilot_preregistration.json)")
+    ap.add_argument("--chain-length", type=int, default=None, help="外挿計算用の実チェーン長 (未指定時はログ最終 Sample)")
     ap.add_argument("--tag", default="main_seed42")
     args = ap.parse_args()
     out = ROOT / "results" / "phase3" / args.tag / "eval" / args.name
@@ -242,6 +244,65 @@ def main():
 
     max_diff = float(C.max_diff.max()) if len(C) else 0.0
     psrf_ok = (max_psrf is None) or (max_psrf < PSRF_MAX)
+
+    # 事前登録基準の評価 (--prereg 指定時)
+    prereg_eval = None
+    if args.prereg is not None and args.prereg.exists():
+        pr = json.loads(args.prereg.read_text(encoding="utf-8"))
+        go = pr["go_criteria_repilot_to_production"]
+        core_rows = []
+        for cc_spec in pr["core_clades"]:
+            key = frozenset(cc_spec["taxa"])
+            ps = [fr.get(key, 0.0) for fr in freqs]
+            core_rows.append({
+                "clade_name": cc_spec["name"],
+                "size": len(key),
+                **{f"p_chain{i + 1}": v for i, v in enumerate(ps)},
+                "max_diff": max(ps) - min(ps),
+            })
+        CC = pd.DataFrame(core_rows)
+        CC.to_csv(out / "core_clades.csv", index=False)
+        core_max_diff = float(CC["max_diff"].max()) if len(CC) else 0.0
+
+        # 事後 TreeHeight 95% CI (全チェーン結合・burnin 後)
+        comb_logs = pd.concat(logs, ignore_index=True)
+        th_col = next((col for col in comb_logs.columns if "treeheight" in col.lower()), None)
+        th_lo, th_med, th_hi = (None, None, None)
+        if th_col is not None:
+            th_vals = comb_logs[th_col].to_numpy(dtype=float)
+            th_lo = float(np.quantile(th_vals, 0.025))
+            th_med = float(np.median(th_vals))
+            th_hi = float(np.quantile(th_vals, 0.975))
+
+        chain_len = args.chain_length
+        if chain_len is None and "Sample" in logs[0].columns:
+            chain_len = int(logs[0]["Sample"].max())
+        min_ess_val = float(per_chain_min.min())
+        extrap_steps = (float(chain_len) * (ESS_MIN / min_ess_val)) if (chain_len and min_ess_val > 0) else float("inf")
+
+        dating_ok = (
+            th_lo is not None and th_hi is not None
+            and th_lo >= float(go["root_height_lower_bound_min_bp"])
+            and th_hi <= float(go["root_height_upper_bound_max_bp"])
+        )
+        steps_ok = extrap_steps <= float(go["max_extrapolated_steps_for_ess200"])
+        core_ok = core_max_diff <= float(go["core_clades_max_diff"])
+        psrf_prereg_ok = (max_psrf is None) or (max_psrf < float(go["max_psrf"]))
+        prereg_eval = {
+            "preregistration_version": pr.get("preregistration_version"),
+            "chain_length": chain_len,
+            "core_max_clade_diff": core_max_diff,
+            "core_clades_pass": bool(core_ok),
+            "extrapolated_steps_for_ess200": extrap_steps,
+            "extrapolated_steps_pass": bool(steps_ok),
+            "psrf_pass": bool(psrf_prereg_ok),
+            "treeheight_ci95_bp": [th_lo, th_med, th_hi],
+            "dating_interpretable": bool(dating_ok),
+            "repilot_go_dated": bool(steps_ok and psrf_prereg_ok and core_ok and dating_ok),
+            "repilot_go_topology_only": bool(steps_ok and psrf_prereg_ok and core_ok),
+            "production_pass_core": bool(min_ess_val >= ESS_MIN and psrf_prereg_ok and core_ok),
+        }
+
     summary = {
         "name": args.name, "chains": [rel(c) for c in args.chains], "burnin": args.burnin,
         "n_samples_per_chain": [len(d) for d in logs], "n_trees_per_chain": [len(s) for s in samples],
@@ -254,6 +315,7 @@ def main():
         "root_height_median": tree.attrs.get("height"),
         "rf": rf_rows,
         "prior_vs_posterior": prior_cmp_summary,
+        "prereg_eval": prereg_eval,
         "pass": bool(per_chain_min.min() >= ESS_MIN and psrf_ok and max_diff <= CLADE_DIFF_MAX),
         "criteria": {"min_ess": ESS_MIN, "max_psrf": PSRF_MAX, "max_clade_diff": CLADE_DIFF_MAX},
     }

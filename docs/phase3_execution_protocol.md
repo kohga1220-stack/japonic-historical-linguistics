@@ -74,3 +74,22 @@
 2. **主要クレード事後確率（Pellard 2015 参照）**: 琉球諸語単系統、北琉球（名瀬・沖縄）、南琉球（宮古・八重山・与那国）、宮古（平良・池間・伊良部・多良間）、八重山＋与那国、八丈の位置づけ。
 3. **借用マスク効果（Greenhill et al. 2009 予測検証）**: Dataset A（無マスク）vs Dataset C（16 語形マスク）でのルート年代差・琉球分岐年代差・MCC 樹間 RF 距離。
 4. **本土方言の解釈境界**: Neighbor-Net（Delta `0.392`）を踏まえ、本土 49 方言内の低事後確率分岐は単一樹として断定せず網状構造と併読する。
+
+
+---
+
+## 6. v2 改訂仕様・再パイロット判定基準の事前登録（2026-12-14, Duet 案確定）
+
+1M パイロット No-Go および 5 診断モデル結果を受け、再パイロット実行前に以下の改訂仕様と判定基準を事前登録（`docs/phase3_repilot_preregistration.json`）し、`scripts/09_evaluate_beast2_trees.py --prereg` へ実装した。
+
+### 6.1 改訂モデル設定（`--tag repilot_v2_seed42`）
+1. **時間尺度の固定**: 単位は年 BP（基準年 2000 CE、`date-backward`）、`OldJapanese = 1200–1300 BP`、`MiddleJapanese = 350–650 BP`、`rootAge = Uniform(1300, 6000)` 維持。`DeathRateSDolloPrior` を旧 `Exp(1.0e-4)` から `LogNormal(M=-8.5, S=1.0)`（中央値 `2.03e-4/yr`、95% CI `[2.86e-5, 1.44e-3]/yr`）へ改訂し、`RandomTree` 初期根高さを `2,500 BP` に設定。
+2. **BDSKY パラメータ化点検・修正**: `BDSKYBirthRatePrior` / `BDSKYDeathRatePrior` を `LogNormal(M=-6.9, S=1.0)`（97.5% 点 `0.00715/yr`、旧 `S=2.0` の `0.0508/yr` 発散裾を遮断）へ改訂。`sdolloUpDownOperator`（`weight=5.0`）の `<up>` に `BDSKY.birthRate`・`BDSKY.deathRate`・`BDSKY.samplingRate` を追加して `Tree`（`<down>`）と次元整合連動。`rho=0.25` 固定（感度 `0.1 / 0.3`）。
+3. **主モデル**: `stage3a_C_sdollo_strict.xml`（**厳格時計 `StrictClockModel` + SDollo**、Dataset C 16 語形マスク、59 taxa, 677 sites）。対照として Dataset A 版 `stage3a_A_sdollo_strict.xml` および `rho=0.1/0.3` 版を生成。
+4. **感度分析モデル**: `stage3a_C_sdollo_ucld_reg.xml`（**正則化 UCLD + SDollo**: `ucldStdev` に `upper="0.5"`・`Exponential(mean=0.10)` を課し、旧 `Gamma` の `>1.0` 暴走・50 倍二峰性を遮断）。
+
+### 6.2 事前登録 Go / No-Go 判定基準（再パイロット 5M ステップ × 2 チェーン、burn-in 25%）
+1. **prior-only 確認**: 実行前に `sampleFromPrior="true"`（200 万ステップ）で両モデルの実効事前分布を確認し、`--prior-log` 比較で `TreeHeight`・`deathRate.SDollo` の区間幅収縮（`width_shrinkage > 0.10`）を検証。
+2. **ESS・必要ステップ数**: 全連続パラメータの最小 ESS から外挿した ESS ≥ 200 必要長が **6,000 万ステップ以下**（5M 時点で `min_ess >= 17` 相当）かつ **最大 PSRF < 1.05**。
+3. **事前指定コア・クレード収束（8 系統）**: `Ryukyuan_10`, `Northern_Ryukyuan_2`, `Southern_Ryukyuan_8`, `Miyako_4`, `Yaeyama_3`, `Yaeyama_Yonaguni_4`, `Non_Ryukyuan_49`, `Mainland_Modern_Excl_Hachijyo_46` についてチェーン間差最大値 **`<= 0.10`**（本土内部の網状細分クレードは記述指標として分離報告）。
+4. **根年代の境界分離**: 事後 `TreeHeight` の 95% CI が下端 **`>= 1,350 BP`** かつ上端 **`<= 5,900 BP`** を満たせば `repilot_go_dated = true`。ESS・PSRF・コア・クレードは合格するが境界張り付きが残る場合は `repilot_go_topology_only = true` として「年代非解釈・樹形専用」へ明示的に切り替える。
