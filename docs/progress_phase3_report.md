@@ -195,3 +195,37 @@ Greenhill et al. (2020) の標準検証手順および評価メモ M4（`rootAge
 - 06スコア設計所見（次フェーズ向け）: 実データでも61_fog(32)・86_tongue(21)で53%占有、f5過大寄与、133_at短語形ɴ混入あり→(概念×cogid)集約・f5分離・語長フィルタを推奨
 - 容量影響: results/phase3/main_seed42 3.9MB、data/derived/phase3 1.4MB、空き容量 86.87 GiB → 86.81 GiB（-61 MiB）、原データ非改変
 ```
+
+
+---
+
+## パイロット No-Go 検証・5診断モデル準備（2026-12-14）
+
+Duet「言語の木」による 100 万ステップ×2 チェーンパイロット（`pilot_1M_main_seed42`）の **No-Go 判定**を受け、以下を実施した（本番 2,000 万ステップ MCMC は未開始）。
+
+### 1. 数値食い違いの出所特定
+- 共有された `TreeHeight 3133.9` / `ESS 1049.8` / `R-hat 1.0001` は、Drive `MyDrive/comp-hist-ling/phase3_beast2/pilot_1M_main_seed42/` 配下のいずれのファイルにも存在しない。
+- Drive 上の実測ファイル:
+  - `prior_only/prior_only_production_equiv.csv`: `stage3a_C_sdollo` 20M prior-only `TreeHeight_median = 3,354.02 BP`（95% CI `1,474.1–5,809.3`、`p<1350 = 0.0072`）。過去の 200k preflight prior-only 中央値は `3,125.9 BP`。
+  - `eval/stage3a_C_sdollo/summary.json`: 1M×2 チェーン事後評価は `pass = false`、`root_height_median = 1,318.76 BP`（95% CI `1,300.71–1,400.12 BP`、下限 1,300 BP 張り付き、`prior_vs_posterior` 区間重複 0.0）、`min_ess = 4.30`（`posterior`、`BDSKY.birthRate = 6.60`、`ucldStdev = 11.44`）、`max_psrf = 1.0362`、`max_clade_diff = 1.0`、`asdsf_ge_0.1 = 0.321`。
+  - `pilot_timing.json`: 1M×2 チェーン並列（2 vCPU Xeon 2.20 GHz）= `1,200.67 秒`（20.0 分）、20M 外挿 `6.67 時間`。
+
+### 2. 5診断モデル XML の生成・検証と Colab ランナー準備
+- 生成スクリプト: `scripts/08b_prepare_diagnostic_xmls.py`
+- 出力先: `results/phase3/main_seed42/xml_diag/`（全 5 本で XML パース正常、ID 重複 0、参照切れ 0）
+  1. `diag1_no_root_prior.xml`（59 taxa, 677 sites）: `rootAge.prior` 除去
+  2. `diag2_ctmc.xml`（59 taxa, 678 sites）: Binary CTMC（Gamma4 + ascertainment）
+  3. `diag3_strict_clock.xml`（59 taxa, 677 sites）: UCLD → `StrictClockModel`（`clock.rate=1.0` 固定）
+  4. `diag4_oj_mainland.xml`（59 taxa, 677 sites）: 非琉球 49 変種（本土 46 + 八丈 + 上代/中世日本語）の単系統制約 `MRCAPrior`（`RandomTree` 制約連動済み）
+  5. `diag5_no_historical.xml`（57 taxa, 653 sites）: `OldJapanese`・`MiddleJapanese` 除外（Gernhard08）
+- Colab ノートブック: `notebooks/diag_5models_beast2_colab.ipynb`（Drive ID: `1HmZWUuFqcJv5CePy6FetYhHmK6V5CIHZ`）
+- 実行見込み: 各 1M ステップ×2 チェーン並列（seed 42/43）、全 5 本直列で約 **75〜95 分**（完了済みチェーンは自動スキップ）。
+
+### 3. UpDownOperator への BDSKY 3 率追加の検証
+- 実測ログ `seed42_stage3a_C_sdollo.log`（burn-in 後）で `BDSKY.birthRate`（平均 `0.063`、事前中央値の 30 倍超）と `BDSKY.deathRate`（平均 `0.060`、同 150 倍）が極端な尾根相関（Spearman `r = 0.992`）を形成し、`deathRate.SDollo` とも強い正相関（`r = 0.544` / `0.527`）を示す。
+- 次元解析上も時間スケール $c$（`down`: `Tree`）に対し時間当たり速度（`deathRate.SDollo`, `BDSKY.birthRate`, `BDSKY.deathRate`, `BDSKY.samplingRate`）を $1/c$（`up`）で同時スケーリングするのが整合的であり、追加を強く推奨する（さらに `birthRate`/`deathRate` 尾根専用の連動オペレータ検討も候補）。
+
+### 4. 収束判定の事前指定クレード案
+- 1M パイロット時点で琉球主要 6 クレードはすでに完全収束（`Ryukyuan(10)`: 1.000/1.000, `N-Ryukyuan(2)`: 1.000/1.000, `S-Ryukyuan(8)`: 1.000/1.000, `Miyako(4)`: 1.000/1.000, `Yaeyama(3)`: 0.999/0.996, `Yaeyama+Yonaguni(4)`: 0.741/0.801, `diff <= 0.060`）。
+- `max_diff > 0.1` の 65 クレードはすべて本土方言内部の網状領域（Neighbor-Net `Delta = 0.392` に対応）に集中。
+- 事前指定コア・クレード集合（琉球 6 系統＋本土単系統／八丈の位置）を `max_diff <= 0.10` のゲート対象とし、本土内部の全クレード差は記述的指標として分離報告する案を提示（未決事項として司令塔・Kohga 判断待ち）。

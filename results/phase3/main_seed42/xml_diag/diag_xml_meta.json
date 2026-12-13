@@ -1,0 +1,62 @@
+{
+  "tag": "main_seed42",
+  "source_sdollo_sha256": "e0a94055099ae6f0f5cbce42bbd4cdaffbf5a4bc51550c7c26f41464dd44bac4",
+  "source_ctmc_sha256": "d2ab6625d25e8f602f2d6f24259e1418de4b5ce82f012012d15aec6a1f7fa18e",
+  "diagnostics": [
+    {
+      "xml": "diag1_no_root_prior.xml",
+      "n_taxa": 59,
+      "n_sites_lex": 677,
+      "n_ids": 202,
+      "n_dups": 0,
+      "n_dangling_refs": 0,
+      "bytes": 59958,
+      "sha256": "850b3e92c240d4c93cbbc4f134dfa607b54b8430d204e4437eab676c3b9c3a6e",
+      "description": "SDollo + UCLD + BDSKY(rho=0.25), rootAge.prior removed"
+    },
+    {
+      "xml": "diag2_ctmc.xml",
+      "n_taxa": 59,
+      "n_sites_lex": 678,
+      "n_ids": 207,
+      "n_dups": 0,
+      "n_dangling_refs": 0,
+      "bytes": 60427,
+      "sha256": "d2ab6625d25e8f602f2d6f24259e1418de4b5ce82f012012d15aec6a1f7fa18e",
+      "description": "Binary CTMC(Gamma4+asc) + UCLD + BDSKY(rho=0.25) [copy of stage3a_C_ctmc]"
+    },
+    {
+      "xml": "diag3_strict_clock.xml",
+      "n_taxa": 59,
+      "n_sites_lex": 677,
+      "n_ids": 192,
+      "n_dups": 0,
+      "n_dangling_refs": 0,
+      "bytes": 58832,
+      "sha256": "07d60b2a5e3fc6ed172ebd841fbcf90fa94452e90a722b97fbfcb718ffe7988a",
+      "description": "SDollo + StrictClock(rate=1.0) + BDSKY(rho=0.25)"
+    },
+    {
+      "xml": "diag4_oj_mainland.xml",
+      "n_taxa": 59,
+      "n_sites_lex": 677,
+      "n_ids": 206,
+      "n_dups": 0,
+      "n_dangling_refs": 0,
+      "bytes": 62784,
+      "sha256": "f3900fedc5cac231b91fa53a85684a435b2acb3ee6c5380c10a32d405fb1fc42",
+      "description": "SDollo + UCLD + BDSKY(rho=0.25) + monophyletic(49 non-Ryukyuan incl. OJ/MJ)"
+    },
+    {
+      "xml": "diag5_no_historical.xml",
+      "n_taxa": 57,
+      "n_sites_lex": 653,
+      "n_ids": 183,
+      "n_dups": 0,
+      "n_dangling_refs": 0,
+      "bytes": 54906,
+      "sha256": "3372aecbd5d7913f541802772b2c44f0b3e6d64472d1a5fc1ae01831c07ab542",
+      "description": "SDollo + UCLD + Gernhard08 (57 extant taxa, OJ/MJ removed)"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+xml,n_taxa,n_sites_lex,n_ids,n_dups,n_dangling_refs,bytes,sha256,description
+diag1_no_root_prior.xml,59,677,202,0,0,59958,850b3e92c240d4c93cbbc4f134dfa607b54b8430d204e4437eab676c3b9c3a6e,"SDollo + UCLD + BDSKY(rho=0.25), rootAge.prior removed"
+diag2_ctmc.xml,59,678,207,0,0,60427,d2ab6625d25e8f602f2d6f24259e1418de4b5ce82f012012d15aec6a1f7fa18e,Binary CTMC(Gamma4+asc) + UCLD + BDSKY(rho=0.25) [copy of stage3a_C_ctmc]
+diag3_strict_clock.xml,59,677,192,0,0,58832,07d60b2a5e3fc6ed172ebd841fbcf90fa94452e90a722b97fbfcb718ffe7988a,SDollo + StrictClock(rate=1.0) + BDSKY(rho=0.25)
+diag4_oj_mainland.xml,59,677,206,0,0,62784,f3900fedc5cac231b91fa53a85684a435b2acb3ee6c5380c10a32d405fb1fc42,SDollo + UCLD + BDSKY(rho=0.25) + monophyletic(49 non-Ryukyuan incl. OJ/MJ)
+diag5_no_historical.xml,57,653,183,0,0,54906,3372aecbd5d7913f541802772b2c44f0b3e6d64472d1a5fc1ae01831c07ab542,"SDollo + UCLD + Gernhard08 (57 extant taxa, OJ/MJ removed)"
