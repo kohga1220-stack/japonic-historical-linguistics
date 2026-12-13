@@ -147,7 +147,7 @@ Yonaguni=0
     <operator id="relaxedUpDownOperator" spec="UpDownOperator" scaleFactor="0.75" weight="3.0"><up idref="ucldMean"/><down idref="Tree"/></operator>
 
 
-    <logger id="tracelog" spec="Logger" fileName="$(filebase).log" logEvery="$(logEvery=10000)" model="@posterior" sanitiseHeaders="true" sort="smart">
+    <logger id="tracelog" spec="Logger" fileName="$(filebase).log" logEvery="$(logEvery=5000)" model="@posterior" sanitiseHeaders="true" sort="smart">
         <log idref="posterior"/>
         <log idref="likelihood"/>
         <log idref="prior"/>

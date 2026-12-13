@@ -235,6 +235,9 @@ def build_xml(name: str, taxa: list[str], data_blocks: str, parts: list[tuple], 
                 '    <operator id="relaxedUpDownOperator" spec="UpDownOperator" scaleFactor="0.75" weight="3.0">'
                 '<up idref="ucldMean"/><down idref="Tree"/></operator>']
         logs.append('        <log idref="ucldMean"/>')
+    else:
+        ops.append('    <operator id="sdolloUpDownOperator" spec="UpDownOperator" scaleFactor="0.75" weight="3.0">'
+                   '<up idref="deathRate.SDollo"/><down idref="Tree"/></operator>')
 
     tip_priors, tip_ops = [], []
     for r in td.itertuples():
@@ -324,7 +327,7 @@ def build_xml(name: str, taxa: list[str], data_blocks: str, parts: list[tuple], 
 {chr(10).join(ops)}
 {chr(10).join(tip_ops)}
 
-    <logger id="tracelog" spec="Logger" fileName="$(filebase).log" logEvery="$(logEvery=10000)" model="@posterior" sanitiseHeaders="true" sort="smart">
+    <logger id="tracelog" spec="Logger" fileName="$(filebase).log" logEvery="$(logEvery=5000)" model="@posterior" sanitiseHeaders="true" sort="smart">
         <log idref="posterior"/>
         <log idref="likelihood"/>
         <log idref="prior"/>

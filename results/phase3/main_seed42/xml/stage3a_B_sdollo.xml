@@ -282,10 +282,11 @@ Yonaguni=0
     <operator id="CategoriesSwapOperator" spec="SwapOperator" intparameter="@rateCategories" weight="10.0"/>
     <operator id="CategoriesUniform" spec="UniformOperator" parameter="@rateCategories" weight="10.0"/>
     <operator id="deathRateSDolloScaler" spec="ScaleOperator" parameter="@deathRate.SDollo" scaleFactor="0.5" weight="3.0"/>
+    <operator id="sdolloUpDownOperator" spec="UpDownOperator" scaleFactor="0.75" weight="3.0"><up idref="deathRate.SDollo"/><down idref="Tree"/></operator>
     <operator id="tipDatesRW.OldJapanese" spec="TipDatesRandomWalker" tree="@Tree" taxonset="@tipSet.OldJapanese" windowSize="50.0" weight="1.0"/>
     <operator id="tipDatesRW.MiddleJapanese" spec="TipDatesRandomWalker" tree="@Tree" taxonset="@tipSet.MiddleJapanese" windowSize="50.0" weight="1.0"/>
 
-    <logger id="tracelog" spec="Logger" fileName="$(filebase).log" logEvery="$(logEvery=10000)" model="@posterior" sanitiseHeaders="true" sort="smart">
+    <logger id="tracelog" spec="Logger" fileName="$(filebase).log" logEvery="$(logEvery=5000)" model="@posterior" sanitiseHeaders="true" sort="smart">
         <log idref="posterior"/>
         <log idref="likelihood"/>
         <log idref="prior"/>

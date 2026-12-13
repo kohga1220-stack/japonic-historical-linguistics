@@ -148,9 +148,10 @@ Yonaguni=0
     <operator id="deathRateSDolloScaler" spec="ScaleOperator" parameter="@deathRate.SDollo" scaleFactor="0.5" weight="3.0"/>
     <operator id="mutationRateScaler.grambank" spec="ScaleOperator" parameter="@mutationRate.grambank" scaleFactor="0.5" weight="1.0"/>
     <operator id="FrequenciesExchanger.grambank" spec="DeltaExchangeOperator" delta="0.01" weight="0.5"><parameter idref="freqParam.grambank"/></operator>
+    <operator id="sdolloUpDownOperator" spec="UpDownOperator" scaleFactor="0.75" weight="3.0"><up idref="deathRate.SDollo"/><down idref="Tree"/></operator>
 
 
-    <logger id="tracelog" spec="Logger" fileName="$(filebase).log" logEvery="$(logEvery=10000)" model="@posterior" sanitiseHeaders="true" sort="smart">
+    <logger id="tracelog" spec="Logger" fileName="$(filebase).log" logEvery="$(logEvery=5000)" model="@posterior" sanitiseHeaders="true" sort="smart">
         <log idref="posterior"/>
         <log idref="likelihood"/>
         <log idref="prior"/>

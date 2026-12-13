@@ -33,7 +33,55 @@ from phase3_common import (Node, clades, node_heights, parse_newick, read_beast_
                            to_newick)
 
 ROOT = Path(__file__).resolve().parents[1]
-ESS_MIN, CLADE_DIFF_MAX = 200.0, 0.1
+ESS_MIN, PSRF_MAX, CLADE_DIFF_MAX = 200.0, 1.05, 0.1
+
+
+def psrf(chains: list[np.ndarray]) -> float:
+    """Gelman-Rubin R-hat (PSRF)。2チェーン未満・定数列・標本不足は nan。"""
+    m = len(chains)
+    if m < 2:
+        return float("nan")
+    n = min(len(c) for c in chains)
+    if n < 4:
+        return float("nan")
+    arr = np.vstack([np.asarray(c[:n], dtype=float) for c in chains])
+    if np.allclose(arr, arr[0, 0]):
+        return float("nan")
+    w = float(np.mean(np.var(arr, axis=1, ddof=1)))
+    if w <= 0.0:
+        return float("nan")
+    b = float(n * np.var(np.mean(arr, axis=1), ddof=1))
+    v_hat = ((n - 1.0) / n) * w + (1.0 / n) * b
+    return float(math.sqrt(max(v_hat / w, 0.0)))
+
+
+def compare_prior_posterior(prior_df: pd.DataFrame, post_df: pd.DataFrame) -> pd.DataFrame:
+    """共通連続パラメータの prior vs posterior 比較表を生成する。"""
+    common = [c for c in post_df.columns if c != "Sample" and c in prior_df.columns]
+    rows = []
+    for p in common:
+        pr = prior_df[p].dropna().to_numpy(dtype=float)
+        po = post_df[p].dropna().to_numpy(dtype=float)
+        if len(pr) < 4 or len(po) < 4:
+            continue
+        if np.allclose(pr, pr[0]) and np.allclose(po, po[0]):
+            continue
+        pr_med, pr_lo, pr_hi = float(np.median(pr)), float(np.quantile(pr, 0.025)), float(np.quantile(pr, 0.975))
+        po_med, po_lo, po_hi = float(np.median(po)), float(np.quantile(po, 0.025)), float(np.quantile(po, 0.975))
+        pr_w = pr_hi - pr_lo
+        po_w = po_hi - po_lo
+        shrink = round(1.0 - po_w / pr_w, 4) if pr_w > 0 else float("nan")
+        inter = max(0.0, min(pr_hi, po_hi) - max(pr_lo, po_lo))
+        union = max(pr_hi, po_hi) - min(pr_lo, po_lo)
+        overlap = round(inter / union, 4) if union > 0 else float("nan")
+        rows.append({
+            "parameter": p,
+            "prior_median": round(pr_med, 6), "prior_q025": round(pr_lo, 6), "prior_q975": round(pr_hi, 6),
+            "post_median": round(po_med, 6), "post_q025": round(po_lo, 6), "post_q975": round(po_hi, 6),
+            "prior_width95": round(pr_w, 6), "post_width95": round(po_w, 6),
+            "width_shrinkage": shrink, "interval_overlap": overlap,
+        })
+    return pd.DataFrame(rows)
 
 
 def ess(x: np.ndarray) -> float:
@@ -124,6 +172,7 @@ def main():
     ap.add_argument("--name", required=True)
     ap.add_argument("--burnin", type=float, default=0.1)
     ap.add_argument("--ref", nargs="*", default=[f"nj_phase1={ROOT / 'results/language_tree/nj_tree.nwk'}"])
+    ap.add_argument("--prior-log", type=Path, default=None, help="prior-only の .log (指定時は prior_vs_posterior.csv を出力)")
     ap.add_argument("--tag", default="main_seed42")
     args = ap.parse_args()
     out = ROOT / "results" / "phase3" / args.tag / "eval" / args.name
@@ -134,16 +183,33 @@ def main():
     rows = []
     for p in params:
         r = {"parameter": p}
-        for i, d in enumerate(logs):
-            r[f"ess_chain{i + 1}"] = ess(d[p].to_numpy())
-            r[f"mean_chain{i + 1}"] = float(d[p].mean())
+        arrs = [d[p].to_numpy(dtype=float) for d in logs]
+        for i, arr in enumerate(arrs):
+            r[f"ess_chain{i + 1}"] = ess(arr)
+            r[f"mean_chain{i + 1}"] = float(np.mean(arr))
         r["ess_combined"] = float(np.nansum([r[f"ess_chain{i + 1}"] for i in range(len(logs))]))
+        r["psrf"] = psrf(arrs)
         rows.append(r)
     E = pd.DataFrame(rows)
     E.to_csv(out / "ess.csv", index=False)
     ess_cols = [c for c in E.columns if c.startswith("ess_chain")]
     per_chain_min = E[ess_cols].min(axis=1)
     min_idx = int(per_chain_min.idxmin())
+    psrf_valid = E["psrf"].dropna()
+    max_psrf = float(psrf_valid.max()) if len(psrf_valid) else None
+    max_psrf_param = str(E.loc[psrf_valid.idxmax(), "parameter"]) if len(psrf_valid) else None
+
+    prior_cmp_summary = None
+    if args.prior_log is not None and args.prior_log.exists():
+        prior_df = read_log(args.prior_log, args.burnin)
+        post_comb = pd.concat(logs, ignore_index=True)
+        pvp = compare_prior_posterior(prior_df, post_comb)
+        pvp.to_csv(out / "prior_vs_posterior.csv", index=False)
+        prior_cmp_summary = {
+            "prior_log": rel(args.prior_log),
+            "n_params_compared": int(len(pvp)),
+            "treeheight": pvp[pvp["parameter"].str.lower().str.contains("treeheight")].to_dict(orient="records"),
+        }
 
     samples = [tree_sample(c / f"{args.name}.trees", args.burnin) for c in args.chains]
     taxa = sorted(samples[0][0].leaves())
@@ -175,21 +241,25 @@ def main():
     pd.DataFrame(rf_rows).to_csv(out / "rf.csv", index=False)
 
     max_diff = float(C.max_diff.max()) if len(C) else 0.0
+    psrf_ok = (max_psrf is None) or (max_psrf < PSRF_MAX)
     summary = {
         "name": args.name, "chains": [rel(c) for c in args.chains], "burnin": args.burnin,
         "n_samples_per_chain": [len(d) for d in logs], "n_trees_per_chain": [len(s) for s in samples],
         "min_ess": float(per_chain_min.min()), "min_ess_parameter": E.parameter[min_idx],
+        "max_psrf": max_psrf, "max_psrf_parameter": max_psrf_param,
         "max_clade_diff": max_diff,
         "asdsf_ge_0.1": float(big.max_diff.mean()) if len(big) else 0.0,
         "n_clades_compared": int(len(C)), "mcc_source_index": best,
         "mcc_log_clade_credibility": math.fsum(math.log(post[c]) for c in clades(tree, taxa)),
         "root_height_median": tree.attrs.get("height"),
         "rf": rf_rows,
-        "pass": bool(per_chain_min.min() >= ESS_MIN and max_diff <= CLADE_DIFF_MAX),
-        "criteria": {"min_ess": ESS_MIN, "max_clade_diff": CLADE_DIFF_MAX},
+        "prior_vs_posterior": prior_cmp_summary,
+        "pass": bool(per_chain_min.min() >= ESS_MIN and psrf_ok and max_diff <= CLADE_DIFF_MAX),
+        "criteria": {"min_ess": ESS_MIN, "max_psrf": PSRF_MAX, "max_clade_diff": CLADE_DIFF_MAX},
     }
     (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2, default=float) + "\n")
-    print(json.dumps({k: summary[k] for k in ("name", "min_ess", "min_ess_parameter", "max_clade_diff",
+    print(json.dumps({k: summary[k] for k in ("name", "min_ess", "min_ess_parameter", "max_psrf",
+                                              "max_psrf_parameter", "max_clade_diff",
                                               "asdsf_ge_0.1", "root_height_median", "pass")}, ensure_ascii=False))
 
 

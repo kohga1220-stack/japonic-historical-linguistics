@@ -282,7 +282,7 @@ Yonaguni=0
     <operator id="tipDatesRW.OldJapanese" spec="TipDatesRandomWalker" tree="@Tree" taxonset="@tipSet.OldJapanese" windowSize="50.0" weight="1.0"/>
     <operator id="tipDatesRW.MiddleJapanese" spec="TipDatesRandomWalker" tree="@Tree" taxonset="@tipSet.MiddleJapanese" windowSize="50.0" weight="1.0"/>
 
-    <logger id="tracelog" spec="Logger" fileName="$(filebase).log" logEvery="$(logEvery=10000)" model="@posterior" sanitiseHeaders="true" sort="smart">
+    <logger id="tracelog" spec="Logger" fileName="$(filebase).log" logEvery="$(logEvery=5000)" model="@posterior" sanitiseHeaders="true" sort="smart">
         <log idref="posterior"/>
         <log idref="likelihood"/>
         <log idref="prior"/>
