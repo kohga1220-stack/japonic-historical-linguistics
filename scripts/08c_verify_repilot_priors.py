@@ -111,17 +111,13 @@ def analytical_priors() -> pd.DataFrame:
         "q025": exp_s.ppf(0.025), "median": exp_s.ppf(0.5), "q975": exp_s.ppf(0.975),
         "interpretation": "歴史変種 2 点 / 約 1,300 年の連続サンプリング率",
     })
-    # 4. ucldStdev (v2 regularized sensitivity)
-    # Truncated Exponential(mean=0.10) on [0, 0.5]
-    cdf_05 = stats.expon(scale=0.10).cdf(0.5)
-    q025_u = stats.expon(scale=0.10).ppf(0.025 * cdf_05)
-    q50_u = stats.expon(scale=0.10).ppf(0.50 * cdf_05)
-    q975_u = stats.expon(scale=0.10).ppf(0.975 * cdf_05)
+    # 4. ucldStdev (v2.1 regularized sensitivity: untruncated Exponential(mean=0.10), no upper bound)
+    exp_u = stats.expon(scale=0.10)
     rows.append({
-        "parameter": "ucldStdev (v2 正則化感度)",
-        "distribution": "Exp(mean=0.10), upper=0.5",
-        "q025": q025_u, "median": q50_u, "q975": q975_u,
-        "interpretation": "枝間速度変動を最大 CV~0.5 に正則化（旧 Gamma の >1.0 暴走・50倍二峰性を遮断）",
+        "parameter": "ucldStdev (v2.1 正則化感度)",
+        "distribution": "Exponential(mean=0.10), no upper",
+        "q025": exp_u.ppf(0.025), "median": exp_u.ppf(0.5), "q975": exp_u.ppf(0.975),
+        "interpretation": "hard upper=0.5 撤廃済み。Exponential(mean=0.10) によるソフト正則化で暴走を抑制しつつ端打ち切りを回避",
     })
     # 5. rootAge & tipDates
     rows.append({
@@ -140,6 +136,9 @@ def main() -> None:
     if not xmls:
         raise FileNotFoundError(f"No XML files found in {xml_dir}")
     rows = [audit_xml(p) for p in xmls]
+    for r in rows:
+        if r["clock_spec"] == "UCRelaxedClockModel" and r["ucld_upper"] is not None:
+            raise AssertionError(f"UCLD upper bound must be removed (v2.1): {r['xml']} has upper={r['ucld_upper']}")
     df_xml = pd.DataFrame(rows)
     df_xml.to_csv(out_dir / "xml_audit.csv", index=False)
     print("=== v2 XML Structural & Parameterization Audit ===")

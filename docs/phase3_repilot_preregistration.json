@@ -1,5 +1,5 @@
 {
-  "preregistration_version": "phase3_repilot_v2_2026-12-14",
+  "preregistration_version": "phase3_repilot_v2.1_2026-12-14",
   "status": "PRE_REGISTERED_BEFORE_EXECUTION",
   "branch": "phase3-phylogeny",
   "tag": "repilot_v2_seed42",
@@ -226,5 +226,54 @@
         "Yamanashi"
       ]
     }
-  ]
+  ],
+  "supersedes_version": "phase3_repilot_v2_2026-12-14",
+  "original_preregistration_commit": "900267a",
+  "amendments": [
+    {
+      "amendment_id": "AMEND-2026-12-14-v2.1",
+      "amended_at": "2026-12-14T03:50:00+09:00",
+      "stage": "PRE_EXECUTION_AMENDMENT (before re-pilot execution)",
+      "reason": "Duet指摘への対応（再パイロット実行前の事前登録追記）",
+      "changes": [
+        "1. 感度分析用正則化UCLDモデル (stage3a_C_sdollo_ucld_reg.xml) の ucldStdev から hard upper=\"0.5\" を撤廃し、Exponential(mean=0.10) のソフト正則化のみを維持。",
+        "2. 必要ステップ数外挿に安全係数 1.5 を採用: safe_extrapolated_steps = chain_length * (200 / min_ess) * 1.5 <= 60,000,000（5M 時点で min_ess >= 25.0 相当）。本番チェーン長は max(20M, ceil_5M(safe_extrapolated_steps))（上限 60M）で決定。",
+        "3. 本番MCMC収束判定の最大PSRF基準を 1.01 に厳格化（再パイロットGo基準 < 1.05 と厳密に分離）。",
+        "4. repilot_go_dated / dating_interpretable 等の年代判定は Go/No-Go ゲートから外し、参考指標 (dating_reference) として出力・報告のみ行う。",
+        "5. width_shrinkage > 0.10（対象: TreeHeight, deathRate.SDollo）を 09_evaluate_beast2_trees.py の実際の Go/Pass 判定ロジックへ組み込み（prior-only ログ未提供時は fail-closed で不合格）。"
+      ]
+    }
+  ],
+  "active_criteria": {
+    "ucld_reg_prior": "Exponential(mean=0.10), lower=0.0, no upper bound (upper=0.5 removed)",
+    "go_criteria_repilot_to_production": {
+      "extrapolation_safety_factor": 1.5,
+      "max_extrapolated_steps_for_ess200": 60000000,
+      "min_ess_repilot_equivalent_at_5M": 25.0,
+      "max_psrf": 1.05,
+      "core_clades_max_diff": 0.1,
+      "prior_vs_posterior_min_width_shrinkage": 0.1,
+      "width_shrinkage_params": [
+        "TreeHeight",
+        "deathRate.SDollo"
+      ],
+      "width_shrinkage_missing_prior_policy": "FAIL_CLOSED (repilot_go=false with status=FAIL_MISSING_PRIOR_LOG)"
+    },
+    "production_pass_criteria": {
+      "min_ess_per_chain": 200.0,
+      "max_psrf": 1.01,
+      "core_clades_max_diff": 0.1,
+      "prior_vs_posterior_min_width_shrinkage": 0.1,
+      "width_shrinkage_params": [
+        "TreeHeight",
+        "deathRate.SDollo"
+      ]
+    },
+    "dating_reference_thresholds": {
+      "role": "REFERENCE_ONLY_NOT_A_GATE",
+      "root_height_lower_bound_min_bp": 1350.0,
+      "root_height_upper_bound_max_bp": 5900.0,
+      "note": "境界張り付き（<1350 BP または >5900 BP）は参考指標として出力・報告するが、repilot_go の合否ゲートには含めない。"
+    }
+  }
 }

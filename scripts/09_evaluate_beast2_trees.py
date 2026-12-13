@@ -202,6 +202,7 @@ def main():
     max_psrf_param = str(E.loc[psrf_valid.idxmax(), "parameter"]) if len(psrf_valid) else None
 
     prior_cmp_summary = None
+    pvp = None
     if args.prior_log is not None and args.prior_log.exists():
         prior_df = read_log(args.prior_log, args.burnin)
         post_comb = pd.concat(logs, ignore_index=True)
@@ -245,11 +246,15 @@ def main():
     max_diff = float(C.max_diff.max()) if len(C) else 0.0
     psrf_ok = (max_psrf is None) or (max_psrf < PSRF_MAX)
 
-    # 事前登録基準の評価 (--prereg 指定時)
+    # 事前登録基準の評価 (--prereg 指定時、v2.1 対応)
     prereg_eval = None
     if args.prereg is not None and args.prereg.exists():
         pr = json.loads(args.prereg.read_text(encoding="utf-8"))
-        go = pr["go_criteria_repilot_to_production"]
+        # 追記 (amendments) がある場合は最新の active_criteria を参照、無ければトップレベルを参照
+        active = pr.get("active_criteria") or pr
+        go = active["go_criteria_repilot_to_production"]
+        prod = active["production_pass_criteria"]
+
         core_rows = []
         for cc_spec in pr["core_clades"]:
             key = frozenset(cc_spec["taxa"])
@@ -264,7 +269,7 @@ def main():
         CC.to_csv(out / "core_clades.csv", index=False)
         core_max_diff = float(CC["max_diff"].max()) if len(CC) else 0.0
 
-        # 事後 TreeHeight 95% CI (全チェーン結合・burnin 後)
+        # 事後 TreeHeight 95% CI (全チェーン結合・burnin 後) — 参考指標のみ (ゲート対象外)
         comb_logs = pd.concat(logs, ignore_index=True)
         th_col = next((col for col in comb_logs.columns if "treeheight" in col.lower()), None)
         th_lo, th_med, th_hi = (None, None, None)
@@ -274,33 +279,94 @@ def main():
             th_med = float(np.median(th_vals))
             th_hi = float(np.quantile(th_vals, 0.975))
 
+        # 必要ステップ数外挿 (安全係数 1.5 適用)
         chain_len = args.chain_length
         if chain_len is None and "Sample" in logs[0].columns:
             chain_len = int(logs[0]["Sample"].max())
         min_ess_val = float(per_chain_min.min())
-        extrap_steps = (float(chain_len) * (ESS_MIN / min_ess_val)) if (chain_len and min_ess_val > 0) else float("inf")
+        safety_factor = float(go.get("extrapolation_safety_factor", 1.5))
+        raw_extrap_steps = (float(chain_len) * (ESS_MIN / min_ess_val)) if (chain_len and min_ess_val > 0) else float("inf")
+        safe_extrap_steps = raw_extrap_steps * safety_factor
+        max_steps_cap = float(go["max_extrapolated_steps_for_ess200"])
+        steps_ok = safe_extrap_steps <= max_steps_cap
+        rec_prod_len = None
+        if steps_ok and math.isfinite(safe_extrap_steps):
+            rec_prod_len = int(min(max_steps_cap, max(20_000_000, math.ceil(safe_extrap_steps / 5_000_000) * 5_000_000)))
 
-        dating_ok = (
-            th_lo is not None and th_hi is not None
-            and th_lo >= float(go["root_height_lower_bound_min_bp"])
-            and th_hi <= float(go["root_height_upper_bound_max_bp"])
-        )
-        steps_ok = extrap_steps <= float(go["max_extrapolated_steps_for_ess200"])
+        # PSRF 判定 (再パイロット < 1.05 と 本番 < 1.01 を厳密に分離)
+        repilot_psrf_max = float(go["max_psrf"])
+        prod_psrf_max = float(prod["max_psrf"])
+        repilot_psrf_ok = (max_psrf is None) or (max_psrf < repilot_psrf_max)
+        prod_psrf_ok = (max_psrf is None) or (max_psrf < prod_psrf_max)
+
+        # コア・クレード判定
         core_ok = core_max_diff <= float(go["core_clades_max_diff"])
-        psrf_prereg_ok = (max_psrf is None) or (max_psrf < float(go["max_psrf"]))
+
+        # width_shrinkage 判定 (prior-only ログ必須・fail-closed)
+        ws_min = float(go.get("prior_vs_posterior_min_width_shrinkage", 0.10))
+        ws_targets = list(go.get("width_shrinkage_params", ["TreeHeight", "deathRate.SDollo"]))
+        ws_vals: dict[str, float | None] = {}
+        if pvp is None or len(pvp) == 0:
+            ws_pass = False
+            ws_status = "FAIL_MISSING_PRIOR_LOG"
+        else:
+            pvp_map = {str(r["parameter"]).lower(): float(r["width_shrinkage"]) for _, r in pvp.iterrows()}
+            for tp in ws_targets:
+                val = pvp_map.get(tp.lower())
+                if val is None and tp.lower() == "treeheight":
+                    for k, v in pvp_map.items():
+                        if "treeheight" in k:
+                            val = v
+                            break
+                ws_vals[tp] = None if (val is None or math.isnan(val)) else val
+            present_vals = [v for v in ws_vals.values() if v is not None]
+            if len(present_vals) == len(ws_targets) and all(v > ws_min for v in present_vals):
+                ws_pass = True
+                ws_status = "PASS"
+            elif len(present_vals) < len(ws_targets):
+                ws_pass = False
+                ws_status = "FAIL_MISSING_TARGET_PARAM"
+            else:
+                ws_pass = False
+                ws_status = "FAIL_BELOW_THRESHOLD"
+
+        # 年代判定は参考指標のみ (Go/No-Go ゲートには含めない)
+        ref_cfg = active.get("dating_reference_thresholds") or go
+        lo_ref = float(ref_cfg.get("root_height_lower_bound_min_bp", 1350.0))
+        hi_ref = float(ref_cfg.get("root_height_upper_bound_max_bp", 5900.0))
+        pinned_lo = (th_lo is not None) and (th_lo < lo_ref)
+        pinned_hi = (th_hi is not None) and (th_hi > hi_ref)
+        dating_ok_ref = (th_lo is not None and th_hi is not None and not pinned_lo and not pinned_hi)
+
         prereg_eval = {
             "preregistration_version": pr.get("preregistration_version"),
             "chain_length": chain_len,
+            "safety_factor": safety_factor,
+            "raw_extrapolated_steps_for_ess200": raw_extrap_steps,
+            "safe_extrapolated_steps_for_ess200": safe_extrap_steps,
+            "extrapolated_steps_pass": bool(steps_ok),
+            "recommended_production_chain_length": rec_prod_len,
             "core_max_clade_diff": core_max_diff,
             "core_clades_pass": bool(core_ok),
-            "extrapolated_steps_for_ess200": extrap_steps,
-            "extrapolated_steps_pass": bool(steps_ok),
-            "psrf_pass": bool(psrf_prereg_ok),
-            "treeheight_ci95_bp": [th_lo, th_med, th_hi],
-            "dating_interpretable": bool(dating_ok),
-            "repilot_go_dated": bool(steps_ok and psrf_prereg_ok and core_ok and dating_ok),
-            "repilot_go_topology_only": bool(steps_ok and psrf_prereg_ok and core_ok),
-            "production_pass_core": bool(min_ess_val >= ESS_MIN and psrf_prereg_ok and core_ok),
+            "repilot_psrf_threshold": repilot_psrf_max,
+            "repilot_psrf_pass": bool(repilot_psrf_ok),
+            "production_psrf_threshold": prod_psrf_max,
+            "production_psrf_pass": bool(prod_psrf_ok),
+            "width_shrinkage_threshold": ws_min,
+            "width_shrinkage_values": ws_vals,
+            "width_shrinkage_status": ws_status,
+            "width_shrinkage_pass": bool(ws_pass),
+            "repilot_go": bool(steps_ok and repilot_psrf_ok and core_ok and ws_pass),
+            "production_pass_core": bool(min_ess_val >= float(prod["min_ess_per_chain"]) and prod_psrf_ok and core_ok and ws_pass),
+            "dating_reference": {
+                "role": "REFERENCE_ONLY_NOT_A_GATE",
+                "treeheight_ci95_bp": [th_lo, th_med, th_hi],
+                "lower_bound_ref_bp": lo_ref,
+                "upper_bound_ref_bp": hi_ref,
+                "pinned_lower": bool(pinned_lo),
+                "pinned_upper": bool(pinned_hi),
+                "dating_interpretable_ref": bool(dating_ok_ref),
+            },
         }
 
     summary = {

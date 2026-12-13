@@ -244,3 +244,19 @@ Duet「言語の木」による 100 万ステップ×2 チェーンパイロッ�
 5. **感度分析（正則化 UCLD＋SDollo）**: `results/phase3/repilot_v2_seed42/xml/stage3a_C_sdollo_ucld_reg.xml`（`ucldStdev upper="0.5"`, `Exponential(mean=0.10)`）を生成・構造検証。
 6. **長め再パイロット準備**: `notebooks/repilot_5M_beast2_colab.ipynb`（Drive ID: `1E_GAug0AHDa05VMjBkbPygCSzlCe-gL5`、5M ステップ×2 並列、burn-in 25%、完了スキップ再開対応）を配置。
 7. **判定基準の事前登録**: `docs/phase3_repilot_preregistration.json`・`docs/phase3_execution_protocol.md` §6・`scripts/09_evaluate_beast2_trees.py --prereg` に事前登録し、`diag3_strict_clock` 実測データで機械判定の単体検証を完了。
+
+
+---
+
+## v2.1 事前登録追記・実装修正・食い違い監査（2026-12-14, Duet 指摘対応）
+
+再パイロット実行前に Duet 指摘の全 8 項目を反映・検証した（再パイロット本体・本番 MCMC は依然未実行）。
+
+1. **UCLD 上限 `0.5` 撤廃**: `scripts/08_prepare_beast2_xml.py` および `results/phase3/repilot_v2_seed42/xml/stage3a_C_sdollo_ucld_reg.xml` から `upper="0.5"` を撤廃（`lower="0.0"`, `Exponential(mean=0.10)` 維持）。`scripts/08c_verify_repilot_priors.py` で `ucld_upper=None` を機械検証済み。
+2. **安全係数 1.5**: `safe_extrapolated_steps = chain_length * (200 / min_ess) * 1.5 <= 60M`（5M 時点で `min_ess >= 25.0` 相当）、本番推奨長 `min(60M, max(20M, ceil_5M(safe_extrapolated_steps)))` を `09_evaluate_beast2_trees.py` および `docs/phase3_repilot_preregistration.json` v2.1 へ実装。
+3. **本番 PSRF `< 1.01`**: 再パイロット基準（`< 1.05`, `repilot_psrf_pass`）と本番基準（`< 1.01`, `production_psrf_pass`）を分離実装。
+4. **年代判定の参考扱い**: `dating_reference`（`TreeHeight` 95% CI と `1,350 / 5,900 BP` 境界張り付きフラグ）は出力維持しつつ `repilot_go` ゲートから除外。
+5. **`width_shrinkage` 判定組み込み**: `TreeHeight` と `deathRate.SDollo` の双方が `width_shrinkage > 0.10` を必須化（`--prior-log` 欠損時は `FAIL_MISSING_PRIOR_LOG` で fail-closed）。3 ケースの単体テストで動作実証済み。
+6. **実物との食い違い解消**: (a) `xml_summary.csv` が 2 回目の `08` 実行で 1 本のみに上書きされていた問題を `--merge-summary` で 5 本全収録へ修正、(b) 前回未実装だった `width_shrinkage` ゲートを `09` へ実装、(c) `docs/phase3_execution_protocol.md` §2 と §6 の基準不整合を解消、(d) `upper="0.5"` の残存表記を全撤去。
+7. **事前登録追記**: `docs/phase3_repilot_preregistration.json`（`phase3_repilot_v2.1_2026-12-14`, 元 v2 コミット `900267a` 履歴保持＋`amendments` 追記）および `docs/phase3_execution_protocol.md` §6.3 をコミット・プッシュ。
+8. **Colab ノートブック更新**: `notebooks/repilot_5M_beast2_colab.ipynb` を v2.1 仕様へ更新し、GitHub・Drive（ID: `1E_GAug0AHDa05VMjBkbPygCSzlCe-gL5`）へ配置。

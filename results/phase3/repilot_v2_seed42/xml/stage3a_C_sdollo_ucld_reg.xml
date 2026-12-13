@@ -200,7 +200,7 @@ Yonaguni=0
             </trait>
             <taxonset idref="TaxonSet.all"/>
         </tree>
-        <parameter id="ucldStdev" spec="parameter.RealParameter" lower="0.0" upper="0.5" name="stateNode">0.1</parameter>
+        <parameter id="ucldStdev" spec="parameter.RealParameter" lower="0.0" name="stateNode">0.1</parameter>
         <stateNode id="rateCategories" spec="parameter.IntegerParameter" dimension="116">1</stateNode>
         <parameter id="BDSKY.birthRate" spec="parameter.RealParameter" lower="0.0" name="stateNode">0.0015</parameter>
         <parameter id="BDSKY.deathRate" spec="parameter.RealParameter" lower="0.0" name="stateNode">0.0005</parameter>

@@ -69,7 +69,7 @@
       "n_taxa": 59,
       "n_sites": 677,
       "clock_spec": "UCRelaxedClockModel",
-      "ucld_upper": "0.5",
+      "ucld_upper": null,
       "death_rate_prior": "LogNormal(M=-8.5,S=1.0)",
       "bdsky_cond_root": "true",
       "bdsky_rho": "0.25",
@@ -78,7 +78,7 @@
       "updown_down": "Tree",
       "dups": 0,
       "dangling": 0,
-      "sha256_12": "3e898c4a2494"
+      "sha256_12": "7afb4358e271"
     }
   ],
   "priors": [
@@ -115,12 +115,12 @@
       "interpretation": "歴史変種 2 点 / 約 1,300 年の連続サンプリング率"
     },
     {
-      "parameter": "ucldStdev (v2 正則化感度)",
-      "distribution": "Exp(mean=0.10), upper=0.5",
-      "q025": 0.0025145055035168465,
-      "median": 0.06864318320708272,
-      "q975": 0.34555638674441563,
-      "interpretation": "枝間速度変動を最大 CV~0.5 に正則化（旧 Gamma の >1.0 暴走・50倍二峰性を遮断）"
+      "parameter": "ucldStdev (v2.1 正則化感度)",
+      "distribution": "Exponential(mean=0.10), no upper",
+      "q025": 0.002531780798428988,
+      "median": 0.06931471805599453,
+      "q975": 0.3688879454113936,
+      "interpretation": "hard upper=0.5 撤廃済み。Exponential(mean=0.10) によるソフト正則化で暴走を抑制しつつ端打ち切りを回避"
     },
     {
       "parameter": "rootAge (年 BP)",

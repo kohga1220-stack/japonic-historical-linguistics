@@ -265,9 +265,9 @@ def build_xml(name: str, taxa: list[str], data_blocks: str, parts: list[tuple], 
         clock_mean = (f'<parameter id="ucldMean" spec="parameter.RealParameter" estimate="{str(est_clock).lower()}" '
                       f'lower="0.0" name="clock.rate">{"1.0E-4" if est_clock else "1.0"}</parameter>')
         if clock == "ucld-reg":
-            # 正則化 UCLD: ucldStdev <= 0.5, Exponential(mean=0.10) で暴走・二峰性を抑止
+            # 正則化 UCLD: upper 制約は撤廃し Exponential(mean=0.10) のソフト正則化のみを適用 (v2.1 Duet 指摘対応)
             clock_state = [
-                '        <parameter id="ucldStdev" spec="parameter.RealParameter" lower="0.0" upper="0.5" name="stateNode">0.1</parameter>',
+                '        <parameter id="ucldStdev" spec="parameter.RealParameter" lower="0.0" name="stateNode">0.1</parameter>',
                 f'        <stateNode id="rateCategories" spec="parameter.IntegerParameter" dimension="{2 * n - 2}">1</stateNode>',
             ]
             clock_prior = [
@@ -435,6 +435,8 @@ def main():
                     help="RandomTree 初期根高さ (年 BP, 既定 2500)")
     ap.add_argument("--name-suffix", default="",
                     help="出力 XML 名末尾に付与するサフィックス (例: _strict, _ucld_reg)")
+    ap.add_argument("--merge-summary", action="store_true",
+                    help="既存の xml_summary.csv がある場合に xml 名キーでマージする")
     ap.add_argument("--tag", default="main_seed42")
     args = ap.parse_args()
 
@@ -524,7 +526,12 @@ def main():
                      "bdsky_rho": rho if tp == "bdsky" else None, "bytes": p.stat().st_size,
                      "sha256": sha256(p)})
     summ = pd.DataFrame(rows)
-    summ.to_csv(out_res / "xml_summary.csv", index=False)
+    summ_path = out_res / "xml_summary.csv"
+    if args.merge_summary and summ_path.exists():
+        prev = pd.read_csv(summ_path)
+        prev = prev[~prev["xml"].isin(summ["xml"])]
+        summ = pd.concat([prev, summ], ignore_index=True).sort_values("xml").reset_index(drop=True)
+    summ.to_csv(summ_path, index=False)
 
     mstats = {k: {"n_taxa": int(M.shape[0]), "n_cols": int(M.shape[1]),
                   "frac_present": float((M == "1").to_numpy().mean()),

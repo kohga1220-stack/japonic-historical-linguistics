@@ -20,7 +20,10 @@
 
 ---
 
-## 2. 収束合格基準（`scripts/09_evaluate_beast2_trees.py` 機械判定）
+## 2. 収束合格基準（v1 原案：v2.1 改訂版は §6.3 を参照）
+
+> [!NOTE]
+> 本節は v1 パイロット時点の原案履歴である。v2.1 再パイロットおよび本番 MCMC の現行有効基準（安全係数 1.5、本番 PSRF < 1.01、コア・クレード 8 系統、width_shrinkage ゲート組み込み、年代判定の参考扱い）は **§6.3（`phase3_repilot_v2.1_2026-12-14`）** を正とする。
 
 すべての本番解析（2 チェーン: `seed 42 / 43`、burn-in 10% 既定・トレース確認により 10–25% 調整可）は以下をすべて満たすことを合格（`pass: true`）条件とする：
 
@@ -93,3 +96,15 @@
 2. **ESS・必要ステップ数**: 全連続パラメータの最小 ESS から外挿した ESS ≥ 200 必要長が **6,000 万ステップ以下**（5M 時点で `min_ess >= 17` 相当）かつ **最大 PSRF < 1.05**。
 3. **事前指定コア・クレード収束（8 系統）**: `Ryukyuan_10`, `Northern_Ryukyuan_2`, `Southern_Ryukyuan_8`, `Miyako_4`, `Yaeyama_3`, `Yaeyama_Yonaguni_4`, `Non_Ryukyuan_49`, `Mainland_Modern_Excl_Hachijyo_46` についてチェーン間差最大値 **`<= 0.10`**（本土内部の網状細分クレードは記述指標として分離報告）。
 4. **根年代の境界分離**: 事後 `TreeHeight` の 95% CI が下端 **`>= 1,350 BP`** かつ上端 **`<= 5,900 BP`** を満たせば `repilot_go_dated = true`。ESS・PSRF・コア・クレードは合格するが境界張り付きが残る場合は `repilot_go_topology_only = true` として「年代非解釈・樹形専用」へ明示的に切り替える。
+
+### 6.3 事前登録追記（Amendment v2.1: 2026-12-14T03:50+09:00、Duet 指摘対応・再パイロット実行前）
+
+元の v2 事前登録（§6.1–6.2、コミット `900267a`）の履歴を保持したまま、再パイロット実行前に以下の 5 点を追記・改訂し、`docs/phase3_repilot_preregistration.json`（バージョン `phase3_repilot_v2.1_2026-12-14`）および `scripts/09_evaluate_beast2_trees.py` へ反映した。
+
+1. **UCLD 上限 `0.5` の撤廃**: `stage3a_C_sdollo_ucld_reg.xml` の `ucldStdev` から `upper="0.5"` を撤廃し、`lower="0.0"`・`Exponential(mean=0.10)` のソフト正則化のみを維持。
+2. **外挿必要ステップ数の安全係数 `1.5`**: `safe_extrapolated_steps = chain_length * (200 / min_ess) * 1.5 <= 60,000,000`（5M 再パイロット時点で `min_ess >= 25.0` 相当）を再パイロット Go 条件とする。本番チェーン長は `min(60M, max(20M, ceil_5M(safe_extrapolated_steps)))` で決定。
+3. **本番 PSRF 基準 `< 1.01`（再パイロット `< 1.05` と厳密分離）**:
+   - 再パイロット Go 判定: `max_psrf < 1.05`（`repilot_psrf_pass`）
+   - 本番 MCMC 収束判定: `max_psrf < 1.01`（`production_psrf_pass`）
+4. **年代判定（`dating_interpretable` 等）の参考扱い化**: `TreeHeight` 95% CI（`[lo95, med, hi95]`）および下限 `< 1,350 BP`・上限 `> 5,900 BP` の張り付き有無は `dating_reference` として引き続き出力・報告するが、`repilot_go` の合否ゲートには含めない。
+5. **`width_shrinkage` 判定の実装組み込み**: 対象パラメータ `TreeHeight` および `deathRate.SDollo` の双方が `width_shrinkage > 0.10` であることを `repilot_go` および `production_pass_core` の必須条件とする。`--prior-log` 未提供・欠損時は **fail-closed**（`width_shrinkage_pass = false`, `width_shrinkage_status = "FAIL_MISSING_PRIOR_LOG"`, `repilot_go = false`）とする。

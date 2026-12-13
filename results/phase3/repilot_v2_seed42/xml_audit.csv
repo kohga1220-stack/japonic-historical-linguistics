@@ -3,4 +3,4 @@ stage3a_A_sdollo_strict.xml,59,677,StrictClockModel,,"LogNormal(M=-8.5,S=1.0)",t
 stage3a_C_sdollo_strict.xml,59,677,StrictClockModel,,"LogNormal(M=-8.5,S=1.0)",true,0.25,1,"deathRate.SDollo,BDSKY.birthRate,BDSKY.deathRate,BDSKY.samplingRate",Tree,0,0,a4ce7fc1e850
 stage3a_C_sdollo_strict_rho0.1.xml,59,677,StrictClockModel,,"LogNormal(M=-8.5,S=1.0)",true,0.1,1,"deathRate.SDollo,BDSKY.birthRate,BDSKY.deathRate,BDSKY.samplingRate",Tree,0,0,6612e8f7c675
 stage3a_C_sdollo_strict_rho0.3.xml,59,677,StrictClockModel,,"LogNormal(M=-8.5,S=1.0)",true,0.3,1,"deathRate.SDollo,BDSKY.birthRate,BDSKY.deathRate,BDSKY.samplingRate",Tree,0,0,2c36d1d98613
-stage3a_C_sdollo_ucld_reg.xml,59,677,UCRelaxedClockModel,0.5,"LogNormal(M=-8.5,S=1.0)",true,0.25,1,"deathRate.SDollo,BDSKY.birthRate,BDSKY.deathRate,BDSKY.samplingRate",Tree,0,0,3e898c4a2494
+stage3a_C_sdollo_ucld_reg.xml,59,677,UCRelaxedClockModel,,"LogNormal(M=-8.5,S=1.0)",true,0.25,1,"deathRate.SDollo,BDSKY.birthRate,BDSKY.deathRate,BDSKY.samplingRate",Tree,0,0,7afb4358e271
