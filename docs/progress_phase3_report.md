@@ -118,6 +118,44 @@
     2. Stage 3B の Grambank（`Delta 0.444`, Q `0.0528`）は語彙より網状性が強いため、語彙単独（3A）との対比で解釈すること。
     3. 返却アノテーション CSV 2 本を受領・`06c` 検証した上で、マスク集合に変更があれば `08` を再実行してから Colab MCMC を開始すること。
 
+### 3.5 Colab 事前確認（全 12 本 XML × 2,000 ステップ負荷確認＋事前分布単独サンプリング）
+
+Google Colab 実環境（`BEAST.base v2.7.7`, `Java 17.0.3`, `Babel 0.4.2`, `BDSKY 1.5.1`, `BEASTLabs 2.0.3`, `BEAGLE` 有効）にて `notebooks/preflight_beast2_colab.ipynb` を実行し、全 12 本の XML および事前分布単独サンプリング 3 ランを検証した（`results/phase3/main_seed42/preflight/`）。
+
+- **判定コード修正**: 初回実行時、BEAST2 の `End likelihood` / `Done!` 出力が `stderr` 側に出るにもかかわらず判定が `stdout` のみを参照していたため見かけ上 FAILED 表示となった。`notebooks/preflight_beast2_colab.ipynb` および `notebooks/run_beast2_colab.ipynb` の双方で `stdout + stderr` 判定へ修正済み。
+
+#### (1) 全 12 本 XML 2,000 ステップ負荷確認と 2,000 万ステップ外挿時間（`preflight_summary.csv`）
+- **結果**: **12 / 12 本すべて `returncode=0`・`Done!`・尤度取得・`BEAGLE=True` で完全通過**（これまで未確認だった Babel Stochastic Dollo 6 本および BDSKY 10 本の動作を実環境で初確認）。
+
+| XML | ステータス | 計算時間 (2k step) | 20M 外挿 (計算時間基準) | End likelihood (2k) | BEAGLE |
+| :--- | :---: | ---: | ---: | ---: | :---: |
+| `stage3a_C_sdollo`（主解析） | **OK** | 3.85 s | **10.68 h** | -12288.12 | True |
+| `stage3a_C_sdollo_rho0.1` | **OK** | 2.46 s | **6.83 h** | -12243.29 | True |
+| `stage3a_C_sdollo_rho0.3` | **OK** | 2.36 s | **6.56 h** | -12009.01 | True |
+| `stage3a_A_sdollo` | **OK** | 2.49 s | **6.91 h** | -12258.03 | True |
+| `stage3a_B_sdollo` | **OK** | 2.55 s | **7.09 h** | -12859.47 | True |
+| `stage3a_C_ctmc` | **OK** | 1.42 s | **3.94 h** | -8958.31 | True |
+| `stage3a_C_ctmc_rho0.1` | **OK** | 1.36 s | **3.77 h** | -9214.61 | True |
+| `stage3a_C_ctmc_rho0.3` | **OK** | 1.55 s | **4.32 h** | -9126.46 | True |
+| `stage3a_A_ctmc` | **OK** | 2.54 s | **7.06 h** | -8861.65 | True |
+| `stage3a_B_ctmc` | **OK** | 2.35 s | **6.52 h** | -9274.96 | True |
+| `stage3b_3B_sdollo` | **OK** | 1.95 s | **5.42 h** | -2848.11 | True |
+| `stage3b_3B_ctmc` | **OK** | 1.14 s | **3.18 h** | -2346.81 | True |
+
+> **外挿時間に関する注記**: 2,000 ステップの `Total calculation time` には JVM の JIT ウォームアップ・初期オーバーヘッドが含まれるため、上記 20M 外挿値（Stage 3A Dollo 約 6.6–10.7 時間、CTMC 約 3.8–7.1 時間、Stage 3B 約 3.2–5.4 時間）は**保守的な上限目安**である。Colab 無料枠の 12 時間上限には収まる見込みだが、`run_beast2_colab.ipynb` の `-resume` 前提で Drive 直書き運用する。
+
+#### (2) 事前分布単独サンプリング（`sampleFromPrior="true"`, 200,000 ステップ, burnin 10%, `prior_only_summary.csv`）
+Greenhill et al. (2020) の標準検証手順および評価メモ M4（`rootAge` 下限 1,300 BP と `OldJapanese` tip 上限 1,300 BP の接触懸念）への対応として実施：
+
+| XML | ステータス | 所要時間 | `TreeHeight` 中央値 (95%区間) | `TreeHeight` 最小値 | `P(<1350 BP)` | `P(<1500 BP)` | `OldJapanese` 中央値 (95%) | `MiddleJapanese` 中央値 (95%) |
+| :--- | :---: | ---: | :---: | ---: | ---: | ---: | :---: | :---: |
+| **`stage3a_C_sdollo`** | **OK** | 10.9 s | **3,125.9 BP** (1,610–5,683) | 1,348.7 | **0.55%** | 2.21% | 1,253.8 (1,203–1,297) | 481.2 (357–636) |
+| **`stage3a_C_ctmc`** | **OK** | 8.2 s | **3,992.0 BP** (1,804–5,805) | 1,343.0 | **0.55%** | 1.66% | 1,248.7 (1,202–1,297) | 484.1 (363–639) |
+| **`stage3b_3B_sdollo`** | **OK** | 2.6 s | **2,146.6 BP** (1,343–5,415) | 1,301.7 | **3.31%** | 17.68% | — | — |
+
+- **結論**: Stage 3A（BDSKY）では `P(TreeHeight < 1350 BP) = 0.55%` であり、**1,300 BP 下限への張り付きは発生していない**。`OldJapanese`（1,200–1,300 BP）・`MiddleJapanese`（350–650 BP）の実効事前分布も指定一様分布を忠実に再現している。Stage 3B（Gernhard08, tip date なし）は実効事前中央値が 2,147 BP とやや若い側へ寄るため、本番事後分布の解釈時に 3A（3,126 BP）との事前差を留意する。
+- **本番移行判断**: **全 12 XML の実環境動作および事前分布の健全性が実証されたため、Colab 本番 MCMC（推奨順: `stage3a_C_sdollo` → `stage3a_C_ctmc` → `stage3a_A/B_sdollo` → `stage3b_3B`）へ移行可能（Go）。**
+
 ---
 
 ## 4. 共有論点への所見（実データ構成を踏まえた 06 借用候補スコア設計の再評価・次フェーズ向け）
