@@ -1,0 +1,48 @@
+Language_ID,is_hachijyo,n_concepts_obs,E_X,E_X_rate,E_X_unique,n_obs_with_OJ,oj_retention_count,oj_retention_rate,Name,region,Latitude,Longitude,coord_source,dist_kyoto_km,dist_kagoshima_km,E_X_percentile,E_X_unique_percentile
+Kagoshima,False,194,15,0.07732,1,190,144,0.75789,Kagoshima,mainland,28.2099,129.4535,leejaponic_cldf,963.6,0.0,1.0,0.9149
+Miyazaki,False,191,13,0.06806,2,187,143,0.76471,Miyazaki,mainland,31.9111,131.4239,prefectural_capital_proxy (Miyazaki),530.2,453.1,0.9787,0.9787
+Oita,False,191,11,0.05759,1,187,149,0.79679,Oita,mainland,33.2382,131.6126,prefectural_capital_proxy (Oita),430.3,595.9,0.9468,0.9149
+Ehime,False,194,11,0.0567,0,190,152,0.8,Ehime,mainland,33.8416,132.7657,prefectural_capital_proxy (Matsuyama),304.5,701.1,0.9468,0.4362
+Hachijyo,True,190,10,0.05263,4,186,142,0.76344,Hachijyo,hachijyo,33.1094,139.7914,leejaponic_cldf,426.7,1128.1,0.8723,1.0
+Akita,False,193,10,0.05181,0,189,144,0.7619,Akita,mainland,39.7186,140.1024,prefectural_capital_proxy (Akita),648.4,1610.5,0.8723,0.4362
+Hiroshima,False,194,10,0.05155,0,190,146,0.76842,Hiroshima,mainland,34.3963,132.4596,prefectural_capital_proxy (Hiroshima),310.1,744.7,0.8723,0.4362
+Hyogo,False,190,10,0.05263,0,186,144,0.77419,Hyogo,mainland,34.6913,135.183,prefectural_capital_proxy (Kobe),64.2,902.3,0.8723,0.4362
+Kumamoto,False,188,10,0.05319,0,184,145,0.78804,Kumamoto,mainland,32.7898,130.7417,prefectural_capital_proxy (Kumamoto),525.5,524.0,0.8723,0.4362
+Kochi,False,191,9,0.04712,1,187,148,0.79144,Kochi,mainland,33.5597,133.5311,prefectural_capital_proxy (Kochi),261.3,710.7,0.734,0.9149
+Aomori,False,191,9,0.04712,0,187,142,0.75936,Aomori,mainland,40.7435,140.6873,leejaponic_cldf,769.5,1729.6,0.734,0.4362
+Fukuoka,False,193,9,0.04663,0,189,147,0.77778,Fukuoka,mainland,33.6064,130.4183,prefectural_capital_proxy (Fukuoka),515.5,607.1,0.734,0.4362
+Kagawa,False,190,9,0.04737,0,186,147,0.79032,Kagawa,mainland,34.3401,134.0434,prefectural_capital_proxy (Takamatsu),174.5,809.0,0.734,0.4362
+Osaka,False,191,9,0.04712,0,187,147,0.7861,Osaka,mainland,34.6863,135.52,prefectural_capital_proxy (Osaka),42.7,921.4,0.734,0.4362
+Saga,False,192,9,0.04688,0,188,140,0.74468,Saga,mainland,33.2494,130.2988,prefectural_capital_proxy (Saga),540.1,566.2,0.734,0.4362
+Shiga,False,191,9,0.04712,0,187,152,0.81283,Shiga,mainland,35.0045,135.8686,prefectural_capital_proxy (Otsu),9.2,968.9,0.734,0.4362
+Tokushima,False,192,9,0.04688,0,188,148,0.78723,Tokushima,mainland,34.0658,134.5593,prefectural_capital_proxy (Tokushima),152.7,812.2,0.734,0.4362
+Chiba,False,190,8,0.04211,1,186,147,0.79032,Chiba,mainland,35.6051,140.1233,prefectural_capital_proxy (Chiba),400.6,1298.7,0.5851,0.9149
+Nara,False,191,8,0.04188,0,187,150,0.80214,Nara,mainland,34.6851,135.8327,prefectural_capital_proxy (Nara),36.8,940.0,0.5851,0.4362
+Okayama,False,193,8,0.04145,0,189,149,0.78836,Okayama,mainland,34.6618,133.9344,prefectural_capital_proxy (Okayama),171.8,833.7,0.5851,0.4362
+Toyama,False,194,8,0.04124,0,190,145,0.76316,Toyama,mainland,36.6953,137.2113,prefectural_capital_proxy (Toyama),228.0,1190.7,0.5851,0.4362
+Wakayama,False,190,8,0.04211,0,186,148,0.7957,Wakayama,mainland,34.226,135.1675,prefectural_capital_proxy (Wakayama),103.2,861.5,0.5851,0.4362
+Yamaguchi,False,190,8,0.04211,0,186,147,0.79032,Yamaguchi,mainland,34.1861,131.4705,prefectural_capital_proxy (Yamaguchi),403.9,691.6,0.5851,0.4362
+Shimane,False,191,7,0.03665,1,187,148,0.79144,Shimane,mainland,35.4723,133.0505,prefectural_capital_proxy (Matsue),252.1,875.9,0.4468,0.9149
+Fukushima,False,192,7,0.03646,0,188,145,0.77128,Fukushima,mainland,37.7503,140.4676,prefectural_capital_proxy (Fukushima),519.2,1474.6,0.4468,0.4362
+Ishikawa,False,194,7,0.03608,0,190,152,0.8,Ishikawa,mainland,36.5947,136.6256,prefectural_capital_proxy (Kanazawa),192.3,1149.2,0.4468,0.4362
+Kanagawa,False,191,7,0.03665,0,187,149,0.79679,Kanagawa,mainland,35.4478,139.6425,prefectural_capital_proxy (Yokohama),355.2,1253.4,0.4468,0.4362
+Kyoto,False,192,7,0.03646,0,188,150,0.79787,Kyoto,mainland,35.0116,135.7681,prefectural_capital_proxy (Kyoto),0.0,963.6,0.4468,0.4362
+Mie,False,191,7,0.03665,0,187,149,0.79679,Mie,mainland,34.7303,136.5086,prefectural_capital_proxy (Tsu),74.4,986.0,0.4468,0.4362
+Tottori,False,191,7,0.03665,0,187,151,0.80749,Tottori,mainland,35.5039,134.2377,prefectural_capital_proxy (Tottori),149.3,928.1,0.4468,0.4362
+Aichi,False,192,6,0.03125,0,188,152,0.80851,Aichi,mainland,35.1802,136.9066,prefectural_capital_proxy (Nagoya),105.3,1047.1,0.2979,0.4362
+Gifu,False,191,6,0.03141,0,187,152,0.81283,Gifu,mainland,35.3912,136.7223,prefectural_capital_proxy (Gifu),96.4,1052.6,0.2979,0.4362
+Gunma,False,193,6,0.03109,0,189,150,0.79365,Gunma,mainland,36.3911,139.0608,prefectural_capital_proxy (Maebashi),334.5,1280.4,0.2979,0.4362
+Ibaraki,False,190,6,0.03158,0,186,148,0.7957,Ibaraki,mainland,36.3418,140.4468,prefectural_capital_proxy (Mito),447.7,1371.5,0.2979,0.4362
+Miyagi,False,187,6,0.03209,0,183,144,0.78689,Miyagi,mainland,38.2688,140.8721,prefectural_capital_proxy (Sendai),581.7,1539.8,0.2979,0.4362
+Saitama,False,192,6,0.03125,0,188,148,0.78723,Saitama,mainland,35.857,139.6489,prefectural_capital_proxy (Saitama),363.9,1281.8,0.2979,0.4362
+Shizuoka,False,194,6,0.03093,0,190,148,0.77895,Shizuoka,mainland,34.9769,138.3831,prefectural_capital_proxy (Shizuoka),238.2,1131.1,0.2979,0.4362
+Fukui,False,193,5,0.02591,0,189,150,0.79365,Fukui,mainland,36.0652,136.2216,prefectural_capital_proxy (Fukui),124.1,1080.5,0.117,0.4362
+Hokkaido,False,194,5,0.02577,0,190,160,0.84211,Hokkaido,mainland,43.0642,141.3469,prefectural_capital_proxy (Sapporo),1016.2,1966.1,0.117,0.4362
+Iwate,False,194,5,0.02577,0,190,150,0.78947,Iwate,mainland,39.7036,141.1527,prefectural_capital_proxy (Morioka),705.9,1669.5,0.117,0.4362
+Nagano,False,191,5,0.02618,0,187,145,0.7754,Nagano,mainland,36.6513,138.181,prefectural_capital_proxy (Nagano),283.8,1244.6,0.117,0.4362
+Nagasaki,False,191,5,0.02618,0,187,150,0.80214,Nagasaki,mainland,32.7448,129.8737,prefectural_capital_proxy (Nagasaki),599.6,505.9,0.117,0.4362
+Niigata,False,191,5,0.02618,0,187,144,0.77005,Niigata,mainland,37.9026,139.0236,prefectural_capital_proxy (Niigata),433.7,1397.2,0.117,0.4362
+Tochigi,False,190,5,0.02632,0,186,151,0.81183,Tochigi,mainland,36.5657,139.8836,prefectural_capital_proxy (Utsunomiya),409.4,1348.3,0.117,0.4362
+Tokyo,False,195,5,0.02564,0,191,163,0.8534,Tokyo,mainland,35.6895,139.6917,prefectural_capital_proxy (Tokyo),363.7,1273.3,0.117,0.4362
+Yamagata,False,190,5,0.02632,0,186,143,0.76882,Yamagata,mainland,38.2404,140.3633,prefectural_capital_proxy (Yamagata),544.9,1505.6,0.117,0.4362
+Yamanashi,False,192,5,0.02604,0,188,158,0.84043,Yamanashi,mainland,35.6642,138.5684,prefectural_capital_proxy (Kofu),264.2,1193.4,0.117,0.4362

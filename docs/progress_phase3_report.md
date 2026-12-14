@@ -336,3 +336,12 @@ Duet 最終確定版（`発見志向の解析設計_最終確定版_20261215.md`
    - [10_prepare_s0_validation_tables.py](file:///Users/mitsuhashikouga/.gemini/antigravity/scratch/comp-hist-ling/scripts/10_prepare_s0_validation_tables.py) により以下を生成：
      - `data/leejaponic_coordinates.csv`: **59/59 変種**（CLDF 既存 9 ＋ 仮定 A2 県庁所在地/島/都プロキシ 50、京都・鹿児島 Haversine 距離付き）→ **S0 Go 条件達成**。
      - `data/leejaponic_wold_borrowing.csv`: **179/210 概念**を公式 `lexibank/wold/master/cldf/parameters.csv` へ Concepticon_ID 突合（古典語のみ 12 概念フラグ付き）。
+
+
+---
+
+## 発見志向解析 S1（安価な探索）完了 ＆ Duet 引き継ぎ（2026-12-15）
+
+- **実行範囲（Antigravity・Mac mini ローカル）**: `scripts/11_s1_exploratory_analyses.py`・`scripts/11b_ppc_summary_stats.py` により `leejaponic`（Dataset C）のみで S1-1〜S1-4 を完走（封印済み NichiRyuuLex 未開封・未解析）。
+- **S1 Go 条件達成**: Q3 空間回帰で `log(dist_kagoshima)` が $\beta=-0.00697, t=-5.283, p_{\text{perm}}=0.0000$（$R^2=0.3939$）、京都距離は非有意（$p_{\text{perm}}=0.719$）。語彙版 D 統計は `Kagoshima–Yonaguni` $D=+0.778, Z=+3.349$（負の対照東北は 29/30 組が $|Z|<2$）。Q1′ 八丈は `E_X_unique=4`（47 地点中 1 位）。Q5 方言周圏論は京都中心 $r=-0.2149$（35/46 位, $p_{\text{perm}}=0.908$）。V2 PPC 7 統計量の観測ベースライン（`C` / `C-12` / `C-12-10`）を整備完了。
+- **Duet 引き継ぎ**: `docs/discovery_s1_report_and_duet_handoff.md`（Drive `計算歴史言語学パイプライン/` にも配置）に S1 数値照合・S2 設計判断事項を明記。
