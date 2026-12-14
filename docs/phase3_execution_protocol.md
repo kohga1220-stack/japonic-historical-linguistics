@@ -133,3 +133,14 @@
    - v2.2 での `TreeHeight` WS ゲート分離（`TH_ws_valid`）は **5M 結果を見た後の改訂**である。
    - D1 枝速度の負の相関（全体 $\rho = -0.4798$）は地域内では **本土 $\rho \approx 0.002$・琉球 $\rho \approx -0.40$** であり、**単独語彙集中仮説の棄却とは書けない**。
 5. **感度分析の扱い**: Dataset A 無マスク版（`stage3a_A_sdollo_strict.xml`）を借用マスク頑健性の主要感度分析とし、`BDSKY rho=0.1/0.3` は年代非主張のため低優先、`ucld` は D4 停止継続、本土内部は Neighbor-Net（`Delta = 0.392`）を併置。
+
+
+### 6.6 事前登録 v2.3 確定（`LOCKED_BEFORE_PRODUCTION`, 2026-12-14T21:02+09:00）
+
+Duet 確定案（Drive `本番MCMC設計確定案_v2.3本文案つき_20261214.md`）に基づき、`docs/phase3_repilot_preregistration.json` を `phase3_production_v2.3_2026-12-14` / `LOCKED_BEFORE_PRODUCTION` へ正式確定した（過去履歴 v2・v2.1・v2.2・v2.3-DRAFT は無改変で保持）。
+
+- **主解析 4 本**: `stage3a_C_sdollo_strict`（元 XML `sha256: a4ce7fc1e8500d7f412a29ecc84e9cfa69440d7d3414541b4194ea19dd38e1d9`）、新規 `seed 101, 102, 103, 104`、各 `20,000,000` ステップ、`logEvery = 2000`、`burnin = 0.25`（500 万）、`-resume` 10M チャンク。既存 `seed 42–43` は本番事後分布へ含めない。
+- **事前のみ 1 本**: `seed 201`、`20,000,000` ステップ、`sampleFromPrior="true"`、`logEvery = 2000`（`TreeHeight`・`deathRate.SDollo` とも ESS ≥ 200、不足時は +10M 延長）。
+- **感度分析 6 本（主解析合格後のみ実行）**: `stage3a_A_sdollo_strict`（`seed 301, 302`）、`stage3a_C_sdollo_strict_rho0.1`（`seed 401, 402`）、`stage3a_C_sdollo_strict_rho0.3`（`seed 501, 502`）、各 20M・`logEvery = 2000`・`burnin = 0.25`。`ucld` は D4 により停止継続。
+- **実行用 XML 11 本**: `results/phase3/production_v2.3/xml/` に派生生成・全本構造検証済み（`results/phase3/production_v2.3/production_xml_manifest.csv`）。
+- **本番用 Colab ノートブック**: `notebooks/prod_strict_20M_x4_resume_beast2_colab.ipynb`（事前のみ 1 本＋主解析 4 本＋感度 6 本＋sha256 照合＋`-resume` 追加ステップ仕様）。

@@ -310,3 +310,12 @@ Duet「言語の木」による 100 万ステップ×2 チェーンパイロッ�
   2. v2.2 での `TreeHeight` WS ゲート分離（`TH_ws_valid`）は **5M 結果を見た後の改訂**である。
   3. **D1 記述の訂正**: 上記 D1 節で「琉球 singleton 集中仮説を棄却」と書いたが、全体負相関（$\rho = -0.4798$）は地域差の交絡であり、**地域内相関は本土 $\rho \approx 0.002$・琉球 $\rho \approx -0.40$ であるため、単独語彙集中仮説の棄却とは主張しない**。
 - **本番準備（未開始）**: 事前登録 v2.3 案（`docs/phase3_repilot_preregistration.json`, `docs/phase3_execution_protocol.md` §6.5）、全トレース・山の切り替わり監査（`scripts/09_evaluate_beast2_trees.py` `chain_trace_audit.csv`）、本番用ノートブック `notebooks/prod_strict_20M_x4_resume_beast2_colab.ipynb`（新規 4 シード `101–104` × 20M、`-resume` 分割対応）を準備済み。
+
+
+---
+
+## 本番 v2.3 確定・実行用 XML 11 本生成・Colab ノートブック完成（2026-12-14）
+
+- **事前登録確定**: `docs/phase3_repilot_preregistration.json` → `phase3_production_v2.3_2026-12-14` / `LOCKED_BEFORE_PRODUCTION`（過去履歴無改変）。
+- **実行用 XML 11 本（全本 well-formed・重複 ID 0・参照切れ 0・元 XML sha256 照合済み）**: `results/phase3/production_v2.3/xml/`（主解析 `seed 101–104` 4 本、事前のみ `seed 201` 1 本、感度 `A 301–302` / `rho0.1 401–402` / `rho0.3 501–502` 6 本、各 20M・`logEvery=2000`・`burnin=25%`）。
+- **本番 Colab ノートブック**: `notebooks/prod_strict_20M_x4_resume_beast2_colab.ipynb`（Drive ID: `1-hEiYvXxqbjgeYjp-bKP2GCjwK87fUCz`）を全 11 本対応へ更新（`RUN_SENSITIVITY=False` ガード付き、長時間 MCMC は未開始）。
