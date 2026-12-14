@@ -1,5 +1,5 @@
 {
-  "preregistration_version": "phase3_repilot_v2.1_2026-12-14",
+  "preregistration_version": "phase3_repilot_v2.2_2026-12-14",
   "status": "PRE_REGISTERED_BEFORE_EXECUTION",
   "branch": "phase3-phylogeny",
   "tag": "repilot_v2_seed42",
@@ -227,7 +227,7 @@
       ]
     }
   ],
-  "supersedes_version": "phase3_repilot_v2_2026-12-14",
+  "supersedes_version": "phase3_repilot_v2.1_2026-12-14",
   "original_preregistration_commit": "900267a",
   "amendments": [
     {
@@ -242,6 +242,18 @@
         "4. repilot_go_dated / dating_interpretable 等の年代判定は Go/No-Go ゲートから外し、参考指標 (dating_reference) として出力・報告のみ行う。",
         "5. width_shrinkage > 0.10（対象: TreeHeight, deathRate.SDollo）を 09_evaluate_beast2_trees.py の実際の Go/Pass 判定ロジックへ組み込み（prior-only ログ未提供時は fail-closed で不合格）。"
       ]
+    },
+    {
+      "amendment_id": "AMEND-2026-12-14-v2.2",
+      "amended_at": "2026-12-14T12:15:00+09:00",
+      "stage": "PRE_EXECUTION_AMENDMENT (before strict 20M x 2 re-check)",
+      "reason": "5M再パイロットNo-Go・Duet判定およびD1枝速度監査を踏まえたD3案3-1・D2・D4の反映（閾値・中核クレード定義は無変更）",
+      "changes": [
+        "1. (D3 案3-1) width_shrinkage ゲート対象を非境界パラメータ (deathRate.SDollo) に限定し、TreeHeight の width_shrinkage は dating_reference 側へ移動。境界張り付き時 (pinned_lower または pinned_upper) は TH_ws_valid=false（見かけの縮小として無効）と明示する。",
+        "2. すべての数値閾値（安全係数 1.5、上限 60M、再パイロット PSRF < 1.05、本番 PSRF < 1.01、WS > 0.10、コア差 <= 0.10）および中核クレード 8 系統の定義は v2.1 から無変更。",
+        "3. (D2) strict 再確認として stage3a_C_sdollo_strict の 20M × 2 チェーン (seed 42-43, -resume 分割対応) を準備する。",
+        "4. (D4) ucld 感度解析の MCMC 実行は停止（D1 枝速度監査により本土 46 方言の 5-10 年バースト＋末端速度 1.6-2.9 化と上代日本語基底固定が判明）。"
+      ]
     }
   ],
   "active_criteria": {
@@ -254,7 +266,6 @@
       "core_clades_max_diff": 0.1,
       "prior_vs_posterior_min_width_shrinkage": 0.1,
       "width_shrinkage_params": [
-        "TreeHeight",
         "deathRate.SDollo"
       ],
       "width_shrinkage_missing_prior_policy": "FAIL_CLOSED (repilot_go=false with status=FAIL_MISSING_PRIOR_LOG)"
@@ -265,7 +276,6 @@
       "core_clades_max_diff": 0.1,
       "prior_vs_posterior_min_width_shrinkage": 0.1,
       "width_shrinkage_params": [
-        "TreeHeight",
         "deathRate.SDollo"
       ]
     },
@@ -273,7 +283,22 @@
       "role": "REFERENCE_ONLY_NOT_A_GATE",
       "root_height_lower_bound_min_bp": 1350.0,
       "root_height_upper_bound_max_bp": 5900.0,
-      "note": "境界張り付き（<1350 BP または >5900 BP）は参考指標として出力・報告するが、repilot_go の合否ゲートには含めない。"
+      "note": "境界張り付き（<1350 BP または >5900 BP）は参考指標として出力・報告するが、repilot_go の合否ゲートには含めない。",
+      "treeheight_ws_policy": "Report treeheight_width_shrinkage inside dating_reference; set TH_ws_valid=false whenever pinned_lower or pinned_upper is true (apparent shrinkage due to boundary clipping)."
+    },
+    "strict_recheck_design": {
+      "model": "stage3a_C_sdollo_strict",
+      "chain_length": 20000000,
+      "chains": 2,
+      "seeds": [
+        42,
+        43
+      ],
+      "log_every": 2000,
+      "burnin": 0.25,
+      "resume_chunk_steps": 10000000,
+      "ucld_status": "PAUSED_D4"
     }
-  }
+  },
+  "previous_amendment_commit": "f74faac"
 }

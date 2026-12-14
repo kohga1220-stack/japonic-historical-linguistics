@@ -108,3 +108,12 @@
    - 本番 MCMC 収束判定: `max_psrf < 1.01`（`production_psrf_pass`）
 4. **年代判定（`dating_interpretable` 等）の参考扱い化**: `TreeHeight` 95% CI（`[lo95, med, hi95]`）および下限 `< 1,350 BP`・上限 `> 5,900 BP` の張り付き有無は `dating_reference` として引き続き出力・報告するが、`repilot_go` の合否ゲートには含めない。
 5. **`width_shrinkage` 判定の実装組み込み**: 対象パラメータ `TreeHeight` および `deathRate.SDollo` の双方が `width_shrinkage > 0.10` であることを `repilot_go` および `production_pass_core` の必須条件とする。`--prior-log` 未提供・欠損時は **fail-closed**（`width_shrinkage_pass = false`, `width_shrinkage_status = "FAIL_MISSING_PRIOR_LOG"`, `repilot_go = false`）とする。
+
+
+### 6.4 事前登録追記（Amendment v2.2: 2026-12-14T12:15+09:00、D3 案 3-1・D2・D4 反映）
+
+元の v2（`900267a`）および v2.1（`f74faac`）の履歴を保持したまま、5M 再パイロット No-Go・Duet 判定および D1 枝速度監査を踏まえて以下を追記した（数値閾値および中核クレード 8 系統の定義は v2.1 から無変更）：
+
+1. **D3 案 3-1（`width_shrinkage` と境界張り付きの整合整理）**: `width_shrinkage > 0.10` ゲートの対象を非境界パラメータ（`deathRate.SDollo`）とし、`TreeHeight` の `width_shrinkage` は `dating_reference` 側へ移管。境界張り付き（`< 1,350 BP` または `> 5,900 BP`）時は **`TH_ws_valid = false`**（見かけの幅縮小として無効）と明示する。
+2. **D2（`strict 20M × 2` 再確認準備）**: `stage3a_C_sdollo_strict.xml` について `seed 42–43`・`20,000,000` ステップ・`-resume` 分割対応（10M チャンク）の Colab ノートブックを準備（本実行は未開始）。
+3. **D4（`ucld` MCMC 停止）**: D1 枝速度監査により、正則化 UCLD の崩壊原因は「琉球 singleton 集中」ではなく「本土 46 方言の 5–10 年バースト＋末端速度 1.6–2.9 化および上代日本語基底固定」と特定されたため、`ucld` の MCMC 実行は停止を維持。

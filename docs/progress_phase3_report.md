@@ -260,3 +260,39 @@ Duet「言語の木」による 100 万ステップ×2 チェーンパイロッ�
 6. **実物との食い違い解消**: (a) `xml_summary.csv` が 2 回目の `08` 実行で 1 本のみに上書きされていた問題を `--merge-summary` で 5 本全収録へ修正、(b) 前回未実装だった `width_shrinkage` ゲートを `09` へ実装、(c) `docs/phase3_execution_protocol.md` §2 と §6 の基準不整合を解消、(d) `upper="0.5"` の残存表記を全撤去。
 7. **事前登録追記**: `docs/phase3_repilot_preregistration.json`（`phase3_repilot_v2.1_2026-12-14`, 元 v2 コミット `900267a` 履歴保持＋`amendments` 追記）および `docs/phase3_execution_protocol.md` §6.3 をコミット・プッシュ。
 8. **Colab ノートブック更新**: `notebooks/repilot_5M_beast2_colab.ipynb` を v2.1 仕様へ更新し、GitHub・Drive（ID: `1E_GAug0AHDa05VMjBkbPygCSzlCe-gL5`）へ配置。
+
+
+---
+
+## D1 枝速度監査・v2.2 登録（D3 案 3-1）・琉球 7 クレード暫定所見（D5）・`strict 20M × 2` 準備（D2）（2026-12-14）
+
+### 1. D1: 正則化 UCLD 5M 再パイロットの枝速度監査（Mac mini ローカル実行）
+- **スクリプト**: `scripts/09b_inspect_ucld_branch_rates.py`
+- **出力**: `results/phase3/repilot_v2_seed42/ucld_rate_audit/`（`terminal_branch_rates.csv`, `key_internal_branch_rates.csv`, `ucld_transition_summary.json`）
+- **モード遷移点**: `seed42` = `STATE 2,164,000`、`seed43` = `STATE 1,123,000`。移行後の 2 チェーン間末端枝速度相関は **Spearman $\rho = 0.9013$（$p = 2.28 \times 10^{-22}$）** と極めて再現性が高い。
+- **「琉球 singleton 集中が速度ばらつきの主因」仮説の検証結果（棄却）**:
+  - 末端枝速度 vs singleton 数（全 236 列）は **有意な負相関（Spearman $\rho = -0.4798, p = 1.20 \times 10^{-4}$）**、欠測率とは無相関（$\rho = -0.1458, p = 0.270$）。
+  - **琉球 10 変種**は singleton 143 列（平均 14.3）を持つが末端速度中央値は **`0.703`**（最大 `0.960`）とむしろ遅い。
+  - **本土現代 46 変種**は singleton 70 列（平均 1.52）にもかかわらず末端速度中央値 **`1.620`**（東北 6 県は **`2.23–2.86`**：`Akita 2.86`, `Iwate 2.86`, `Miyagi 2.60`, `Yamagata 2.44`, `Aomori 2.28`, `Fukushima 2.23`）、かつ末端枝長がわずか **4.4–9.7 年**へ圧縮されていた。
+  - **歴史変種 2 点**（`OldJapanese`, `MiddleJapanese`）は末端速度中央値 **`0.0120`**（本土の 1/135）、内部枝 `All_Excl_OldJapanese_58` は頻度 **`1.000 / 1.000`**・速度 **`0.0098`**、`Ryukyuan_10` 幹枝も **`0.0747`** と極端に減速していた。
+- **結論**: UCLD 崩壊の本質は琉球 singleton ではなく、**本土 46 方言の浅い網状語彙差を「5–10 年バースト（BDSKY 率 90–300 倍）＋末端枝速度 1.6–2.9 倍化」で吸収し、同時に上代日本語を基底外群へ押し出して深部枝を 1/100 速へ凍結した構造的不整合**。これを受け、D4 として `ucld` の MCMC 実行は停止を維持する。
+
+### 2. D5: 琉球 7 クレード暫定所見（5M 再パイロット段階）
+
+> [!WARNING]
+> **位置づけの明記**: 以下は **5M 再パイロット段階の暫定所見（本番 MCMC 未確定・年代非主張）** である。**本土内部は収束しない（網状信号：チェーン間差 0.5 以上のクレード 39 件、Neighbor-Net `Delta = 0.392`）** ため単一樹として解釈せず、**年代についても上限（strict: 6,000 BP）／下限（ucld: 1,300 BP）張り付きにより一切主張しない**。
+
+| 中核クレード（v2.1/v2.2 事前指定 8 系統） | `strict` seed42 | `strict` seed43 | `max_diff` | 暫定判定（5M 段階） |
+| :--- | :---: | :---: | :---: | :--- |
+| `Ryukyuan_10`（琉球 10 変種） | 1.0000 | 1.0000 | **0.0000** | 暫定一致（`ucld` でも 1.000/1.000） |
+| `Northern_Ryukyuan_2`（名瀬・沖縄） | 1.0000 | 1.0000 | **0.0000** | 暫定一致（`ucld` でも 1.000/1.000） |
+| `Southern_Ryukyuan_8`（先島 8 変種） | 1.0000 | 1.0000 | **0.0000** | 暫定一致（`ucld` でも 1.000/1.000） |
+| `Miyako_4`（平良・池間・伊良部・多良間） | 1.0000 | 1.0000 | **0.0000** | 暫定一致（`ucld` でも 1.000/1.000） |
+| `Yaeyama_3`（石垣・竹富・波照間） | 0.9989 | 0.9987 | **0.0003** | 暫定一致（`ucld` でも 0.999/1.000） |
+| `Yaeyama_Yonaguni_4`（八重山＋与那国） | 0.8451 | 0.8523 | **0.0072** | 暫定一致（`strict` のみ） |
+| `Non_Ryukyuan_49`（非琉球 49 変種） | 1.0000 | 1.0000 | **0.0000** | 暫定一致（`strict` のみ） |
+| `Mainland_Modern_Excl_Hachijyo_46` | 0.9731 | 0.8344 | **0.1386** | **未収束**（`> 0.10`、再確認対象） |
+
+### 3. v2.2 事前登録（D3 案 3-1）と `strict 20M × 2` 準備（D2）
+- `docs/phase3_repilot_preregistration.json`（`phase3_repilot_v2.2_2026-12-14`）・`docs/phase3_execution_protocol.md` §6.4・`scripts/09_evaluate_beast2_trees.py` を更新し、WS ゲートを `deathRate.SDollo` に限定、TreeHeight の WS を `dating_reference` 側で `TH_ws_valid` 判定する仕様を実装・単体検証完了（数値閾値・中核クレード定義は無変更）。
+- `notebooks/strict_20M_x2_resume_beast2_colab.ipynb`（`strict 20M × 2`, `seed 42–43`, 10M チャンク `-resume` 対応、本実行未開始）を作成・配置済み。

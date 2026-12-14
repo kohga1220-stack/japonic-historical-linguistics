@@ -302,22 +302,24 @@ def main():
         # コア・クレード判定
         core_ok = core_max_diff <= float(go["core_clades_max_diff"])
 
-        # width_shrinkage 判定 (prior-only ログ必須・fail-closed)
+        # width_shrinkage 判定 (v2.2 D3 案3-1: ゲートは非境界パラメータ、TreeHeight WS は dating_reference 側で TH_ws_valid 判定)
         ws_min = float(go.get("prior_vs_posterior_min_width_shrinkage", 0.10))
-        ws_targets = list(go.get("width_shrinkage_params", ["TreeHeight", "deathRate.SDollo"]))
+        ws_targets = list(go.get("width_shrinkage_params", ["deathRate.SDollo"]))
         ws_vals: dict[str, float | None] = {}
+        th_ws_val: float | None = None
         if pvp is None or len(pvp) == 0:
             ws_pass = False
             ws_status = "FAIL_MISSING_PRIOR_LOG"
         else:
             pvp_map = {str(r["parameter"]).lower(): float(r["width_shrinkage"]) for _, r in pvp.iterrows()}
+            for k, v in pvp_map.items():
+                if "treeheight" in k:
+                    th_ws_val = None if math.isnan(v) else v
+                    break
             for tp in ws_targets:
                 val = pvp_map.get(tp.lower())
                 if val is None and tp.lower() == "treeheight":
-                    for k, v in pvp_map.items():
-                        if "treeheight" in k:
-                            val = v
-                            break
+                    val = th_ws_val
                 ws_vals[tp] = None if (val is None or math.isnan(val)) else val
             present_vals = [v for v in ws_vals.values() if v is not None]
             if len(present_vals) == len(ws_targets) and all(v > ws_min for v in present_vals):
@@ -330,13 +332,22 @@ def main():
                 ws_pass = False
                 ws_status = "FAIL_BELOW_THRESHOLD"
 
-        # 年代判定は参考指標のみ (Go/No-Go ゲートには含めない)
+        # 年代判定は参考指標のみ (Go/No-Go ゲートには含めない)。境界張り付き時は TH_ws_valid=false
         ref_cfg = active.get("dating_reference_thresholds") or go
         lo_ref = float(ref_cfg.get("root_height_lower_bound_min_bp", 1350.0))
         hi_ref = float(ref_cfg.get("root_height_upper_bound_max_bp", 5900.0))
         pinned_lo = (th_lo is not None) and (th_lo < lo_ref)
         pinned_hi = (th_hi is not None) and (th_hi > hi_ref)
         dating_ok_ref = (th_lo is not None and th_hi is not None and not pinned_lo and not pinned_hi)
+        if th_ws_val is None:
+            th_ws_valid = None
+            th_ws_note = "prior-only ログ未提供のため算出不可"
+        elif pinned_lo or pinned_hi:
+            th_ws_valid = False
+            th_ws_note = "境界張り付きによる見かけの幅縮小のため無効 (TH_ws_valid=false)"
+        else:
+            th_ws_valid = bool(th_ws_val > ws_min)
+            th_ws_note = "境界非張り付き (有効参考値)"
 
         prereg_eval = {
             "preregistration_version": pr.get("preregistration_version"),
@@ -353,6 +364,7 @@ def main():
             "production_psrf_threshold": prod_psrf_max,
             "production_psrf_pass": bool(prod_psrf_ok),
             "width_shrinkage_threshold": ws_min,
+            "width_shrinkage_params": ws_targets,
             "width_shrinkage_values": ws_vals,
             "width_shrinkage_status": ws_status,
             "width_shrinkage_pass": bool(ws_pass),
@@ -366,6 +378,9 @@ def main():
                 "pinned_lower": bool(pinned_lo),
                 "pinned_upper": bool(pinned_hi),
                 "dating_interpretable_ref": bool(dating_ok_ref),
+                "treeheight_width_shrinkage": th_ws_val,
+                "TH_ws_valid": th_ws_valid,
+                "TH_ws_note": th_ws_note,
             },
         }
 
