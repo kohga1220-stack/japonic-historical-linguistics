@@ -345,3 +345,20 @@ Duet 最終確定版（`発見志向の解析設計_最終確定版_20261215.md`
 - **実行範囲（Antigravity・Mac mini ローカル）**: `scripts/11_s1_exploratory_analyses.py`・`scripts/11b_ppc_summary_stats.py` により `leejaponic`（Dataset C）のみで S1-1〜S1-4 を完走（封印済み NichiRyuuLex 未開封・未解析）。
 - **S1 Go 条件達成**: Q3 空間回帰で `log(dist_kagoshima)` が $\beta=-0.00697, t=-5.283, p_{\text{perm}}=0.0000$（$R^2=0.3939$）、京都距離は非有意（$p_{\text{perm}}=0.719$）。語彙版 D 統計は `Kagoshima–Yonaguni` $D=+0.778, Z=+3.349$（負の対照東北は 29/30 組が $|Z|<2$）。Q1′ 八丈は `E_X_unique=4`（47 地点中 1 位）。Q5 方言周圏論は京都中心 $r=-0.2149$（35/46 位, $p_{\text{perm}}=0.908$）。V2 PPC 7 統計量の観測ベースライン（`C` / `C-12` / `C-12-10`）を整備完了。
 - **Duet 引き継ぎ**: `docs/discovery_s1_report_and_duet_handoff.md`（Drive `計算歴史言語学パイプライン/` にも配置）に S1 数値照合・S2 設計判断事項を明記。
+
+
+---
+
+## Colab 本番 v2.3 状態照合 ＆ D1 基準値評価（`seed 201`・`101`・`102`, 2026-12-15）
+
+Drive `phase3_beast2/production_strict_4x20M_v2.3/`・`production_sensitivity_v2.3/` の実ファイルを照合し、完了済み 3 本に対して Mac mini ローカルで `09_evaluate_beast2_trees.py` および `scripts/11c_d1_baseline_eval_k2_k4.py` を実行した（既存出力の上書きなし、感度分析 `RUN_SENSITIVITY=False` ガード無変更）。
+
+- **完了・未開始の実測状態**:
+  - `prior_only_seed201`（20M）: **完了**（`2026-12-14 21:10`、`TreeHeight ESS = 2,383.8`, `deathRate.SDollo ESS = 7,022.5` ≥ 200 合格）。
+  - `chain_seed101`（20M）: **完了**（`2026-12-15 02:36`）、`chain_seed102`（20M）: **完了**（`2026-12-15 04:08`）。
+  - `chain_seed103`・`chain_seed104`: **Drive 上にディレクトリ・ファイルなし（未開始または `seed 102` 完了後に Colab 停止）**。
+  - `production_sensitivity_v2.3/`（感度 6 本）: **空（全 6 本未開始）**。
+- **`seed 101` vs `seed 102` 評価結果（v2.3 基準 + D1 K2〜K4）**:
+  - **収束不合格**: `seed 101` が下段プラトー（`post_mean_likelihood = -8,710.46`, `M3_S = 10,662,000` 不合格）に滞留したのに対し `seed 102` は上段プラトー（`-8,691.06`, `M3_S = 898,000` 合格）へ移行し、**`M2 差 = 19.40 > 5.0`・`min_ess = 5.07`・`max_psrf = 1.9787`（`likelihood`）・`pass = false`**。
+  - **既知の答え検査（K2〜K4, `seed 105` と完全再現）**: K2（東京-京都 MRCA）`101: 2,533.7 BP` / `102: 2,485.8 BP`（**不合格**）、K3（北海道親）`101: 317.2 BP` / `102: 295.9 BP`（**合格**）、K4（中世語本土外＋上代姉妹）`101: 1.000` / `102: 1.000`（**不合格**）。
+  - 以上により、Duet 決定 D1（`seed 103・104` および感度 6 本を停止し、発見志向設計 S1→S2 へ移行）の妥当性が数値で裏付けられた。

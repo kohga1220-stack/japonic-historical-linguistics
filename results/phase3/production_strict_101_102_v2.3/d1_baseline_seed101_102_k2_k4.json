@@ -1,0 +1,93 @@
+{
+  "purpose": "D1 old-design baseline check (seed 101-102 completed; seed 103-104 & sensitivity 6 not started per D1)",
+  "prior_only_seed201_20M": {
+    "log_path": "/Users/mitsuhashikouga/Library/CloudStorage/GoogleDrive-kohga1220@gmail.com/マイドライブ/comp-hist-ling/phase3_beast2/production_strict_4x20M_v2.3/prior_only_seed201/stage3a_C_sdollo_strict.log",
+    "n_post_burnin": 7501,
+    "TreeHeight_ess": 2383.8,
+    "deathRate_SDollo_ess": 7022.5,
+    "prior_ess_ge_200_pass": true,
+    "TreeHeight_med_ci95": [
+      3537.9,
+      1559.5,
+      5820.3
+    ]
+  },
+  "M2_ll_diff_101_vs_102": 19.4,
+  "M2_pass_(diff<=5.0)": false,
+  "chains": {
+    "seed101": {
+      "mode_check": {
+        "max_sample": 20000000,
+        "burnin_step": 5000000,
+        "post_mean_likelihood": -8710.46,
+        "post_TreeHeight_med": 5527.5,
+        "post_TreeHeight_ci95": [
+          3997.5,
+          5978.8
+        ],
+        "M1_pass": true,
+        "post_TH_lt_2000_count": 0,
+        "young_mode_last_step_TH_lt_2000": 246000,
+        "M3_S_step": 10662000,
+        "M3_limit_0.8x_burnin": 4000000,
+        "M3_pass": false
+      },
+      "known_answer_K2_K4": {
+        "n_trees_sampled": 1501,
+        "K2_Tokyo_Kyoto_MRCA_med_bp": 2533.7,
+        "K2_Tokyo_Kyoto_MRCA_ci95_bp": [
+          1828.7,
+          2899.2
+        ],
+        "K2_pass_(med<=800_and_hi<aOJ)": false,
+        "K3_Hokkaido_parent_med_bp": 317.2,
+        "K3_Hokkaido_parent_ci95_bp": [
+          187.0,
+          466.7
+        ],
+        "K3_pass_(med<=500)": true,
+        "K4_prob_MJ_outside_M46_and_sister_OJ": 1.0,
+        "K4_prob_OJ_MJ_sister": 1.0,
+        "K4_prob_MJ_outside_M46": 1.0,
+        "K4_pass_(prob<=0.50)": false
+      }
+    },
+    "seed102": {
+      "mode_check": {
+        "max_sample": 20000000,
+        "burnin_step": 5000000,
+        "post_mean_likelihood": -8691.06,
+        "post_TreeHeight_med": 5492.2,
+        "post_TreeHeight_ci95": [
+          3949.8,
+          5981.5
+        ],
+        "M1_pass": true,
+        "post_TH_lt_2000_count": 0,
+        "young_mode_last_step_TH_lt_2000": 390000,
+        "M3_S_step": 898000,
+        "M3_limit_0.8x_burnin": 4000000,
+        "M3_pass": true
+      },
+      "known_answer_K2_K4": {
+        "n_trees_sampled": 1501,
+        "K2_Tokyo_Kyoto_MRCA_med_bp": 2485.8,
+        "K2_Tokyo_Kyoto_MRCA_ci95_bp": [
+          1795.7,
+          2890.9
+        ],
+        "K2_pass_(med<=800_and_hi<aOJ)": false,
+        "K3_Hokkaido_parent_med_bp": 295.9,
+        "K3_Hokkaido_parent_ci95_bp": [
+          179.2,
+          448.8
+        ],
+        "K3_pass_(med<=500)": true,
+        "K4_prob_MJ_outside_M46_and_sister_OJ": 1.0,
+        "K4_prob_OJ_MJ_sister": 1.0,
+        "K4_prob_MJ_outside_M46": 1.0,
+        "K4_pass_(prob<=0.50)": false
+      }
+    }
+  }
+}
