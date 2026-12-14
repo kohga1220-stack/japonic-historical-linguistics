@@ -296,3 +296,17 @@ Duet「言語の木」による 100 万ステップ×2 チェーンパイロッ�
 ### 3. v2.2 事前登録（D3 案 3-1）と `strict 20M × 2` 準備（D2）
 - `docs/phase3_repilot_preregistration.json`（`phase3_repilot_v2.2_2026-12-14`）・`docs/phase3_execution_protocol.md` §6.4・`scripts/09_evaluate_beast2_trees.py` を更新し、WS ゲートを `deathRate.SDollo` に限定、TreeHeight の WS を `dating_reference` 側で `TH_ws_valid` 判定する仕様を実装・単体検証完了（数値閾値・中核クレード定義は無変更）。
 - `notebooks/strict_20M_x2_resume_beast2_colab.ipynb`（`strict 20M × 2`, `seed 42–43`, 10M チャンク `-resume` 対応、本実行未開始）を作成・配置済み。
+
+
+---
+
+## `strict 20M × 2` 結果記録・必須開示・本番準備 v2.3 案（2026-12-14）
+
+- **結果（Drive `strict_20M_x2_v2_seed42/eval/summary.json`）**: `repilot_go = true`, `min_ESS = 866.04`（`likelihood`）, **最大 PSRF = `1.0082`（`likelihood`、`1.00819`：基準 `1.01` に対し余裕小）**, `core_max_clade_diff = 0.0157`（`Mainland_Modern_Excl_Hachijyo_46`: `0.855 / 0.871`）, `deathRate.SDollo WS = 0.9615`（PASS）, `TreeHeight` 中央値 `5,491.4 BP`（95% CI `[3,956.9, 5,979.7]`, 上限張り付き・`TH_ws_valid = false`）。
+- **Duet 最終判定**: **樹形のみ条件付き Go、年代は No-Go**。
+  - 主張可能範囲: 琉球と下位クレード（PP `0.998–1.0`）。八重山＋与那国（~`0.85`）、本土 46 地点（~`0.86`）、八丈＋上代/中世日本語（`0.72–0.75`）は確率付き記述に留め、**本土内部の分岐順・年代・速度は主張しない**。
+- **必須開示・過去記述の訂正**:
+  1. `strict 20M × 2` の最大 PSRF は **`1.0082`** として記録する。また `seed42` は **`4,040,000` ステップ**まで若い山（`TH < 2,500 BP`）に滞在し、25% burn-in（`5,000,000`）までの余裕は `960,000` ステップであった。
+  2. v2.2 での `TreeHeight` WS ゲート分離（`TH_ws_valid`）は **5M 結果を見た後の改訂**である。
+  3. **D1 記述の訂正**: 上記 D1 節で「琉球 singleton 集中仮説を棄却」と書いたが、全体負相関（$\rho = -0.4798$）は地域差の交絡であり、**地域内相関は本土 $\rho \approx 0.002$・琉球 $\rho \approx -0.40$ であるため、単独語彙集中仮説の棄却とは主張しない**。
+- **本番準備（未開始）**: 事前登録 v2.3 案（`docs/phase3_repilot_preregistration.json`, `docs/phase3_execution_protocol.md` §6.5）、全トレース・山の切り替わり監査（`scripts/09_evaluate_beast2_trees.py` `chain_trace_audit.csv`）、本番用ノートブック `notebooks/prod_strict_20M_x4_resume_beast2_colab.ipynb`（新規 4 シード `101–104` × 20M、`-resume` 分割対応）を準備済み。

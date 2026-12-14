@@ -181,6 +181,40 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     logs = [read_log(c / f"{args.name}.log", args.burnin) for c in args.chains]
+    # 全トレース監査 (burn-in 前の若い山 TreeHeight < 2500 BP の最終出現点・burn-in 余裕幅・4分位推移)
+    trace_audit_rows = []
+    for idx_c, c in enumerate(args.chains):
+        raw_df = pd.read_csv(c / f"{args.name}.log", sep="\t", comment="#")
+        max_s = int(raw_df["Sample"].max()) if "Sample" in raw_df.columns else len(raw_df)
+        burnin_cut = int(max_s * args.burnin)
+        th_c = next((col for col in raw_df.columns if "treeheight" in col.lower()), None)
+        last_young = None
+        margin = None
+        post_young_frac = None
+        if th_c is not None and "Sample" in raw_df.columns:
+            ymask = raw_df[th_c] < 2500.0
+            if ymask.any():
+                last_young = int(raw_df.loc[ymask, "Sample"].max())
+                margin = burnin_cut - last_young
+            post_sub = raw_df[raw_df["Sample"] >= burnin_cut]
+            post_young_frac = float((post_sub[th_c] < 2500.0).mean()) if len(post_sub) else None
+        q_n = len(raw_df)
+        q_ll = [round(float(raw_df["likelihood"].iloc[int(q_n * a):int(q_n * b)].mean()), 2)
+                for a, b in ((0.0, 0.25), (0.25, 0.5), (0.5, 0.75), (0.75, 1.0))] if "likelihood" in raw_df.columns else []
+        trace_audit_rows.append({
+            "chain_index": idx_c + 1,
+            "chain_dir": c.name,
+            "max_sample": max_s,
+            "burnin_cutoff_sample": burnin_cut,
+            "last_young_mode_sample_TH_lt_2500": last_young,
+            "margin_to_burnin_steps": margin,
+            "post_burnin_young_frac": round(post_young_frac, 6) if post_young_frac is not None else None,
+            "likelihood_q1_mean": q_ll[0] if len(q_ll) == 4 else None,
+            "likelihood_q2_mean": q_ll[1] if len(q_ll) == 4 else None,
+            "likelihood_q3_mean": q_ll[2] if len(q_ll) == 4 else None,
+            "likelihood_q4_mean": q_ll[3] if len(q_ll) == 4 else None,
+        })
+    pd.DataFrame(trace_audit_rows).to_csv(out / "chain_trace_audit.csv", index=False)
     params = [c for c in logs[0].columns if c != "Sample" and all(c in d for d in logs)]
     rows = []
     for p in params:
@@ -396,6 +430,7 @@ def main():
         "root_height_median": tree.attrs.get("height"),
         "rf": rf_rows,
         "prior_vs_posterior": prior_cmp_summary,
+        "trace_audit": trace_audit_rows,
         "prereg_eval": prereg_eval,
         "pass": bool(per_chain_min.min() >= ESS_MIN and psrf_ok and max_diff <= CLADE_DIFF_MAX),
         "criteria": {"min_ess": ESS_MIN, "max_psrf": PSRF_MAX, "max_clade_diff": CLADE_DIFF_MAX},

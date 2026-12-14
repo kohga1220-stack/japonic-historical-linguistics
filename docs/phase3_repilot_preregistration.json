@@ -1,6 +1,6 @@
 {
-  "preregistration_version": "phase3_repilot_v2.2_2026-12-14",
-  "status": "PRE_REGISTERED_BEFORE_EXECUTION",
+  "preregistration_version": "phase3_production_v2.3_draft_2026-12-14",
+  "status": "DRAFT_PENDING_DECISION_BEFORE_PRODUCTION",
   "branch": "phase3-phylogeny",
   "tag": "repilot_v2_seed42",
   "models": {
@@ -227,7 +227,7 @@
       ]
     }
   ],
-  "supersedes_version": "phase3_repilot_v2.1_2026-12-14",
+  "supersedes_version": "phase3_repilot_v2.2_2026-12-14",
   "original_preregistration_commit": "900267a",
   "amendments": [
     {
@@ -253,6 +253,19 @@
         "2. すべての数値閾値（安全係数 1.5、上限 60M、再パイロット PSRF < 1.05、本番 PSRF < 1.01、WS > 0.10、コア差 <= 0.10）および中核クレード 8 系統の定義は v2.1 から無変更。",
         "3. (D2) strict 再確認として stage3a_C_sdollo_strict の 20M × 2 チェーン (seed 42-43, -resume 分割対応) を準備する。",
         "4. (D4) ucld 感度解析の MCMC 実行は停止（D1 枝速度監査により本土 46 方言の 5-10 年バースト＋末端速度 1.6-2.9 化と上代日本語基底固定が判明）。"
+      ]
+    },
+    {
+      "amendment_id": "AMEND-2026-12-14-v2.3-DRAFT",
+      "amended_at": "2026-12-14T20:50:00+09:00",
+      "stage": "PRE_PRODUCTION_DRAFT (before production MCMC start)",
+      "reason": "strict 20M x 2 の条件付きGo（樹形のみ・年代No-Go）を受け、本番MCMC実施前の事前登録v2.3を準備",
+      "changes": [
+        "1. 解析目的を『樹形および中核クレード事後確率の推定のみ（topology-only）』に正式限定。年代（TreeHeight）・語彙置換速度・本土内部の分岐順は主張しない。",
+        "2. 本番設計（Duet推奨・案A）: 完全新規シード 4 本 (seed 101, 102, 103, 104) × 20,000,000 ステップ（logEvery=2000, -resume 10M チャンク分割）。既存 seed 42-43 を含める案Bを採る場合は『結果を見た後の指定 (post-hoc inclusion)』と明記する。",
+        "3. 全チェーンの完全トレース（burn-in 前含む 4 分位推移）と若い山 (TreeHeight < 2,500 BP) の最終出現ステップ・burn-in 境界までの余裕幅を chain_trace_audit.csv として必須報告化（burn-in 比率は 0.25 維持 vs 0.30 引き上げを決定待ち項目とする）。",
+        "4. 開示必須事項を固定: (i) strict 20M x 2 の最大 PSRF は 1.0082 (likelihood、基準 1.01 に対し余裕小)、(ii) v2.2 の TreeHeight WS ゲート分離は 5M 結果確認後の改訂、(iii) D1 枝速度の負相関 (rho=-0.4798) は地域内では本土 rho=0.002・琉球 rho=-0.40 であり単独語彙集中仮説の棄却とは主張しない。",
+        "5. 感度分析の扱い: (i) Dataset A 無マスク版 (stage3a_A_sdollo_strict) を借用マスク頑健性の主要感度分析とする（本数・ステップ数は決定待ち）、(ii) BDSKY rho=0.1/0.3 は年代非主張のため任意・低優先、(iii) ucld は D4 停止継続、(iv) 本土内部は Neighbor-Net (Delta=0.392) と並置して網状信号として記述。"
       ]
     }
   ],
@@ -298,7 +311,55 @@
       "burnin": 0.25,
       "resume_chunk_steps": 10000000,
       "ucld_status": "PAUSED_D4"
+    },
+    "production_v23_design_draft": {
+      "scope": "TOPOLOGY_AND_CLADE_POSTERIORS_ONLY (NO_DATING_CLAIMS)",
+      "primary_model": "stage3a_C_sdollo_strict",
+      "seed_options": {
+        "option_A_recommended": {
+          "seeds": [
+            101,
+            102,
+            103,
+            104
+          ],
+          "label": "PREREGISTERED_FRESH_4_CHAINS"
+        },
+        "option_B_reuse": {
+          "seeds": [
+            42,
+            43,
+            44,
+            45
+          ],
+          "label": "POST_HOC_INCLUSION_OF_42_43_DISCLOSURE_REQUIRED"
+        }
+      },
+      "chain_length": 20000000,
+      "log_every": 2000,
+      "resume_chunk_steps": 10000000,
+      "burnin_options": {
+        "default_v22": 0.25,
+        "recommended_v23": 0.3
+      },
+      "trace_audit_required": {
+        "young_mode_treeheight_threshold_bp": 2500.0,
+        "min_margin_to_burnin_steps": 1000000,
+        "report_file": "chain_trace_audit.csv"
+      },
+      "sensitivity_plan": {
+        "dataset_A_strict": "stage3a_A_sdollo_strict (primary topology sensitivity for borrowing mask)",
+        "bdsky_rho_0.1_0.3": "optional_low_priority (dating not claimed)",
+        "ucld_reg": "PAUSED_D4 (not run in production)",
+        "neighbor_net": "paired_for_mainland_reticulation (Delta=0.392)"
+      },
+      "mandatory_disclosures": [
+        "strict 20M x 2 (seed 42-43) max PSRF = 1.0082 (likelihood), passing < 1.01 with narrow margin; seed 42 remained in young mode until ~4.03M steps (~1M margin to 25% burn-in).",
+        "v2.2 separation of TreeHeight width_shrinkage into dating_reference (TH_ws_valid) was amended after inspecting 5M re-pilot results.",
+        "D1 branch-rate negative correlation (overall rho=-0.4798) does NOT refute the singleton-concentration hypothesis: within-region correlations are Mainland rho~0.002 and Ryukyuan rho~-0.40.",
+        "Claims are restricted to Ryukyuan and its major subclades (PP 0.998-1.0); Yaeyama+Yonaguni (~0.85), Mainland_46 (~0.86), and Hachijyo+OJ/MJ (~0.72-0.75) are reported with explicit posterior probabilities; Mainland internal branching order, root age, and substitution rate are not claimed."
+      ]
     }
   },
-  "previous_amendment_commit": "f74faac"
+  "previous_amendment_commit": "aaca88b"
 }
