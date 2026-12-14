@@ -1,0 +1,211 @@
+ID,Name,Concepticon_ID,Concepticon_Gloss,wold_n_matches,wold_ids,wold_borrowed_score,wold_age_score,wold_simplicity_score,wold_semantic_field,is_classical_only_12,wold_matched
+1_green,green,1425,GREEN,1.0,15-68,0.1677,0.7793,0.8283,Sense perception,False,True
+2_red,red,156,RED,1.0,15-66,0.0735,0.8482,0.9,Sense perception,False,True
+3_toyawn,to yawn,1028,YAWN,1.0,4-52,0.119,0.7929,0.7619,The body,False,True
+4_legfoot,leg/foot,2098,FOOT OR LEG,,,,,,,False,False
+5_head,head,1256,HEAD,1.0,4-2,0.2035,0.8539,0.9665,The body,False,True
+6_new,new,1231,NEW,1.0,14-13,0.0805,0.8506,0.9195,Time,False,True
+7_thick,thick,1244,THICK,1.0,12-63,0.0495,0.8634,0.9059,Spatial relations,False,True
+8_warm,warm,1232,WARM,1.0,15-851,0.0901,0.83,0.8712,Sense perception,False,True
+9_you,you,1213,YOU,1.0,2-95,0.0381,0.7895,0.8095,Kinship,False,True
+10_heshe,he/she,2642,HE OR SHE,,,,,,,False,False
+11_they,they,817,THEY,1.0,2-96,0.0742,0.8019,0.7987,Kinship,False,True
+12_fatgrease,fat/grease,323,FAT (ORGANIC SUBSTANCE),1.0,5-791,0.1804,0.8796,0.9217,Food and drink,False,True
+13_rain,rain,658,RAIN (PRECIPITATION),1.0,1-75,0.0837,0.9058,0.9504,The physical world,False,True
+14_towalk,to walk,1443,WALK,1.0,10-45,0.0882,0.8129,0.8188,Motion,False,True
+15_that,that,78,THAT,1.0,24-08,0.0282,0.7961,0.8736,Miscellaneous function words,False,True
+16_tosay,to say,1458,SAY,1.0,18-22,0.0277,0.8399,0.9279,Speech and language,False,True
+17_house,house,1252,HOUSE,1.0,7-12,0.1067,0.8674,0.9686,The house,False,True
+18_tobreathe,to breathe,1407,BREATHE,1.0,4-51,0.125,0.7877,0.7,The body,False,True
+19_tolivebealive,"to live, be alive",1422,BE ALIVE,1.0,4-74,0.1314,0.8437,0.8183,The body,False,True
+20_stone,stone,857,STONE,,,,,,,False,False
+21_painfulsick,"painful, sick",2103,PAINFUL OR SICK,,,,,,,False,False
+22_when,when?,1238,WHEN,1.0,17-65,0.0474,0.8158,0.8211,Cognition,False,True
+23_five,Five,493,FIVE,1.0,13-05,0.2283,0.863,0.9511,Quantity,False,True
+24_lightening,lightening,1654,LIGHTNING,1.0,1-55,0.16,0.8187,0.77,The physical world,False,True
+25_dog,dog,2009,DOG,1.0,3-61,0.1616,0.8798,0.9596,Animals,False,True
+26_above,above,1741,ABOVE,1.0,12-081,0.0313,0.8137,0.8223,Spatial relations,False,True
+27_toplant,to plant,1486,PLANT (SOMETHING),1.0,8-531,0.2302,0.8698,0.8366,Agriculture and vegetation,False,True
+28_thin,thin,2308,THIN,,,,,,,False,False
+29_toshoot,to shoot,1172,SHOOT,1.0,20-62,0.0928,0.814,0.8054,Warfare and hunting,False,True
+30_sea,sea,1474,SEA,1.0,1-32,0.4618,0.8616,0.916,The physical world,False,True
+31_branch,branch,1531,BRANCH,,,,,,,False,False
+32_tochoose,to choose,1750,CHOOSE,1.0,16-622,0.1434,0.8344,0.8387,Emotions and values,True,True
+33_tail,tail,1220,TAIL,1.0,4-18,0.117,0.8713,0.9734,The body,False,True
+34_big,big,1202,BIG,1.0,12-55,0.1109,0.88,0.9804,Spatial relations,False,True
+35_tofear,to fear,1419,FEAR (BE AFRAID),,,,,,,False,False
+36_tofall,to fall,1280,FALL,1.0,10-23,0.0542,0.8581,0.9025,Motion,False,True
+37_husband,husband,1200,HUSBAND,1.0,2-31,0.1998,0.8767,0.899,Kinship,False,True
+38_manmale,man/male,2106,MALE PERSON,,,,,,,False,False
+39_heavy,heavy,1210,HEAVY,1.0,15-81,0.0894,0.8834,0.9007,Sense perception,False,True
+40_tothink,to think,2271,THINK,,,,,,,False,False
+41_toswim,to swim,1439,SWIM,1.0,10-35,0.1033,0.8335,0.8258,Motion,False,True
+42_womanfemale,woman/female,2105,FEMALE PERSON,,,,,,,False,False
+43_mosquito,mosquito,1509,MOSQUITO,1.0,3-832,0.2159,0.817,0.9318,Animals,False,True
+44_tobuy,to buy,1869,BUY,1.0,11-81,0.1522,0.8742,0.8668,Possession,False,True
+45_tosniffsmell,"to sniff, smell",1586,SMELL (PERCEIVE),1.0,15-22,0.1004,0.7902,0.7457,Sense perception,False,True
+46_toscratch,to scratch,1436,SCRATCH,1.0,4-8541,0.0925,0.8063,0.8986,The body,False,True
+47_tohide,to hide,2486,HIDE,,,,,,,False,False
+48_wind,wind,960,WIND,1.0,1-72,0.1717,0.9096,0.987,The physical world,False,True
+49_tocount,to count,1420,COUNT,1.0,13-107,0.2297,0.8351,0.8514,Quantity,False,True
+50_shoulder,shoulder,1482,SHOULDER,1.0,4-3,0.1339,0.8724,0.9429,The body,False,True
+51_tobite,to bite,1403,BITE,1.0,4-58,0.0358,0.9017,0.8874,The body,False,True
+52_thunder,thunder,1150,THUNDER,1.0,1-56,0.1042,0.8297,0.8234,The physical world,False,True
+53_tochew,to chew,321,CHEW,1.0,5-18,0.0739,0.8511,0.875,Food and drink,False,True
+54_tohunt,to hunt,1435,HUNT,1.0,20-61,0.0952,0.7726,0.8331,Warfare and hunting,False,True
+55_skin,skin,763,SKIN,1.0,4-12,0.111,0.8979,0.9236,The body,False,True
+56_dry,dry,1398,DRY,1.0,15-84,0.0843,0.8449,0.8371,Sense perception,False,True
+57_yellow,yellow,1424,YELLOW,1.0,15-69,0.1541,0.8535,0.8779,Sense perception,False,True
+58_tohear,to hear,1408,HEAR,1.0,15-41,0.047,0.8151,0.8946,Sense perception,False,True
+59_dirty,dirty,1230,DIRTY,1.0,15-88,0.1338,0.7968,0.8248,Sense perception,False,True
+60_liver,liver,1224,LIVER,1.0,4-45,0.1306,0.8956,0.9667,The body,True,True
+61_fog,fog,249,FOG,1.0,1-74,0.1406,0.8555,0.9062,The physical world,False,True
+62_tocuthack,"to cut, hack",3889,CUT OR HACK,,,,,,,False,False
+63_sharp,sharp,1396,SHARP,1.0,15-78,0.0996,0.8152,0.8438,Sense perception,True,True
+64_toeat,to eat,1336,EAT,1.0,5-11,0.0802,0.8981,0.9245,Food and drink,False,True
+65_grass,grass,606,GRASS,1.0,8-51,0.1737,0.8601,0.9733,Agriculture and vegetation,False,True
+66_rotten,rotten,1728,ROTTEN,1.0,5-125,0.1574,0.8317,0.8454,Food and drink,False,True
+67_mouth,mouth,674,MOUTH,1.0,4-24,0.0796,0.8895,0.9824,The body,False,True
+68_neck,neck,1333,NECK,1.0,4-28,0.105,0.8476,0.964,The body,False,True
+69_cloud,cloud,1489,CLOUD,1.0,1-73,0.1647,0.8929,0.9412,The physical world,False,True
+70_spider,spider,843,SPIDER,1.0,3-818,0.2527,0.8462,0.9231,Animals,False,True
+71_tocome,to come,1446,COME,1.0,10-48,0.0323,0.8806,0.9397,Motion,False,True
+72_black,black,163,BLACK,1.0,15-65,0.0488,0.8671,0.8994,Sense perception,False,True
+73_hair,hair,1040,HAIR,,,,,,,False,False
+74_smoke,smoke,778,SMOKE (EXHAUST),1.0,1-83,0.0841,0.8366,0.9289,The physical world,False,True
+75_nine,Nine,1483,NINE,1.0,13-09,0.2898,0.8614,0.9659,Quantity,False,True
+76_fifty,Fifty,1717,FIFTY,,,,,,,True,False
+77_child,child,2099,CHILD,,,,,,,False,False
+78_this,this,1214,THIS,1.0,24-07,0.0,0.844,0.8972,Miscellaneous function words,False,True
+79_tokill,to kill,1417,KILL,1.0,4-76,0.0778,0.8578,0.8323,The body,False,True
+80_fish,fish,227,FISH,1.0,3-65,0.1452,0.8538,0.9839,Animals,False,True
+81_tosplit,to split,1437,SPLIT,1.0,9-27,0.1381,0.8455,0.8264,Basic actions and technology,False,True
+82_tostabpierce,"to stab, pierce",1434,STAB,,,,,,,False,False
+83_cold,cold,1287,COLD,1.0,15-86,0.0995,0.8704,0.8776,Sense perception,False,True
+84_salt,salt,1274,SALT,1.0,5-81,0.1518,0.8393,0.9762,Food and drink,False,True
+85_below,below,1485,BELOW OR UNDER,1.0,12-07,0.0344,0.7884,0.8065,Spatial relations,False,True
+86_tongue,tongue,1205,TONGUE,1.0,4-26,0.0664,0.877,0.9535,The body,False,True
+87_todiebedead,"to die, be dead",2101,BE DEAD OR DIE,,,,,,,False,False
+88_tosqueeze,to squeeze,1414,SQUEEZE,1.0,9-343,0.1817,0.8351,0.8745,Basic actions and technology,True,True
+89_louse,louse,1392,LOUSE,,,,,,,False,False
+90_toknowbeknowledgeable,"to know, be knowledgeable",1410,KNOW (SOMETHING),1.0,17-17,0.0667,0.8711,0.9078,Cognition,False,True
+91_white,white,1335,WHITE,1.0,15-64,0.1587,0.8535,0.9192,Sense perception,False,True
+92_tosuck,to suck,1421,SUCK,1.0,5-16,0.0596,0.8405,0.8876,Food and drink,False,True
+93_sand,sand,671,SAND,1.0,1-215,0.0994,0.8762,0.9282,The physical world,False,True
+94_tosit,to sit,1416,SIT,1.0,12-13,0.0886,0.8532,0.8924,Spatial relations,False,True
+95_back,back,1291,BACK,1.0,4-19,0.0819,0.8571,0.9237,The body,False,True
+96_narrow,narrow,1267,NARROW,1.0,12-62,0.0938,0.7917,0.8385,Spatial relations,False,True
+97_onethousand,One Thousand,1843,THOUSAND,1.0,13-106,0.5814,0.8302,0.9477,Quantity,True,True
+98_togrow,to grow,479,GROW,1.0,12-53,0.039,0.833,0.8511,Spatial relations,False,True
+99_sky,sky,1732,SKY,1.0,1-51,0.2735,0.9118,0.9066,The physical world,False,True
+100_topoundbeat,"to pound, beat",354,POUND,1.0,9-211,0.2186,0.8372,0.8421,Basic actions and technology,False,True
+101_tostand,to stand,1442,STAND,1.0,12-15,0.0191,0.8367,0.8886,Spatial relations,False,True
+102_egg,egg,744,EGG,1.0,5-97,0.0901,0.8996,0.9453,Food and drink,False,True
+103_blood,blood,946,BLOOD,1.0,4-15,0.0957,0.8957,1.0,The body,False,True
+104_small,small,1246,SMALL,1.0,12-56,0.091,0.8543,0.9659,Spatial relations,False,True
+105_near,near,1942,NEAR,1.0,12-43,0.1173,0.8037,0.8981,Spatial relations,False,True
+106_father,father,1217,FATHER,1.0,2-35,0.2516,0.8551,0.9638,Kinship,False,True
+107_moon,moon,1313,MOON,1.0,1-53,0.2842,0.8939,0.9575,The physical world,False,True
+108_earthsoil,earth/soil,1228,EARTH (SOIL),1.0,1-212,0.0999,0.881,0.9542,The physical world,False,True
+109_wife,wife,1199,WIFE,1.0,2-32,0.1834,0.8466,0.8445,Kinship,False,True
+110_hand,hand,1277,HAND,1.0,4-33,0.1507,0.874,0.9926,The body,False,True
+112_and,and,1577,AND,1.0,17-51,0.191,0.8642,0.9889,Cognition,False,True
+113_how,how?,1239,HOW,1.0,17-61,0.0204,0.8039,0.8123,Cognition,False,True
+114_ten,Ten,1515,TEN,1.0,13-1,0.2759,0.869,0.9483,Quantity,False,True
+115_far,far,1406,FAR,1.0,12-44,0.056,0.8184,0.9478,Spatial relations,False,True
+116_where,where?,1237,WHERE,1.0,17-66,0.0026,0.7958,0.8316,Cognition,False,True
+117_year,year,1226,YEAR,1.0,14-73,0.1862,0.8898,0.9713,Time,False,True
+118_what,what?,1236,WHAT,1.0,17-64,0.0292,0.8234,0.9386,Cognition,False,True
+119_who,who?,1235,WHO,1.0,17-68,0.0324,0.8478,0.9236,Cognition,False,True
+120_tofly,to fly,1441,FLY (MOVE THROUGH AIR),1.0,10-37,0.1311,0.8476,0.9126,Motion,False,True
+121_bird,bird,937,BIRD,1.0,3-581,0.1582,0.8047,0.9618,Animals,False,True
+122_nonot,"no, not",2279,NO OR NOT,,,,,,,False,False
+123_ininside,"in, inside",1460,IN,1.0,12-012,0.0521,0.8631,0.9432,Spatial relations,False,True
+124_long,long,1203,LONG,1.0,12-57,0.044,0.8877,0.8981,Spatial relations,False,True
+125_toflow,to flow,2003,FLOW,1.0,10-32,0.042,0.849,0.8392,Motion,True,True
+126_tocry,to cry,1839,CRY,1.0,16-37,0.1292,0.8681,0.9207,Emotions and values,False,True
+127_tohit,to hit,1433,HIT,,,,,,,False,False
+128_tothrow,to throw,1456,THROW,1.0,10-25,0.0403,0.8293,0.9172,Motion,False,True
+129_seven,Seven,1704,SEVEN,1.0,13-07,0.2898,0.8795,0.9773,Quantity,False,True
+130_name,name,1405,NAME,1.0,18-28,0.0852,0.8818,0.9545,Speech and language,False,True
+131_rope,rope,1218,ROPE,1.0,9-19,0.1519,0.8655,0.9933,Basic actions and technology,False,True
+132_thou,thou,1215,THOU,1.0,2-92,0.0417,0.8417,0.9333,Kinship,True,True
+133_at,at,1461,AT,1.0,12-013,0.0528,0.8854,1.0,Spatial relations,False,True
+134_meatflesh,meat/flesh,2615,FLESH OR MEAT,,,,,,,False,False
+135_twenty,Twenty,1710,TWENTY,1.0,13-104,0.2256,0.822,0.7561,Quantity,True,True
+136_dullblunt,"dull, blunt",379,BLUNT,1.0,15-79,0.1203,0.7684,0.8671,Sense perception,False,True
+137_tosew,to sew,1457,SEW,1.0,6-35,0.1053,0.8608,0.8947,Clothing and grooming,False,True
+138_tosteal,to steal,713,STEAL,1.0,21-51,0.1306,0.8484,0.8647,Law,False,True
+139_wet,wet,1726,WET,1.0,15-83,0.0975,0.855,0.875,Sense perception,False,True
+140_root,root,670,ROOT,1.0,8-54,0.0559,0.8647,0.9725,Agriculture and vegetation,False,True
+141_rat,rat,1490,RAT,,,,,,,False,False
+142_tosleep,to sleep,1585,SLEEP,1.0,4-61,0.1002,0.8546,0.874,The body,False,True
+143_toliedown,to lie down,215,LIE DOWN,1.0,12-14,0.0188,0.8554,0.8393,Spatial relations,False,True
+144_toclimb,to climb,1102,CLIMB,1.0,10-472,0.0463,0.8169,0.8371,Motion,False,True
+145_todrink,to drink,1401,DRINK,1.0,5-13,0.0956,0.8649,0.9343,Food and drink,False,True
+146_leaf,leaf,628,LEAF,1.0,8-56,0.1033,0.8985,0.9771,Agriculture and vegetation,False,True
+147_tooth,tooth,1380,TOOTH,1.0,4-27,0.1175,0.9228,0.9748,The body,False,True
+148_ash,ash,646,ASH,1.0,1-84,0.1471,0.8729,0.9206,The physical world,False,True
+149_tospit,to spit,1440,SPIT,1.0,4-56,0.0556,0.8444,0.7944,The body,False,True
+150_tovomit,to vomit,1278,VOMIT,1.0,4-57,0.221,0.8527,0.9013,The body,False,True
+151_shyashamed,"shy, ashamed",3805,SHY OR ASHAMED,,,,,,,False,False
+152_towork,to work,1086,WORK (ACTIVITY),,,,,,,False,False
+153_flower,flower,239,FLOWER,1.0,8-57,0.2513,0.8824,0.9598,Agriculture and vegetation,False,True
+154_nose,nose,1221,NOSE,1.0,4-23,0.0268,0.8929,0.9799,The body,False,True
+155_feather,feather,1201,FEATHER,1.0,4-393,0.1097,0.8624,0.8765,The body,False,True
+156_wing,wing,1257,WING,1.0,4-392,0.1164,0.8806,0.9677,The body,False,True
+157_mother,mother,1216,MOTHER,1.0,2-36,0.1947,0.8738,0.9482,Kinship,False,True
+158_woodsforest,woods/forest,420,FOREST,1.0,1-41,0.1647,0.8638,0.9421,The physical world,False,True
+159_belly,belly,1251,BELLY,1.0,4-431,0.1566,0.8807,0.9722,The body,False,True
+160_intestines,intestines,1991,INTESTINES,1.0,4-461,0.165,0.852,0.865,The body,False,True
+161_needle,needle,1382,NEEDLE (FOR SEWING),1.0,6-36,0.3741,0.8489,0.943,Clothing and grooming,False,True
+162_fire,fire,221,FIRE,1.0,1-81,0.0355,0.9409,0.9947,The physical world,False,True
+163_left,left,244,LEFT,1.0,12-42,0.15,0.8144,0.9056,Spatial relations,False,True
+164_personhumanbeing,person/human being,683,PERSON,1.0,2-1,0.323,0.9299,0.9343,Kinship,False,True
+165_one,One,1493,ONE,1.0,13-01,0.1302,0.876,0.9688,Quantity,False,True
+166_onehundred,One Hundred,1634,HUNDRED,1.0,13-105,0.4205,0.8364,0.9148,Quantity,True,True
+167_toopenuncover,"to open, uncover",1156,OPEN,1.0,12-24,0.1049,0.8378,0.8584,Spatial relations,False,True
+168_day,day,1225,DAY (NOT NIGHT),1.0,14-411,0.1903,0.8982,0.9115,Time,False,True
+169_wide,wide,1243,WIDE,1.0,12-61,0.045,0.835,0.885,Spatial relations,False,True
+170_toblow,to blow,175,BLOW (OF WIND),1.0,10-38,0.0378,0.814,0.8779,Motion,False,True
+171_thatchroof,thatch/roof,2100,THATCH OR ROOF,,,,,,,False,False
+172_toswell,to swell,1573,SWELL,,,,,,,False,False
+173_two,Two,1498,TWO,1.0,13-02,0.231,0.8825,0.9772,Quantity,False,True
+174_old,old,1229,OLD,1.0,14-15,0.1039,0.8419,0.9202,Time,False,True
+175_snake,snake,730,SNAKE,1.0,3-85,0.1542,0.8507,0.9502,Animals,False,True
+176_stickwood,stick/wood,1295,STICK,,,,,,,False,False
+177_other,other,197,OTHER,1.0,24-11,0.0864,0.8049,0.9012,Miscellaneous function words,False,True
+178_dust,dust,2,DUST,1.0,1-213,0.2338,0.8945,0.9318,The physical world,False,True
+179_star,star,1430,STAR,1.0,1-54,0.1703,0.8853,0.9701,The physical world,False,True
+180_bone,bone,1394,BONE,1.0,4-16,0.0824,0.88,0.9706,The body,False,True
+181_todig,to dig,1418,DIG,1.0,8-22,0.1083,0.8343,0.8917,Agriculture and vegetation,False,True
+182_correcttrue,"correct, true",1725,CORRECT (RIGHT),1.0,16-73,0.2657,0.8675,0.8834,Emotions and values,False,True
+183_toturn,to turn,1588,TURN,,,,,,,False,False
+184_fruit,fruit,1507,FRUIT,1.0,5-71,0.2546,0.8605,0.8742,Food and drink,False,True
+185_right,right,1019,RIGHT,1.0,12-41,0.0363,0.8423,0.873,Spatial relations,False,True
+186_short,short,1645,SHORT,1.0,12-59,0.099,0.751,0.8507,Spatial relations,False,True
+187_water,water,948,WATER,1.0,1-31,0.0911,0.9007,0.987,The physical world,False,True
+188_lake,lake,624,LAKE,1.0,1-33,0.2147,0.8446,0.9233,The physical world,True,True
+189_roadpath,road/path,2457,PATH OR ROAD,,,,,,,False,False
+190_three,Three,492,THREE,1.0,13-03,0.2191,0.8921,0.9775,Quantity,False,True
+191_ear,ear,1247,EAR,1.0,4-22,0.1039,0.8584,0.9607,The body,False,True
+192_wormearthworm,worm (earthworm),1219,WORM,1.0,3-84,0.1243,0.8569,0.913,Animals,False,True
+193_tosee,to see,1409,SEE,1.0,15-51,0.0823,0.849,0.8996,Sense perception,False,True
+194_all,all,98,ALL,1.0,13-14,0.187,0.8583,0.9,Quantity,False,True
+195_totieupfasten,"to tie up, fasten",1094,FASTEN,,,,,,,False,False
+196_six,Six,1703,SIX,1.0,13-06,0.2558,0.8558,0.9767,Quantity,False,True
+197_breast,breast,1402,BREAST,1.0,4-41,0.0533,0.891,0.9668,The body,False,True
+198_eye,eye,1248,EYE,1.0,4-21,0.096,0.8735,0.918,The body,False,True
+199_if,if,1459,IF,1.0,17-53,0.1623,0.8102,0.941,Cognition,True,True
+200_tohold,to hold,1448,HOLD,1.0,11-15,0.1002,0.8508,0.8789,Possession,False,True
+201_toburn,to burn,2102,BURN,,,,,,,False,False
+202_eight,Eight,1705,EIGHT,1.0,13-08,0.2558,0.8488,0.9535,Quantity,False,True
+203_todream,to dream,1920,DREAM (SOMETHING),1.0,4-62,0.0862,0.8437,0.7471,The body,False,True
+204_good,good,1035,GOOD,1.0,16-71,0.1072,0.869,0.9454,Emotions and values,False,True
+205_four,Four,1500,FOUR,1.0,13-04,0.212,0.863,0.962,Quantity,False,True
+206_night,night,1233,NIGHT,1.0,14-42,0.069,0.8977,0.9339,Time,False,True
+207_tocook,to cook,1100,COOK (SOMETHING),1.0,5-21,0.1829,0.823,0.8012,Food and drink,False,True
+208_i,I,1209,I,1.0,2-91,0.0297,0.8763,0.9364,Kinship,False,True
+209_we,we,1212,WE,1.0,2-94,0.0088,0.9,0.8809,Kinship,False,True
+210_tolaugh,to laugh,1355,LAUGH,1.0,16-25,0.0581,0.8372,0.9099,Emotions and values,False,True
+211_badevil,"bad, evil",1292,BAD,1.0,16-72,0.0875,0.8042,0.864,Emotions and values,False,True

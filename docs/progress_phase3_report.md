@@ -319,3 +319,20 @@ Duet「言語の木」による 100 万ステップ×2 チェーンパイロッ�
 - **事前登録確定**: `docs/phase3_repilot_preregistration.json` → `phase3_production_v2.3_2026-12-14` / `LOCKED_BEFORE_PRODUCTION`（過去履歴無改変）。
 - **実行用 XML 11 本（全本 well-formed・重複 ID 0・参照切れ 0・元 XML sha256 照合済み）**: `results/phase3/production_v2.3/xml/`（主解析 `seed 101–104` 4 本、事前のみ `seed 201` 1 本、感度 `A 301–302` / `rho0.1 401–402` / `rho0.3 501–502` 6 本、各 20M・`logEvery=2000`・`burnin=25%`）。
 - **本番 Colab ノートブック**: `notebooks/prod_strict_20M_x4_resume_beast2_colab.ipynb`（Drive ID: `1-hEiYvXxqbjgeYjp-bKP2GCjwK87fUCz`）を全 11 本対応へ更新（`RUN_SENSITIVITY=False` ガード付き、長時間 MCMC は未開始）。
+
+
+---
+
+## 発見志向解析 S0 準備完了：NichiRyuuLex 取得・封印＋座標表・WOLD 借用率表整備（2026-12-15）
+
+Duet 最終確定版（`発見志向の解析設計_最終確定版_20261215.md`）の S0 準備を実施した：
+
+1. **NichiRyuuLex（OSF `5yqf9`）取得と封印（U2・U4 完了、U3 ライセンス要確認）**:
+   - 取得元: `https://osf.io/5yqf9/`（Huisman, McLean & Wu 2025, OSF ノード更新日 `2025-09-25T18:58:44Z`, 取得日時 `2026-12-15T03:25+09:00`）。
+   - 保存先（ローカル・`.gitignore` 除外）: `data/sealed/nichiryuulex_osf_5yqf9/`（全 5 ファイル計 2.49 MB、OSF API サーバー SHA256 と **5/5 完全一致**）。
+   - 封印方法: `chmod -R a-w`（読み取り専用ロック）＋`SEALED_DO_NOT_ANALYZE_BEFORE_V3_TAG.txt` 設置＋V7 規則に従い **SHA256 と変種一覧（`lect` 列 81 変種）のみ** を `docs/nichiryuulex_seal_manifest.json` へ記録（語彙・同源語・系統解析は一切未実施）。
+   - **ライセンス確認結果（U3 未解決・要判断）**: OSF ノードメタデータ（`license: None`）および `readme.txt` のいずれにもライセンス記載なし（`LICENSE_UNSPECIFIED_ACTION_REQUIRED`）。利用条件確定および v3 タグ付けまで確認解析には使用しない。
+2. **検証準備（S0 Go 条件達成）**:
+   - [10_prepare_s0_validation_tables.py](file:///Users/mitsuhashikouga/.gemini/antigravity/scratch/comp-hist-ling/scripts/10_prepare_s0_validation_tables.py) により以下を生成：
+     - `data/leejaponic_coordinates.csv`: **59/59 変種**（CLDF 既存 9 ＋ 仮定 A2 県庁所在地/島/都プロキシ 50、京都・鹿児島 Haversine 距離付き）→ **S0 Go 条件達成**。
+     - `data/leejaponic_wold_borrowing.csv`: **179/210 概念**を公式 `lexibank/wold/master/cldf/parameters.csv` へ Concepticon_ID 突合（古典語のみ 12 概念フラグ付き）。
