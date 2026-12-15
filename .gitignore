@@ -6,3 +6,5 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 data/derived/
+.tools/
+results/discovery_s2/m1_c/runs/

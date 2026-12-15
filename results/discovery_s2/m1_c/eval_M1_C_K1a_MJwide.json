@@ -1,0 +1,294 @@
+{
+  "condition": "M1_C_K1a_MJwide",
+  "burnin_fraction": 0.25,
+  "dating_policy": "NO_DATED_CLAIMS (all age/height values are diagnostic K-test quantities only)",
+  "no_extension_policy": true,
+  "gate_pass": false,
+  "gate_checks": {
+    "ess_ge_200": false,
+    "psrf_lt_1_01": false,
+    "M1_old_mode": false,
+    "M2_same_plateau": false,
+    "M3_settle_step": false,
+    "K4_inter_chain_diff_le_0_10": true
+  },
+  "min_ess_all_chains": 14.86,
+  "max_psrf": 1.69607,
+  "psrf_by_param": {
+    "likelihood": 1.69607,
+    "TreeHeight": 1.03658,
+    "deathRate.SDollo": 1.03561,
+    "classicalRate": 0.99995,
+    "OJ_tip_bp": 0.99987,
+    "MJ_tip_bp": 1.00109,
+    "K2_TokyoKyoto_MRCA_bp": 1.0471,
+    "K3_Hokkaido_parent_bp": 1.07214
+  },
+  "M2_max_dev_from_median": 7.13,
+  "M2_pair_diff": 14.259,
+  "K4_inter_chain_diff": 0.0,
+  "per_chain": [
+    {
+      "run_dir": "M1_C_K1a_MJwide_seed703",
+      "n_trees_used": 3751,
+      "mode": {
+        "n_samples_total": 5001,
+        "last_sample": 10000000,
+        "burnin_step": 2500000,
+        "post_mean_likelihood": -8687.881,
+        "M1_old_mode_pass": false,
+        "M1_n_post_below_2000bp": 4,
+        "M3_settle_step": 8458000,
+        "M3_threshold_step": 2000000,
+        "M3_pass": false
+      },
+      "ess": {
+        "likelihood": 14.86,
+        "TreeHeight": 169.37,
+        "deathRate.SDollo": 227.46,
+        "classicalRate": 2445.68,
+        "OJ_tip_bp": 3475.46,
+        "MJ_tip_bp": 2968.21,
+        "K2_TokyoKyoto_MRCA_bp": 34.62,
+        "K3_Hokkaido_parent_bp": 382.7
+      },
+      "min_ess": 14.86,
+      "k_diagnostics": {
+        "OJ_tip_bp": {
+          "median": 1235.49,
+          "hpd95": [
+            1200.03,
+            1288.95
+          ],
+          "hpd95_width": 88.92,
+          "q025_q975": [
+            1201.55,
+            1294.19
+          ]
+        },
+        "MJ_tip_bp": {
+          "median": 1253.63,
+          "hpd95": [
+            1136.0,
+            1300.0
+          ],
+          "hpd95_width": 164.0,
+          "q025_q975": [
+            1099.5,
+            1297.83
+          ]
+        },
+        "K2_TokyoKyoto_MRCA_bp": {
+          "median": 1367.56,
+          "hpd95": [
+            680.11,
+            2301.98
+          ],
+          "hpd95_width": 1621.87,
+          "q025_q975": [
+            754.98,
+            2454.55
+          ]
+        },
+        "K3_Hokkaido_parent_bp": {
+          "median": 167.52,
+          "hpd95": [
+            83.67,
+            292.45
+          ],
+          "hpd95_width": 208.78,
+          "q025_q975": [
+            94.83,
+            317.38
+          ]
+        },
+        "classicalRate": {
+          "median": 1.8,
+          "hpd95": [
+            0.64,
+            3.75
+          ],
+          "hpd95_width": 3.11,
+          "q025_q975": [
+            0.83,
+            4.34
+          ]
+        },
+        "K2_P_TK_younger_than_OJ": 0.3063,
+        "K4_P_MJ_outside_M46_and_sister_OJ": 1.0,
+        "P_MJ_outside_M46": 1.0,
+        "P_OJ_MJ_sister": 1.0,
+        "P_OJ_outside_M46": 1.0
+      }
+    },
+    {
+      "run_dir": "M1_C_K1a_MJwide_seed704",
+      "n_trees_used": 3751,
+      "mode": {
+        "n_samples_total": 5001,
+        "last_sample": 10000000,
+        "burnin_step": 2500000,
+        "post_mean_likelihood": -8702.14,
+        "M1_old_mode_pass": false,
+        "M1_n_post_below_2000bp": 1,
+        "M3_settle_step": 9168000,
+        "M3_threshold_step": 2000000,
+        "M3_pass": false
+      },
+      "ess": {
+        "likelihood": 170.83,
+        "TreeHeight": 138.07,
+        "deathRate.SDollo": 122.93,
+        "classicalRate": 2386.21,
+        "OJ_tip_bp": 3652.87,
+        "MJ_tip_bp": 2664.1,
+        "K2_TokyoKyoto_MRCA_bp": 110.64,
+        "K3_Hokkaido_parent_bp": 243.24
+      },
+      "min_ess": 110.64,
+      "k_diagnostics": {
+        "OJ_tip_bp": {
+          "median": 1235.29,
+          "hpd95": [
+            1200.01,
+            1290.33
+          ],
+          "hpd95_width": 90.32,
+          "q025_q975": [
+            1201.37,
+            1294.95
+          ]
+        },
+        "MJ_tip_bp": {
+          "median": 1251.22,
+          "hpd95": [
+            1117.85,
+            1300.0
+          ],
+          "hpd95_width": 182.15,
+          "q025_q975": [
+            1076.86,
+            1297.89
+          ]
+        },
+        "K2_TokyoKyoto_MRCA_bp": {
+          "median": 1508.59,
+          "hpd95": [
+            1002.51,
+            2622.49
+          ],
+          "hpd95_width": 1619.98,
+          "q025_q975": [
+            1008.32,
+            2631.87
+          ]
+        },
+        "K3_Hokkaido_parent_bp": {
+          "median": 198.61,
+          "hpd95": [
+            96.64,
+            358.56
+          ],
+          "hpd95_width": 261.92,
+          "q025_q975": [
+            109.65,
+            384.72
+          ]
+        },
+        "classicalRate": {
+          "median": 1.85,
+          "hpd95": [
+            0.71,
+            3.9
+          ],
+          "hpd95_width": 3.19,
+          "q025_q975": [
+            0.85,
+            4.45
+          ]
+        },
+        "K2_P_TK_younger_than_OJ": 0.1874,
+        "K4_P_MJ_outside_M46_and_sister_OJ": 1.0,
+        "P_MJ_outside_M46": 1.0,
+        "P_OJ_MJ_sister": 1.0,
+        "P_OJ_outside_M46": 1.0
+      }
+    }
+  ],
+  "pooled_summary": {
+    "n_trees_used": 7502,
+    "OJ_tip_bp": {
+      "median": 1235.34,
+      "hpd95": [
+        1200.01,
+        1289.83
+      ],
+      "hpd95_width": 89.82,
+      "q025_q975": [
+        1201.44,
+        1294.54
+      ]
+    },
+    "MJ_tip_bp": {
+      "median": 1252.5,
+      "hpd95": [
+        1127.45,
+        1300.0
+      ],
+      "hpd95_width": 172.55,
+      "q025_q975": [
+        1087.65,
+        1297.89
+      ]
+    },
+    "K2_TokyoKyoto_MRCA_bp": {
+      "median": 1431.17,
+      "hpd95": [
+        734.4,
+        2490.19
+      ],
+      "hpd95_width": 1755.79,
+      "q025_q975": [
+        806.76,
+        2585.92
+      ]
+    },
+    "K2_P_TK_younger_than_OJ": 0.2469,
+    "K3_Hokkaido_parent_bp": {
+      "median": 181.58,
+      "hpd95": [
+        81.84,
+        328.75
+      ],
+      "hpd95_width": 246.91,
+      "q025_q975": [
+        99.93,
+        360.61
+      ]
+    },
+    "K4_P_MJ_outside_M46_and_sister_OJ": 1.0,
+    "classicalRate": {
+      "median": 1.82,
+      "hpd95": [
+        0.64,
+        3.79
+      ],
+      "hpd95_width": 3.15,
+      "q025_q975": [
+        0.84,
+        4.41
+      ]
+    }
+  },
+  "raw_diagnostic_verdicts": {
+    "K1a_per_chain": [
+      "FAIL",
+      "FAIL"
+    ],
+    "K1a_pooled_raw": "FAIL"
+  },
+  "official_verdicts": {
+    "K1a": "NOT_EVALUABLE"
+  },
+  "K5_ppc": null
+}

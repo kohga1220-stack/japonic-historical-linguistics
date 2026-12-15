@@ -394,3 +394,31 @@ Duet 判断と一致し、v2.3 本番（4 鎖×20M: `min_ESS = 5.1`, `max_PSRF =
 - **透明性のための注記**:
   - 50 樹 × 1 反復（単発 50 標本）では 2 つの独立な標本中央値差の理論 MC SE 自体が $\sqrt{\pi/50}\,\text{SD} \approx 0.251\,\text{SD}$ となり、`T3` (`0.316 SD`)・`T4a` (`0.237 SD`) が単発で 0.20 SD を超過したが、同一 50 樹 × 10 反復（500 標本、SE ≈ 0.079 SD）で全 7 指標が `0.0000–0.1366 SD` に収まり実装一致を確認。
   - `matrix_C.tsv`（欠測 1,952 セル）と `ppc_k5.py`（欠測 2,013 セル）の 61 セル差は、マスク語形が概念内単独語形の場合の `?` 範囲の差によるが、模擬中央値への影響は全指標 `<= 0.137 SD` で無視可能。
+
+
+---
+
+## S2 順序 3：M1 × Dataset C 実行・評価報告（Antigravity 担当 4 鎖完了、Duet 担当 2 鎖受け渡し済み, 2026-12-15）
+
+事前登録シード（`docs/s2_seed_registry.json`：`701–706`）および S2 仕様 v1（`§2.2–§2.9`）に従い、M1（FLC `StrictCladeModel` 古典語 2 末端共通速度倍率 `classicalRate ~ LogNormal(0, 1)`）× Dataset C の 3 条件 × 2 鎖 × 10M（計 6 鎖）を分担して実行した。**年代主張なし、封印済み `NichiRyuuLex` 未開封、基準未達は「判定不能（NOT_EVALUABLE）」とし延長なし。**
+
+### 1. 分担表（重複 0・欠落 0、計 6 鎖 × 10M）
+
+| 条件 | 事前登録シード | 担当 | 実行状態 | XML (`results/discovery_s2/m1_c/xml/`) |
+| :--- | :---: | :--- | :--- | :--- |
+| `M1_C_main`（本番: OJ `U(1200,1300)`, MJ `U(350,650)`） | `701`, `702` | **Antigravity**（Mac mini, BEAST 2.7.7 + FLC 1.2.0） | **完了**（各 10M, `exit=0`, 並列 27m28s） | `M1_C_main.xml` |
+| `M1_C_K1a_MJwide`（MJ `U(0,1300)`） | `703`, `704` | **Antigravity**（Mac mini, BEAST 2.7.7 + FLC 1.2.0） | **完了**（各 10M, `exit=0`, 並列 27m28s） | `M1_C_K1a_MJwide.xml` |
+| `M1_C_K1b_OJwide`（OJ `U(650,3000)`） | `705`, `706` | **Duet**（受け渡しパック整備済み） | **未実行**（Antigravity から直接起動不可のため引き継ぎ） | `M1_C_K1b_OJwide.xml` |
+
+### 2. Antigravity 担当 4 鎖の機械評価結果（burn-in 25%、延長なし）
+
+- **`M1_C_main`（`seed 701, 702`）→ 関門不合格 → 公式判定：K2/K3/K4/K5 すべて `NOT_EVALUABLE`（判定不能）**
+  - 関門：`min_ESS = 3.07`（不合格：`701` `deathRate.SDollo = 3.07`, `702` `min_ESS = 1,142.37`）、`max_PSRF = 1.37087`（不合格：`deathRate.SDollo`）、`M1_old_mode = False`（`701` で `1,955/3,751`、`702` で `3,751/3,751` が `< 2000`）、`M2_same_plateau = True`（`701 = -8,716.57`, `702 = -8,716.86`, 差 `0.285`）、`M3_settle_step = False`（`701: 6.452M`, `702: 10.000M` > `2.000M`）、`K4_inter_chain_diff = 0.4788 > 0.10`（不合格：`701 = 0.4788`, `702 = 0.0000`）。
+  - 参考診断値（公式判定は判定不能）：`classicalRate` 中央値 `701: 0.42`, `702: 0.28`（統合 `0.32`）；K5 PPC（500 組、`seed=798`）は 5/7 統計量（`T1`, `T3`, `T4a`, `T6`, `T7`）が 95% 帯外。
+- **`M1_C_K1a_MJwide`（`seed 703, 704`）→ 関門不合格 → 公式判定：K1a `NOT_EVALUABLE`（判定不能）**
+  - 関門：`min_ESS = 14.86`（不合格：`703` `likelihood = 14.86`, `704` `min_ESS = 110.64`）、`max_PSRF = 1.69607`（不合格：`likelihood`）、`M1_old_mode = False`（`703`: 4 件、`704`: 1 件 `< 2000`）、`M2_same_plateau = False`（`703 = -8,687.88`, `704 = -8,702.14`, 差 `14.259`）、`M3_settle_step = False`（`703: 8.458M`, `704: 9.168M` > `2.000M`）、`K4_inter_chain_diff = 0.0000`（合格：両鎖 `1.0000`）。
+  - 参考診断値（公式判定は判定不能）：検査用記述値 `MJ_tip` は両鎖とも上端 `1,300` 側へ張り付き（`703: 1,253.6 [1,136.0, 1,300.0]`, `704: 1,251.2 [1,117.9, 1,300.0]`、事前 `[350, 650]` と非重複）、`classicalRate` 統合中央値 `1.82`。
+
+### 3. 成果物・Duet 受け渡し先
+- GitHub（`phase3-phylogeny`）：`scripts/13_prepare_s2_m1_xmls.py`, `scripts/14_evaluate_s2_m1_c.py`, `results/discovery_s2/m1_c/xml/`（3 XML + manifest）, `results/discovery_s2/m1_c/eval_M1_C_main.json`, `results/discovery_s2/m1_c/eval_M1_C_K1a_MJwide.json`, `results/discovery_s2/m1_c/duet_handoff_K1b.md`
+- Google Drive：`マイドライブ/comp-hist-ling/s2_m1_c_20261215/`（4 鎖 `.log` / `.trees.gz` / `stdout.txt`、`eval/`、`duet_handoff/` の `M1_C_K1b_OJwide.xml`・`SHA256SUMS.txt`・`README_duet_handoff_K1b_705_706.md`）

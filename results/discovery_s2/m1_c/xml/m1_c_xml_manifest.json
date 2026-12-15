@@ -1,0 +1,60 @@
+{
+  "base_xml": "results/phase3/repilot_v2_seed42/xml/stage3a_C_sdollo_strict.xml",
+  "base_xml_sha256": "a4ce7fc1e8500d7f412a29ecc84e9cfa69440d7d3414541b4194ea19dd38e1d9",
+  "chain_length": 10000000,
+  "log_every": 2000,
+  "burnin_fraction": 0.25,
+  "conditions": {
+    "M1_C_main": {
+      "xml": "results/discovery_s2/m1_c/xml/M1_C_main.xml",
+      "sha256": "58d77cb449a351b9e7f6997df8ff06007f646bb6004eee00588fc0a4462c2ed0",
+      "seeds": [
+        701,
+        702
+      ],
+      "owner": "Antigravity (Mac mini)",
+      "oj_prior_bp": [
+        1200,
+        1300
+      ],
+      "mj_prior_bp": [
+        350,
+        650
+      ]
+    },
+    "M1_C_K1a_MJwide": {
+      "xml": "results/discovery_s2/m1_c/xml/M1_C_K1a_MJwide.xml",
+      "sha256": "fc1b468eace48971856057c53e1b515bc4ca698bd52800ded03170c8c73d343f",
+      "seeds": [
+        703,
+        704
+      ],
+      "owner": "Antigravity (Mac mini)",
+      "oj_prior_bp": [
+        1200,
+        1300
+      ],
+      "mj_prior_bp": [
+        0,
+        1300
+      ]
+    },
+    "M1_C_K1b_OJwide": {
+      "xml": "results/discovery_s2/m1_c/xml/M1_C_K1b_OJwide.xml",
+      "sha256": "8ee827cc931cb67738d61f248082238f47a6f9e0fb10f03b560a9fcdb9d878fb",
+      "seeds": [
+        705,
+        706
+      ],
+      "owner": "Duet (handoff package prepared)",
+      "oj_prior_bp": [
+        650,
+        3000
+      ],
+      "mj_prior_bp": [
+        350,
+        650
+      ]
+    }
+  }
+}
