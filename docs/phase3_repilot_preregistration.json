@@ -399,6 +399,24 @@
         "D-9 Post-stop execution of seed 103/104: chains seed 103 and 104 ran after the 2026-12-14 18:17Z stop decision (already queued in Colab before stop), and production_strict_4x20M_v2.3/eval/summary.json pools all 4 chains (101-104). All 4 chains are archived as old-design records only and are not used for any phylogenetic or dating claim."
       ],
       "s2_seed_registry": "docs/s2_seed_registry.json"
+    },
+    {
+      "amendment_id": "RECORD-2026-12-15-S2-1-K5-GATE",
+      "amended_at": "2026-12-15T11:59:00+09:00",
+      "stage": "S2_1_K5_SIMULATOR_CROSSCHECK_GATE_RECORD",
+      "verdict": "PASS_ON_50TREES_X_10REPLICATES",
+      "summary": "S2-1 K5シミュレータ相互照合ゲート（chain_seed105 同一50樹, pick_seed=799）は、同一50樹×10反復（各500標本）で全7統計量が0.20 SD以内（最大0.1366 SD, T6_d_OJ_Kyoto）となりPASSとして記録。ただし、50樹×1反復（単発50標本）ではT3_mean_pairwise_distance（0.3160 SD）とT4a_delta_mainland46（0.2366 SD）が0.20 SD基準を超過していた旨を併記する（50標本独立模擬の理論中央値差MC SE≈0.251 SDによる変動）。",
+      "single50_exceeded_stats": {
+        "T3_mean_pairwise_distance": 0.316,
+        "T4a_delta_mainland46": 0.2366
+      },
+      "rep10x50_max_ratio_sd": 0.1366,
+      "evidence_files": [
+        "results/discovery_s2/k5_crosscheck_50trees/k5_crosscheck_50trees.csv",
+        "results/discovery_s2/k5_crosscheck_50trees/k5_crosscheck_50trees.json"
+      ],
+      "dating_claims": "NONE",
+      "sealed_nichiryuulex": "UNOPENED"
     }
   ],
   "active_criteria": {
