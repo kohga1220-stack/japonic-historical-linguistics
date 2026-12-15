@@ -1,6 +1,6 @@
 {
   "preregistration_version": "phase3_production_v2.3_2026-12-14",
-  "status": "LOCKED_BEFORE_PRODUCTION",
+  "status": "CLOSED_FAILED_NO_CLAIMS_TRANSITIONED_TO_S2",
   "branch": "phase3-phylogeny",
   "tag": "repilot_v2_seed42",
   "models": {
@@ -388,6 +388,17 @@
         "D-6 Mode switches in strict 20M x 2: seed42 young mode until about 4.03M steps (S = 4.19M), seed43 young mode until about 0.2M and likelihood plateau change at about 2.9M (S = 3.10M). The 5M re-pilot chains stayed on a lower likelihood plateau (about -8712); its link to topology is unverified.",
         "D-7 Prior-only log: the 20M and earlier evaluations used a 2M prior-only log; production uses a 20M prior-only run as required by protocol section 3."
       ]
+    },
+    {
+      "amendment_id": "AMEND-2026-12-15-v2.3-DISCLOSURE-D8-D9",
+      "amended_at": "2026-12-15T11:52:00+09:00",
+      "stage": "POST_V23_CLOSURE_AND_S2_HANDOFF",
+      "reason": "v2.3本番4本（20M×4）不合格確定に伴う事前登録逸脱開示（D-8・D-9）およびS2移行記録（Duet評価メモ 2026-12-15 準拠）",
+      "disclosures_added": [
+        "D-8 v2.3 extension rule non-application (deviation from v2.3 preregistration): production_strict_4x20M_v2.3 (seed 101-104) failed with min_ESS=5.07 (likelihood), max_PSRF=1.6023 (likelihood), M2 fail (seed 102 plateau -8691.1 vs median -8707.5), and M3 fail (seed 104 last young-mode 4.476M). Although v2.3 section 3-4(a) formally triggers 10M extensions up to 40M, extensions are NOT applied because: (a) raw extrapolated length to ESS=200 is 788.9M (1.18B with 1.5x safety), ~20x above the 40M cap; (b) failure is caused by multimodality/plateau splitting rather than slow mixing; and (c) M0 fails known-answer checks K1/K2/K4/K5. No claims are made from v2.3; project transitions to S2.",
+        "D-9 Post-stop execution of seed 103/104: chains seed 103 and 104 ran after the 2026-12-14 18:17Z stop decision (already queued in Colab before stop), and production_strict_4x20M_v2.3/eval/summary.json pools all 4 chains (101-104). All 4 chains are archived as old-design records only and are not used for any phylogenetic or dating claim."
+      ],
+      "s2_seed_registry": "docs/s2_seed_registry.json"
     }
   ],
   "active_criteria": {

@@ -144,3 +144,17 @@ Duet 確定案（Drive `本番MCMC設計確定案_v2.3本文案つき_20261214.m
 - **感度分析 6 本（主解析合格後のみ実行）**: `stage3a_A_sdollo_strict`（`seed 301, 302`）、`stage3a_C_sdollo_strict_rho0.1`（`seed 401, 402`）、`stage3a_C_sdollo_strict_rho0.3`（`seed 501, 502`）、各 20M・`logEvery = 2000`・`burnin = 0.25`。`ucld` は D4 により停止継続。
 - **実行用 XML 11 本**: `results/phase3/production_v2.3/xml/` に派生生成・全本構造検証済み（`results/phase3/production_v2.3/production_xml_manifest.csv`）。
 - **本番用 Colab ノートブック**: `notebooks/prod_strict_20M_x4_resume_beast2_colab.ipynb`（事前のみ 1 本＋主解析 4 本＋感度 6 本＋sha256 照合＋`-resume` 追加ステップ仕様）。
+
+
+### 6.7 v2.3 本番最終判定（開示 D-8・D-9）と S2 移行準備（2026-12-15）
+
+Colab 本番 v2.3 全 4 鎖（`seed 101–104`、各 20M）は `min_ESS = 5.1`（`not_evaluable`）・`max_PSRF = 2.01`（Drive `japonic-historical-linguistics/phase3_phylogeny/prod_strict_20M_x4/summary.json`、および 4 鎖ログ再検証）により **完全不合格（主張なし・延長なし）** で閉鎖し、発見志向解析 **S2（モデル検証）** へ移行する（`docs/phase3_repilot_preregistration.json` の `AMEND-2026-12-15-v2.3-DISCLOSURE-D8-D9` として記録済み、過去版無改変）。**年代推定は一切主張せず、封印済み `NichiRyuuLex` は未開封を維持する。**
+
+- **開示 D-8（v2.3 延長規則の不適用）**: v2.3 事前登録には `min_ESS < 200` かつ `max_PSRF > 1.01` 時の +10M 延長規則（上限 60M）が記載されていたが、本プロジェクトではこれを適用せず v2.3 本番を延長なしで閉鎖した。理由は、(1) `seed 102` が高尤度プラトー（約 `-8,691`）にあるのに対し `seed 101/103/104` が低尤度プラトー（約 `-8,706 〜 -8,710`）に滞留し、鎖間尤度差約 19・`max_PSRF = 2.01`・`min_ESS = 5.1` という多峰性による非収束であること、(2) K2/K4/K5 により旧モデル（`strict + SDollo + BDSKY`）自体のモデル不適合が確認済みであることの 2 点による。
+- **開示 D-9（`seed 103・104` の停止指示後完了）**: `seed 103・104` は D1 停止指示前に Colab ランタイム上で開始されていた実行分がそのまま 20M まで完走したものである。意図的な継続実行ではなく、また結果を見てからの選別も行わず、4 鎖すべてを評価対象に含めたうえで旧設計の主張なし・延長なし・S2 移行を確定した。
+- **S2 事前登録シード一覧（`docs/s2_seed_registry.json`）**: 既存使用済み・禁止シード（`42, 43, 101–105, 201, 601–604`）と一切重複しない 50 個の新規シード（`701–746`, `801–826`, `798`, `799`）を事前固定・コミットした（重複 0 件を確認済み）。
+- **S2-1 関門（K5 SDollo PPC シミュレータ相互照合）**: `scripts/12_k5_sdollo_ppc_simulator.py`（Antigravity 独立実装）と Duet `bundle/ppc_k5.py` を、`chain_seed105`（burn-in 25%, プール 7,501 樹）から同一の 50 樹（`pick_seed=799`）上で照合した（`results/discovery_s2/k5_crosscheck_50trees/k5_crosscheck_50trees.{csv,json}`）。
+  - 樹パーサ・ノード数・枝長・`mu` 値：差分 **0 件**。
+  - 同一 50 樹 × 10 反復（各 500 模擬、MC 誤差 SE ≈ 0.079 SD に抑制）：判定対象 7 統計量すべてで `|median_AG - median_Duet| <= 0.20 * SD` を達成（最大 **`0.1366 SD`**、`T6_d_OJ_Kyoto`）→ **S2-1 関門 PASS**。
+  - 注記 1（MC 誤差）：50 樹 × 1 反復（独立 RNG 50 標本）では 2 つの標本中央値差の理論 MC SE 自体が $\sqrt{\pi/50}\,\text{SD} \approx 0.251\,\text{SD}$ となるため、`T3` (`0.316 SD`)・`T4a` (`0.237 SD`) が単発で 0.20 SD を超えたが、10 反復で完全に解消した。
+  - 注記 2（欠測セル差 61 個）：BEAST2 実入力 `matrix_C.tsv`（`presence_matrix`）はマスク対象同源集合セルのみを `?` 化するため欠測 `1,952` セルであるのに対し、`ppc_k5.py` はフォーム除外後に概念存在表を構築するため単独語形マスク時に概念行全体が `?` となり欠測 `2,013` セル（+61 セル）。観測値差は最大 `0.0046`（`T4b`）、模擬中央値への影響は全指標 `<= 0.137 SD` で無視可能。

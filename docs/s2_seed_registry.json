@@ -1,0 +1,148 @@
+{
+  "registry_version": "discovery_s2_seeds_v1_2026-12-15",
+  "registered_at_jst": "2026-12-15T11:52:00+09:00",
+  "status": "PRE_REGISTERED_BEFORE_S2_RUNS",
+  "forbidden_used_seeds": [
+    42,
+    43,
+    101,
+    102,
+    103,
+    104,
+    105,
+    201,
+    601,
+    602,
+    603,
+    604
+  ],
+  "rules": {
+    "chain_length": 10000000,
+    "log_every": 2000,
+    "burnin_fraction": 0.25,
+    "chains_per_condition": 2,
+    "no_extension_on_fail": true,
+    "dating_policy": "NO_DATED_CLAIMS",
+    "sealed_nichiryuulex_policy": "SEALED_DO_NOT_OPEN"
+  },
+  "k5_crosscheck_50trees": {
+    "tree_source": "chain_seed105 (burn-in 25%, 50 shared trees)",
+    "tree_selection_seed": 799,
+    "duet_sim_seed": 799,
+    "antigravity_sim_seed": 798
+  },
+  "s2_runs": {
+    "M1_C": {
+      "main": [
+        701,
+        702
+      ],
+      "K1a_MJwide": [
+        703,
+        704
+      ],
+      "K1b_OJwide": [
+        705,
+        706
+      ]
+    },
+    "M2_C": {
+      "main": [
+        711,
+        712
+      ],
+      "K1a_MJwide": [
+        713,
+        714
+      ],
+      "K1b_OJwide": [
+        715,
+        716
+      ]
+    },
+    "M3_C": {
+      "main": [
+        721,
+        722
+      ],
+      "K1a_MJwide": [
+        723,
+        724
+      ],
+      "K1b_OJwide": [
+        725,
+        726
+      ]
+    },
+    "M1_C_minus_12": {
+      "main": [
+        731,
+        732
+      ],
+      "K1a_MJwide": [
+        733,
+        734
+      ],
+      "K1b_OJwide": [
+        735,
+        736
+      ]
+    },
+    "M1_C_minus_12_minus_10": {
+      "main": [
+        741,
+        742
+      ],
+      "K1a_MJwide": [
+        743,
+        744
+      ],
+      "K1b_OJwide": [
+        745,
+        746
+      ]
+    },
+    "M1_SA_C": {
+      "main": [
+        801,
+        802
+      ],
+      "K1a_MJwide": [
+        803,
+        804
+      ],
+      "K1b_OJwide": [
+        805,
+        806
+      ]
+    },
+    "M2_SA_C": {
+      "main": [
+        811,
+        812
+      ],
+      "K1a_MJwide": [
+        813,
+        814
+      ],
+      "K1b_OJwide": [
+        815,
+        816
+      ]
+    },
+    "M3_SA_C": {
+      "main": [
+        821,
+        822
+      ],
+      "K1a_MJwide": [
+        823,
+        824
+      ],
+      "K1b_OJwide": [
+        825,
+        826
+      ]
+    }
+  }
+}
