@@ -8,3 +8,5 @@ __pycache__/
 data/derived/
 .tools/
 results/discovery_s2/m1_c/runs/
+results/discovery_s3/pkg/
+results/discovery_s3/work/

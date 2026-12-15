@@ -1,0 +1,43 @@
+{
+ "scenario": "X={\"root\": 3300, \"jp\": 2000, \"ry\": 1650, \"ml\": 750, \"oj_attach\": 1300, \"oj_tip\": 1250, \"mj_attach\": 550, \"mj_tip\": 500}",
+ "anchors": {
+  "root": 3300,
+  "jp": 2000,
+  "ry": 1650,
+  "ml": 750,
+  "oj_attach": 1300,
+  "oj_tip": 1250,
+  "mj_attach": 550,
+  "mj_tip": 500
+ },
+ "mj_attach_clade": [
+  "Ehime",
+  "Hiroshima",
+  "Hyogo",
+  "Kagawa",
+  "Kochi",
+  "Kyoto",
+  "Mie",
+  "Nara",
+  "Okayama",
+  "Osaka",
+  "Shiga",
+  "Shimane",
+  "Tokushima",
+  "Tottori",
+  "Wakayama",
+  "Yamaguchi"
+ ],
+ "truth": {
+  "root": 3300,
+  "TK_MRCA": 623.1,
+  "Hokkaido_parent": 77.8,
+  "M46_crown": 750,
+  "Ryukyu_crown": 1650,
+  "OJ_tip": 1250,
+  "MJ_tip": 500,
+  "MJ_inside_M46": true,
+  "OJ_inside_M46": false,
+  "OJ_MJ_sister": false
+ }
+}
