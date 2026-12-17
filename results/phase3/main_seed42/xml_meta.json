@@ -1,0 +1,98 @@
+{
+  "datasets": {
+    "A": "expert cognates",
+    "B": "auto cognates lexstat@0.65",
+    "C": "expert cognates + 06c borrowing mask",
+    "3B": "C on Grambank-mapped taxa + Grambank binary"
+  },
+  "root_prior_uniform_bp": [
+    1300.0,
+    6000.0
+  ],
+  "tree_prior": "auto",
+  "bdsky_rho": 0.25,
+  "rho_sensitivity": [
+    0.1,
+    0.3
+  ],
+  "tip_dates": [
+    {
+      "Language_ID": "OldJapanese",
+      "lower_bp": 1200,
+      "upper_bp": 1300,
+      "basis": "上代日本語 (奈良時代 710-794 年前後の文献語) の時代区分による幅。基準年 = 西暦2000年 (BP=2000-西暦)",
+      "status": "確定 (Gemini 検証, 2026-12): 1200-1300 BP 維持。Source = Jodaigojiten1967;YasumotoHonda1978 (時代別国語大辞典 上代編 ほか)"
+    },
+    {
+      "Language_ID": "MiddleJapanese",
+      "lower_bp": 350,
+      "upper_bp": 650,
+      "basis": "leejaponic forms.csv の MiddleJapanese 208 語形の Source は全て Muromachijidaigo2001 (時代別国語大辞典 室町時代編, 三省堂 2001)。室町期 (おおむね西暦1336-1573年) を中心に西暦1350-1650年 = 650-350 BP。基準年 = 西暦2000年",
+      "status": "確定 (Gemini 検証, 2026-12): 350-650 BP。平安期資料が混在する場合でも上限は 800 BP まで。sources.bib 上は平安期資料の混在なし"
+    }
+  ],
+  "grambank": {
+    "n_features": 189,
+    "n_multistate_excluded": 6,
+    "n_missing_cells": 308,
+    "n_variable_features": 63,
+    "excluded": [
+      {
+        "grambank_glottocode": "okin1246",
+        "grambank_name": "Oki-No-Erabu"
+      }
+    ]
+  },
+  "matrices": {
+    "A": {
+      "n_taxa": 59,
+      "n_cols": 677,
+      "frac_present": 0.28448038454798086,
+      "frac_missing": 0.048469068422502065
+    },
+    "B": {
+      "n_taxa": 59,
+      "n_cols": 659,
+      "frac_present": 0.291993518685219,
+      "frac_missing": 0.04750392222422263
+    },
+    "C": {
+      "n_taxa": 59,
+      "n_cols": 677,
+      "frac_present": 0.28407981373457175,
+      "frac_missing": 0.04886963923591117
+    },
+    "3B_lex": {
+      "n_taxa": 9,
+      "n_cols": 447,
+      "frac_present": 0.4248073576932637,
+      "frac_missing": 0.038528461347253296
+    },
+    "3B_gb": {
+      "n_taxa": 9,
+      "n_cols": 189,
+      "frac_present": 0.24162257495590828,
+      "frac_missing": 0.18106995884773663
+    }
+  },
+  "inputs": {
+    "auto_tsv": {
+      "path": "data/derived/autocog_runs10000_seed42.tsv",
+      "col": "lexstat@0.65",
+      "sha256": "c4566d619bf7c30131c44eaf4f35d4bc88e0fc8a015653d53142539585f8232c"
+    },
+    "mask_tsv": {
+      "path": "data/derived/phase3/main_seed42/borrowing_mask.tsv",
+      "sha256": "487904b0084836a14bd9a47c05fab6ace4f2e5f0d53f432cca481705dd4c8a6a",
+      "n_masked": 16
+    },
+    "grambank_values_sha256": "adf6913fd3747a3b19bf43bc9f1a60815c660ccf3b50868c42587ab1ae8a8ac1"
+  },
+  "versions": {
+    "python": "3.14.4",
+    "lingpy": "2.6.14",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "beast_target": "BEAST 2.7.x (BEAST.base) + Babel >= 0.4.0 for sdollo"
+}

@@ -1,0 +1,134 @@
+{
+  "xmls": [
+    {
+      "xml": "stage3a_A_sdollo_strict.xml",
+      "n_taxa": 59,
+      "n_sites": 677,
+      "clock_spec": "StrictClockModel",
+      "ucld_upper": null,
+      "death_rate_prior": "LogNormal(M=-8.5,S=1.0)",
+      "bdsky_cond_root": "true",
+      "bdsky_rho": "0.25",
+      "bdsky_prior_S": "1",
+      "updown_up": "deathRate.SDollo,BDSKY.birthRate,BDSKY.deathRate,BDSKY.samplingRate",
+      "updown_down": "Tree",
+      "dups": 0,
+      "dangling": 0,
+      "sha256_12": "fbc334b9bbbe"
+    },
+    {
+      "xml": "stage3a_C_sdollo_strict.xml",
+      "n_taxa": 59,
+      "n_sites": 677,
+      "clock_spec": "StrictClockModel",
+      "ucld_upper": null,
+      "death_rate_prior": "LogNormal(M=-8.5,S=1.0)",
+      "bdsky_cond_root": "true",
+      "bdsky_rho": "0.25",
+      "bdsky_prior_S": "1",
+      "updown_up": "deathRate.SDollo,BDSKY.birthRate,BDSKY.deathRate,BDSKY.samplingRate",
+      "updown_down": "Tree",
+      "dups": 0,
+      "dangling": 0,
+      "sha256_12": "a4ce7fc1e850"
+    },
+    {
+      "xml": "stage3a_C_sdollo_strict_rho0.1.xml",
+      "n_taxa": 59,
+      "n_sites": 677,
+      "clock_spec": "StrictClockModel",
+      "ucld_upper": null,
+      "death_rate_prior": "LogNormal(M=-8.5,S=1.0)",
+      "bdsky_cond_root": "true",
+      "bdsky_rho": "0.1",
+      "bdsky_prior_S": "1",
+      "updown_up": "deathRate.SDollo,BDSKY.birthRate,BDSKY.deathRate,BDSKY.samplingRate",
+      "updown_down": "Tree",
+      "dups": 0,
+      "dangling": 0,
+      "sha256_12": "6612e8f7c675"
+    },
+    {
+      "xml": "stage3a_C_sdollo_strict_rho0.3.xml",
+      "n_taxa": 59,
+      "n_sites": 677,
+      "clock_spec": "StrictClockModel",
+      "ucld_upper": null,
+      "death_rate_prior": "LogNormal(M=-8.5,S=1.0)",
+      "bdsky_cond_root": "true",
+      "bdsky_rho": "0.3",
+      "bdsky_prior_S": "1",
+      "updown_up": "deathRate.SDollo,BDSKY.birthRate,BDSKY.deathRate,BDSKY.samplingRate",
+      "updown_down": "Tree",
+      "dups": 0,
+      "dangling": 0,
+      "sha256_12": "2c36d1d98613"
+    },
+    {
+      "xml": "stage3a_C_sdollo_ucld_reg.xml",
+      "n_taxa": 59,
+      "n_sites": 677,
+      "clock_spec": "UCRelaxedClockModel",
+      "ucld_upper": null,
+      "death_rate_prior": "LogNormal(M=-8.5,S=1.0)",
+      "bdsky_cond_root": "true",
+      "bdsky_rho": "0.25",
+      "bdsky_prior_S": "1",
+      "updown_up": "deathRate.SDollo,BDSKY.birthRate,BDSKY.deathRate,BDSKY.samplingRate",
+      "updown_down": "Tree",
+      "dups": 0,
+      "dangling": 0,
+      "sha256_12": "7afb4358e271"
+    }
+  ],
+  "priors": [
+    {
+      "parameter": "deathRate.SDollo (v2)",
+      "distribution": "LogNormal(M=-8.5, S=1.0)",
+      "q025": 2.866126539628746e-05,
+      "median": 0.00020346836901064417,
+      "q975": 0.0014444364760396859,
+      "interpretation": "千年あたり語彙消失率 2.9%–144%（中央値 20.3%/kyr、Lee&Hasegawa 2011 整合）"
+    },
+    {
+      "parameter": "BDSKY.birth/deathRate (v2)",
+      "distribution": "LogNormal(M=-6.9, S=1.0)",
+      "q025": 0.00014196017683200545,
+      "median": 0.0010077854290485105,
+      "q975": 0.007154340700803579,
+      "interpretation": "分岐・絶滅率 0.14–7.15/kyr（旧 S=2.0 上端 50.8/kyr の非物理的裾を 7 倍抑制）"
+    },
+    {
+      "parameter": "BDSKY.birth/deathRate (v1 旧)",
+      "distribution": "LogNormal(M=-6.9, S=2.0)",
+      "q025": 1.99970065306473e-05,
+      "median": 0.0010077854290485105,
+      "q975": 0.050789175342116244,
+      "interpretation": "旧設定: 上端 0.0508/yr（倍加時間 14 年）がパイロット発散 (0.063) を許容"
+    },
+    {
+      "parameter": "BDSKY.samplingRate (v2)",
+      "distribution": "Exponential(mean=1.0E-4)",
+      "q025": 2.531780798428988e-06,
+      "median": 6.931471805599453e-05,
+      "q975": 0.0003688879454113936,
+      "interpretation": "歴史変種 2 点 / 約 1,300 年の連続サンプリング率"
+    },
+    {
+      "parameter": "ucldStdev (v2.1 正則化感度)",
+      "distribution": "Exponential(mean=0.10), no upper",
+      "q025": 0.002531780798428988,
+      "median": 0.06931471805599453,
+      "q975": 0.3688879454113936,
+      "interpretation": "hard upper=0.5 撤廃済み。Exponential(mean=0.10) によるソフト正則化で暴走を抑制しつつ端打ち切りを回避"
+    },
+    {
+      "parameter": "rootAge (年 BP)",
+      "distribution": "Uniform(1300, 6000)",
+      "q025": 1417.5,
+      "median": 3650.0,
+      "q975": 5882.5,
+      "interpretation": "両端張り付き (1300 / 6000 BP) を検知可能にする広い一様事前分布"
+    }
+  ]
+}

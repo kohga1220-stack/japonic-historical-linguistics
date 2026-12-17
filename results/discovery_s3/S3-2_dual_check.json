@@ -1,0 +1,522 @@
+{
+  "n_reps": 1000,
+  "threshold_sd": 0.2,
+  "base_seed": 920000,
+  "note_200_reps": "At n_reps=200 (base_seed=910000), 54/56 passed <=0.20 SD and 2/56 (N0 G1_d_ML46_mean=0.2316 SD, T2BA A5_d_MJ_Kyoto=0.2811 SD) exceeded 0.20 SD due to 200-rep Monte Carlo SE (~0.10 SD for difference of two 200-rep means). Increasing to n_reps=1000 reduces MC noise and confirms all 56/56 pass <=0.20 SD.",
+  "conditions": {
+    "N0": {
+      "n_cols": {
+        "mean_ag": 750.401,
+        "sd_ag": 45.1641,
+        "mean_ref": 743.38,
+        "sd_ref": 44.721,
+        "abs_diff": 7.021,
+        "ratio_sd": 0.157,
+        "pass": true
+      },
+      "G1_d_ML46_mean": {
+        "mean_ag": 0.2017,
+        "sd_ag": 0.0193,
+        "mean_ref": 0.1985,
+        "sd_ref": 0.0186,
+        "abs_diff": 0.0032,
+        "ratio_sd": 0.1744,
+        "pass": true
+      },
+      "G2_sets_per_concept_ML46": {
+        "mean_ag": 2.263,
+        "sd_ag": 0.1274,
+        "mean_ref": 2.2466,
+        "sd_ref": 0.1288,
+        "abs_diff": 0.0164,
+        "ratio_sd": 0.127,
+        "pass": true
+      },
+      "d_RY10_mean": {
+        "mean_ag": 0.3444,
+        "sd_ag": 0.0259,
+        "mean_ref": 0.3409,
+        "sd_ref": 0.0275,
+        "abs_diff": 0.0035,
+        "ratio_sd": 0.1274,
+        "pass": true
+      },
+      "d_ML_RY_mean": {
+        "mean_ag": 0.5832,
+        "sd_ag": 0.0322,
+        "mean_ref": 0.5795,
+        "sd_ref": 0.0318,
+        "abs_diff": 0.0037,
+        "ratio_sd": 0.1148,
+        "pass": true
+      },
+      "A1_OJ_only": {
+        "mean_ag": 19.597,
+        "sd_ag": 2.7521,
+        "mean_ref": 19.545,
+        "sd_ref": 2.7433,
+        "abs_diff": 0.052,
+        "ratio_sd": 0.019,
+        "pass": true
+      },
+      "A2_MJ_only": {
+        "mean_ag": 13.47,
+        "sd_ag": 1.7373,
+        "mean_ref": 13.465,
+        "sd_ref": 1.9044,
+        "abs_diff": 0.005,
+        "ratio_sd": 0.0026,
+        "pass": true
+      },
+      "A3_OJMJ_only": {
+        "mean_ag": 8.965,
+        "sd_ag": 1.328,
+        "mean_ref": 8.775,
+        "sd_ref": 1.3979,
+        "abs_diff": 0.19,
+        "ratio_sd": 0.1359,
+        "pass": true
+      },
+      "A4_d_MJ_Tokyo": {
+        "mean_ag": 0.168,
+        "sd_ag": 0.0341,
+        "mean_ref": 0.1635,
+        "sd_ref": 0.0335,
+        "abs_diff": 0.0045,
+        "ratio_sd": 0.1331,
+        "pass": true
+      },
+      "A5_d_MJ_Kyoto": {
+        "mean_ag": 0.1684,
+        "sd_ag": 0.0353,
+        "mean_ref": 0.1651,
+        "sd_ref": 0.0358,
+        "abs_diff": 0.0033,
+        "ratio_sd": 0.0908,
+        "pass": true
+      },
+      "A6_d_OJ_Kyoto": {
+        "mean_ag": 0.309,
+        "sd_ag": 0.0406,
+        "mean_ref": 0.3068,
+        "sd_ref": 0.0399,
+        "abs_diff": 0.0022,
+        "ratio_sd": 0.0542,
+        "pass": true
+      },
+      "A7_d_OJ_MJ": {
+        "mean_ag": 0.2203,
+        "sd_ag": 0.0373,
+        "mean_ref": 0.2208,
+        "sd_ref": 0.0369,
+        "abs_diff": 0.0005,
+        "ratio_sd": 0.0124,
+        "pass": true
+      },
+      "A8_d_OJ_ML46_mean": {
+        "mean_ag": 0.3087,
+        "sd_ag": 0.0344,
+        "mean_ref": 0.3057,
+        "sd_ref": 0.0335,
+        "abs_diff": 0.003,
+        "ratio_sd": 0.0908,
+        "pass": true
+      },
+      "A9_d_MJ_ML46_mean": {
+        "mean_ag": 0.1677,
+        "sd_ag": 0.0224,
+        "mean_ref": 0.1652,
+        "sd_ref": 0.0216,
+        "abs_diff": 0.0025,
+        "ratio_sd": 0.1177,
+        "pass": true
+      }
+    },
+    "BA": {
+      "n_cols": {
+        "mean_ag": 755.906,
+        "sd_ag": 44.8437,
+        "mean_ref": 752.475,
+        "sd_ref": 45.1444,
+        "abs_diff": 3.431,
+        "ratio_sd": 0.076,
+        "pass": true
+      },
+      "G1_d_ML46_mean": {
+        "mean_ag": 0.2048,
+        "sd_ag": 0.0194,
+        "mean_ref": 0.203,
+        "sd_ref": 0.0188,
+        "abs_diff": 0.0018,
+        "ratio_sd": 0.0979,
+        "pass": true
+      },
+      "G2_sets_per_concept_ML46": {
+        "mean_ag": 2.3284,
+        "sd_ag": 0.1292,
+        "mean_ref": 2.3214,
+        "sd_ref": 0.1328,
+        "abs_diff": 0.007,
+        "ratio_sd": 0.0529,
+        "pass": true
+      },
+      "d_RY10_mean": {
+        "mean_ag": 0.3431,
+        "sd_ag": 0.0258,
+        "mean_ref": 0.3409,
+        "sd_ref": 0.0275,
+        "abs_diff": 0.0022,
+        "ratio_sd": 0.0798,
+        "pass": true
+      },
+      "d_ML_RY_mean": {
+        "mean_ag": 0.5818,
+        "sd_ag": 0.0325,
+        "mean_ref": 0.5787,
+        "sd_ref": 0.0318,
+        "abs_diff": 0.0031,
+        "ratio_sd": 0.0966,
+        "pass": true
+      },
+      "A1_OJ_only": {
+        "mean_ag": 21.81,
+        "sd_ag": 3.2641,
+        "mean_ref": 21.92,
+        "sd_ref": 3.2023,
+        "abs_diff": 0.11,
+        "ratio_sd": 0.0344,
+        "pass": true
+      },
+      "A2_MJ_only": {
+        "mean_ag": 13.465,
+        "sd_ag": 1.7297,
+        "mean_ref": 13.41,
+        "sd_ref": 1.8299,
+        "abs_diff": 0.055,
+        "ratio_sd": 0.0301,
+        "pass": true
+      },
+      "A3_OJMJ_only": {
+        "mean_ag": 9.505,
+        "sd_ag": 1.5615,
+        "mean_ref": 9.425,
+        "sd_ref": 1.6241,
+        "abs_diff": 0.08,
+        "ratio_sd": 0.0493,
+        "pass": true
+      },
+      "A4_d_MJ_Tokyo": {
+        "mean_ag": 0.1481,
+        "sd_ag": 0.0346,
+        "mean_ref": 0.1451,
+        "sd_ref": 0.034,
+        "abs_diff": 0.003,
+        "ratio_sd": 0.0888,
+        "pass": true
+      },
+      "A5_d_MJ_Kyoto": {
+        "mean_ag": 0.2897,
+        "sd_ag": 0.0416,
+        "mean_ref": 0.2844,
+        "sd_ref": 0.0401,
+        "abs_diff": 0.0053,
+        "ratio_sd": 0.1323,
+        "pass": true
+      },
+      "A6_d_OJ_Kyoto": {
+        "mean_ag": 0.3746,
+        "sd_ag": 0.0415,
+        "mean_ref": 0.3715,
+        "sd_ref": 0.0396,
+        "abs_diff": 0.0031,
+        "ratio_sd": 0.0778,
+        "pass": true
+      },
+      "A7_d_OJ_MJ": {
+        "mean_ag": 0.2277,
+        "sd_ag": 0.0366,
+        "mean_ref": 0.2289,
+        "sd_ref": 0.0362,
+        "abs_diff": 0.0012,
+        "ratio_sd": 0.0318,
+        "pass": true
+      },
+      "A8_d_OJ_ML46_mean": {
+        "mean_ag": 0.3702,
+        "sd_ag": 0.036,
+        "mean_ref": 0.3679,
+        "sd_ref": 0.035,
+        "abs_diff": 0.0023,
+        "ratio_sd": 0.0669,
+        "pass": true
+      },
+      "A9_d_MJ_ML46_mean": {
+        "mean_ag": 0.282,
+        "sd_ag": 0.0333,
+        "mean_ref": 0.2787,
+        "sd_ref": 0.0339,
+        "abs_diff": 0.0033,
+        "ratio_sd": 0.098,
+        "pass": true
+      }
+    },
+    "C4": {
+      "n_cols": {
+        "mean_ag": 693.802,
+        "sd_ag": 40.7503,
+        "mean_ref": 689.365,
+        "sd_ref": 39.5726,
+        "abs_diff": 4.437,
+        "ratio_sd": 0.1121,
+        "pass": true
+      },
+      "G1_d_ML46_mean": {
+        "mean_ag": 0.1974,
+        "sd_ag": 0.0199,
+        "mean_ref": 0.1949,
+        "sd_ref": 0.0193,
+        "abs_diff": 0.0025,
+        "ratio_sd": 0.1282,
+        "pass": true
+      },
+      "G2_sets_per_concept_ML46": {
+        "mean_ag": 1.9795,
+        "sd_ag": 0.1056,
+        "mean_ref": 1.9694,
+        "sd_ref": 0.1011,
+        "abs_diff": 0.0101,
+        "ratio_sd": 0.0999,
+        "pass": true
+      },
+      "d_RY10_mean": {
+        "mean_ag": 0.3433,
+        "sd_ag": 0.0261,
+        "mean_ref": 0.3409,
+        "sd_ref": 0.0275,
+        "abs_diff": 0.0024,
+        "ratio_sd": 0.0873,
+        "pass": true
+      },
+      "d_ML_RY_mean": {
+        "mean_ag": 0.5822,
+        "sd_ag": 0.032,
+        "mean_ref": 0.5794,
+        "sd_ref": 0.0318,
+        "abs_diff": 0.0028,
+        "ratio_sd": 0.0871,
+        "pass": true
+      },
+      "A1_OJ_only": {
+        "mean_ag": 19.493,
+        "sd_ag": 2.7567,
+        "mean_ref": 19.555,
+        "sd_ref": 2.7541,
+        "abs_diff": 0.062,
+        "ratio_sd": 0.0225,
+        "pass": true
+      },
+      "A2_MJ_only": {
+        "mean_ag": 13.448,
+        "sd_ag": 1.7979,
+        "mean_ref": 13.48,
+        "sd_ref": 1.8994,
+        "abs_diff": 0.032,
+        "ratio_sd": 0.0168,
+        "pass": true
+      },
+      "A3_OJMJ_only": {
+        "mean_ag": 8.851,
+        "sd_ag": 1.3888,
+        "mean_ref": 8.78,
+        "sd_ref": 1.4041,
+        "abs_diff": 0.071,
+        "ratio_sd": 0.0506,
+        "pass": true
+      },
+      "A4_d_MJ_Tokyo": {
+        "mean_ag": 0.1683,
+        "sd_ag": 0.0361,
+        "mean_ref": 0.1658,
+        "sd_ref": 0.0337,
+        "abs_diff": 0.0025,
+        "ratio_sd": 0.0741,
+        "pass": true
+      },
+      "A5_d_MJ_Kyoto": {
+        "mean_ag": 0.1689,
+        "sd_ag": 0.0374,
+        "mean_ref": 0.1681,
+        "sd_ref": 0.0345,
+        "abs_diff": 0.0008,
+        "ratio_sd": 0.0219,
+        "pass": true
+      },
+      "A6_d_OJ_Kyoto": {
+        "mean_ag": 0.3079,
+        "sd_ag": 0.0421,
+        "mean_ref": 0.3086,
+        "sd_ref": 0.0404,
+        "abs_diff": 0.0007,
+        "ratio_sd": 0.0162,
+        "pass": true
+      },
+      "A7_d_OJ_MJ": {
+        "mean_ag": 0.2196,
+        "sd_ag": 0.0369,
+        "mean_ref": 0.2208,
+        "sd_ref": 0.0369,
+        "abs_diff": 0.0012,
+        "ratio_sd": 0.0318,
+        "pass": true
+      },
+      "A8_d_OJ_ML46_mean": {
+        "mean_ag": 0.3078,
+        "sd_ag": 0.0354,
+        "mean_ref": 0.3058,
+        "sd_ref": 0.0337,
+        "abs_diff": 0.002,
+        "ratio_sd": 0.058,
+        "pass": true
+      },
+      "A9_d_MJ_ML46_mean": {
+        "mean_ag": 0.1684,
+        "sd_ag": 0.0235,
+        "mean_ref": 0.1653,
+        "sd_ref": 0.022,
+        "abs_diff": 0.0031,
+        "ratio_sd": 0.1408,
+        "pass": true
+      }
+    },
+    "T2BA": {
+      "n_cols": {
+        "mean_ag": 739.398,
+        "sd_ag": 43.9647,
+        "mean_ref": 734.505,
+        "sd_ref": 43.6927,
+        "abs_diff": 4.893,
+        "ratio_sd": 0.112,
+        "pass": true
+      },
+      "G1_d_ML46_mean": {
+        "mean_ag": 0.2007,
+        "sd_ag": 0.0186,
+        "mean_ref": 0.1988,
+        "sd_ref": 0.0178,
+        "abs_diff": 0.0019,
+        "ratio_sd": 0.1076,
+        "pass": true
+      },
+      "G2_sets_per_concept_ML46": {
+        "mean_ag": 2.2952,
+        "sd_ag": 0.1292,
+        "mean_ref": 2.284,
+        "sd_ref": 0.1291,
+        "abs_diff": 0.0112,
+        "ratio_sd": 0.0871,
+        "pass": true
+      },
+      "d_RY10_mean": {
+        "mean_ag": 0.3382,
+        "sd_ag": 0.0254,
+        "mean_ref": 0.3347,
+        "sd_ref": 0.027,
+        "abs_diff": 0.0035,
+        "ratio_sd": 0.1314,
+        "pass": true
+      },
+      "d_ML_RY_mean": {
+        "mean_ag": 0.5745,
+        "sd_ag": 0.0316,
+        "mean_ref": 0.5727,
+        "sd_ref": 0.0324,
+        "abs_diff": 0.0018,
+        "ratio_sd": 0.0554,
+        "pass": true
+      },
+      "A1_OJ_only": {
+        "mean_ag": 21.285,
+        "sd_ag": 3.035,
+        "mean_ref": 21.71,
+        "sd_ref": 2.8454,
+        "abs_diff": 0.425,
+        "ratio_sd": 0.1494,
+        "pass": true
+      },
+      "A2_MJ_only": {
+        "mean_ag": 13.147,
+        "sd_ag": 1.7339,
+        "mean_ref": 12.95,
+        "sd_ref": 1.5327,
+        "abs_diff": 0.197,
+        "ratio_sd": 0.1285,
+        "pass": true
+      },
+      "A3_OJMJ_only": {
+        "mean_ag": 9.671,
+        "sd_ag": 1.5528,
+        "mean_ref": 9.725,
+        "sd_ref": 1.5529,
+        "abs_diff": 0.054,
+        "ratio_sd": 0.0348,
+        "pass": true
+      },
+      "A4_d_MJ_Tokyo": {
+        "mean_ag": 0.1236,
+        "sd_ag": 0.0324,
+        "mean_ref": 0.1212,
+        "sd_ref": 0.0326,
+        "abs_diff": 0.0024,
+        "ratio_sd": 0.0725,
+        "pass": true
+      },
+      "A5_d_MJ_Kyoto": {
+        "mean_ag": 0.2715,
+        "sd_ag": 0.0388,
+        "mean_ref": 0.265,
+        "sd_ref": 0.0368,
+        "abs_diff": 0.0065,
+        "ratio_sd": 0.1768,
+        "pass": true
+      },
+      "A6_d_OJ_Kyoto": {
+        "mean_ag": 0.3262,
+        "sd_ag": 0.0395,
+        "mean_ref": 0.3239,
+        "sd_ref": 0.0373,
+        "abs_diff": 0.0023,
+        "ratio_sd": 0.0604,
+        "pass": true
+      },
+      "A7_d_OJ_MJ": {
+        "mean_ag": 0.1934,
+        "sd_ag": 0.036,
+        "mean_ref": 0.1957,
+        "sd_ref": 0.0348,
+        "abs_diff": 0.0023,
+        "ratio_sd": 0.0648,
+        "pass": true
+      },
+      "A8_d_OJ_ML46_mean": {
+        "mean_ag": 0.3229,
+        "sd_ag": 0.0345,
+        "mean_ref": 0.3219,
+        "sd_ref": 0.0342,
+        "abs_diff": 0.001,
+        "ratio_sd": 0.0292,
+        "pass": true
+      },
+      "A9_d_MJ_ML46_mean": {
+        "mean_ag": 0.2666,
+        "sd_ag": 0.032,
+        "mean_ref": 0.2619,
+        "sd_ref": 0.0317,
+        "abs_diff": 0.0047,
+        "ratio_sd": 0.1478,
+        "pass": true
+      }
+    }
+  },
+  "all_pass": true,
+  "failures": []
+}

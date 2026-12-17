@@ -1,0 +1,68 @@
+{
+  "n_mainland_modern": 46,
+  "n_permutations": 1000,
+  "Q3_regression_EX_rate_on_Kyoto_and_Kagoshima": {
+    "R2": 0.3939,
+    "beta_log_dist_kyoto": -0.00054,
+    "t_kyoto": -0.469,
+    "p_ols_kyoto": 0.64124,
+    "p_perm_kyoto_2sided": 0.719,
+    "beta_log_dist_kagoshima": -0.00697,
+    "t_kagoshima": -5.283,
+    "p_ols_kagoshima": 0.0,
+    "p_perm_kagoshima_2sided": 0.0,
+    "kyoto_center_rank_for_EX_rate": 25,
+    "top3_centers_for_EX_rate": [
+      [
+        "Tochigi",
+        0.5277
+      ],
+      [
+        "Niigata",
+        0.5027
+      ],
+      [
+        "Gunma",
+        0.5027
+      ]
+    ]
+  },
+  "Q5_dialect_concentric_OJ_retention": {
+    "kyoto_pearson_r": -0.2149,
+    "kyoto_rank_of_46": 35,
+    "kyoto_top_pct": 0.7609,
+    "p_perm_kyoto_1sided_pos": 0.908,
+    "top5_centers": [
+      {
+        "center_taxon": "Saga",
+        "pearson_r": 0.2973,
+        "p_value": 0.04481,
+        "rank_pos_r": 1
+      },
+      {
+        "center_taxon": "Kagoshima",
+        "pearson_r": 0.2655,
+        "p_value": 0.07457,
+        "rank_pos_r": 2
+      },
+      {
+        "center_taxon": "Miyazaki",
+        "pearson_r": 0.218,
+        "p_value": 0.14555,
+        "rank_pos_r": 3
+      },
+      {
+        "center_taxon": "Fukuoka",
+        "pearson_r": 0.1937,
+        "p_value": 0.19701,
+        "rank_pos_r": 4
+      },
+      {
+        "center_taxon": "Akita",
+        "pearson_r": 0.1594,
+        "p_value": 0.29005,
+        "rank_pos_r": 5
+      }
+    ]
+  }
+}

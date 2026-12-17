@@ -1,0 +1,636 @@
+{
+  "preregistration_version": "phase3_production_v2.3_2026-12-14",
+  "status": "CLOSED_FAILED_NO_CLAIMS_TRANSITIONED_TO_S2",
+  "branch": "phase3-phylogeny",
+  "tag": "repilot_v2_seed42",
+  "models": {
+    "primary": "stage3a_C_sdollo_strict",
+    "sensitivity_clock": "stage3a_C_sdollo_ucld_reg",
+    "sensitivity_dataset": "stage3a_A_sdollo_strict",
+    "sensitivity_rho": [
+      "stage3a_C_sdollo_strict_rho0.1",
+      "stage3a_C_sdollo_strict_rho0.3"
+    ]
+  },
+  "time_scale": {
+    "unit": "years_BP_ref_2000CE",
+    "tip_dates_bp": {
+      "OldJapanese": [
+        1200,
+        1300
+      ],
+      "MiddleJapanese": [
+        350,
+        650
+      ]
+    },
+    "root_prior_uniform_bp": [
+      1300,
+      6000
+    ],
+    "death_rate_prior": "LogNormal(M=-8.5, S=1.0)",
+    "bdsky_birth_death_prior": "LogNormal(M=-6.9, S=1.0)",
+    "bdsky_sampling_prior": "Exponential(mean=1.0E-4)",
+    "bdsky_rho_fixed": 0.25
+  },
+  "repilot_design": {
+    "chain_length": 5000000,
+    "chains": 2,
+    "seeds": [
+      42,
+      43
+    ],
+    "log_every": 1000,
+    "burnin": 0.25,
+    "prior_only_steps": 2000000
+  },
+  "go_criteria_repilot_to_production": {
+    "max_extrapolated_steps_for_ess200": 60000000,
+    "min_ess_repilot_soft_floor": 17,
+    "max_psrf": 1.05,
+    "core_clades_max_diff": 0.1,
+    "root_height_lower_bound_min_bp": 1350.0,
+    "root_height_upper_bound_max_bp": 5900.0,
+    "prior_vs_posterior_min_width_shrinkage": 0.1,
+    "fallback_if_root_pinned": "If ESS/PSRF/core_clades pass but root_height 95% CI remains pinned to 1300 or 6000 BP, explicitly restrict interpretation to topology/clade-support only (no dated root-age claims) pending commander approval."
+  },
+  "production_pass_criteria": {
+    "min_ess_per_chain": 200.0,
+    "max_psrf": 1.05,
+    "core_clades_max_diff": 0.1
+  },
+  "core_clades": [
+    {
+      "name": "Ryukyuan_10",
+      "taxa": [
+        "Hateruma",
+        "Hirara",
+        "Ikema",
+        "Irafu",
+        "Ishigaki",
+        "Naze",
+        "Okinawa",
+        "Taketomi",
+        "Tarama",
+        "Yonaguni"
+      ]
+    },
+    {
+      "name": "Northern_Ryukyuan_2",
+      "taxa": [
+        "Naze",
+        "Okinawa"
+      ]
+    },
+    {
+      "name": "Southern_Ryukyuan_8",
+      "taxa": [
+        "Hateruma",
+        "Hirara",
+        "Ikema",
+        "Irafu",
+        "Ishigaki",
+        "Taketomi",
+        "Tarama",
+        "Yonaguni"
+      ]
+    },
+    {
+      "name": "Miyako_4",
+      "taxa": [
+        "Hirara",
+        "Ikema",
+        "Irafu",
+        "Tarama"
+      ]
+    },
+    {
+      "name": "Yaeyama_3",
+      "taxa": [
+        "Hateruma",
+        "Ishigaki",
+        "Taketomi"
+      ]
+    },
+    {
+      "name": "Yaeyama_Yonaguni_4",
+      "taxa": [
+        "Hateruma",
+        "Ishigaki",
+        "Taketomi",
+        "Yonaguni"
+      ]
+    },
+    {
+      "name": "Non_Ryukyuan_49",
+      "taxa": [
+        "Aichi",
+        "Akita",
+        "Aomori",
+        "Chiba",
+        "Ehime",
+        "Fukui",
+        "Fukuoka",
+        "Fukushima",
+        "Gifu",
+        "Gunma",
+        "Hachijyo",
+        "Hiroshima",
+        "Hokkaido",
+        "Hyogo",
+        "Ibaraki",
+        "Ishikawa",
+        "Iwate",
+        "Kagawa",
+        "Kagoshima",
+        "Kanagawa",
+        "Kochi",
+        "Kumamoto",
+        "Kyoto",
+        "MiddleJapanese",
+        "Mie",
+        "Miyagi",
+        "Miyazaki",
+        "Nagano",
+        "Nagasaki",
+        "Nara",
+        "Niigata",
+        "Oita",
+        "Okayama",
+        "OldJapanese",
+        "Osaka",
+        "Saga",
+        "Saitama",
+        "Shiga",
+        "Shimane",
+        "Shizuoka",
+        "Tochigi",
+        "Tokushima",
+        "Tokyo",
+        "Tottori",
+        "Toyama",
+        "Wakayama",
+        "Yamagata",
+        "Yamaguchi",
+        "Yamanashi"
+      ]
+    },
+    {
+      "name": "Mainland_Modern_Excl_Hachijyo_46",
+      "taxa": [
+        "Aichi",
+        "Akita",
+        "Aomori",
+        "Chiba",
+        "Ehime",
+        "Fukui",
+        "Fukuoka",
+        "Fukushima",
+        "Gifu",
+        "Gunma",
+        "Hiroshima",
+        "Hokkaido",
+        "Hyogo",
+        "Ibaraki",
+        "Ishikawa",
+        "Iwate",
+        "Kagawa",
+        "Kagoshima",
+        "Kanagawa",
+        "Kochi",
+        "Kumamoto",
+        "Kyoto",
+        "Mie",
+        "Miyagi",
+        "Miyazaki",
+        "Nagano",
+        "Nagasaki",
+        "Nara",
+        "Niigata",
+        "Oita",
+        "Okayama",
+        "Osaka",
+        "Saga",
+        "Saitama",
+        "Shiga",
+        "Shimane",
+        "Shizuoka",
+        "Tochigi",
+        "Tokushima",
+        "Tokyo",
+        "Tottori",
+        "Toyama",
+        "Wakayama",
+        "Yamagata",
+        "Yamaguchi",
+        "Yamanashi"
+      ]
+    }
+  ],
+  "supersedes_version": "phase3_repilot_v2.2_2026-12-14",
+  "original_preregistration_commit": "900267a",
+  "amendments": [
+    {
+      "amendment_id": "AMEND-2026-12-14-v2.1",
+      "amended_at": "2026-12-14T03:50:00+09:00",
+      "stage": "PRE_EXECUTION_AMENDMENT (before re-pilot execution)",
+      "reason": "Duet指摘への対応（再パイロット実行前の事前登録追記）",
+      "changes": [
+        "1. 感度分析用正則化UCLDモデル (stage3a_C_sdollo_ucld_reg.xml) の ucldStdev から hard upper=\"0.5\" を撤廃し、Exponential(mean=0.10) のソフト正則化のみを維持。",
+        "2. 必要ステップ数外挿に安全係数 1.5 を採用: safe_extrapolated_steps = chain_length * (200 / min_ess) * 1.5 <= 60,000,000（5M 時点で min_ess >= 25.0 相当）。本番チェーン長は max(20M, ceil_5M(safe_extrapolated_steps))（上限 60M）で決定。",
+        "3. 本番MCMC収束判定の最大PSRF基準を 1.01 に厳格化（再パイロットGo基準 < 1.05 と厳密に分離）。",
+        "4. repilot_go_dated / dating_interpretable 等の年代判定は Go/No-Go ゲートから外し、参考指標 (dating_reference) として出力・報告のみ行う。",
+        "5. width_shrinkage > 0.10（対象: TreeHeight, deathRate.SDollo）を 09_evaluate_beast2_trees.py の実際の Go/Pass 判定ロジックへ組み込み（prior-only ログ未提供時は fail-closed で不合格）。"
+      ]
+    },
+    {
+      "amendment_id": "AMEND-2026-12-14-v2.2",
+      "amended_at": "2026-12-14T12:15:00+09:00",
+      "stage": "PRE_EXECUTION_AMENDMENT (before strict 20M x 2 re-check)",
+      "reason": "5M再パイロットNo-Go・Duet判定およびD1枝速度監査を踏まえたD3案3-1・D2・D4の反映（閾値・中核クレード定義は無変更）",
+      "changes": [
+        "1. (D3 案3-1) width_shrinkage ゲート対象を非境界パラメータ (deathRate.SDollo) に限定し、TreeHeight の width_shrinkage は dating_reference 側へ移動。境界張り付き時 (pinned_lower または pinned_upper) は TH_ws_valid=false（見かけの縮小として無効）と明示する。",
+        "2. すべての数値閾値（安全係数 1.5、上限 60M、再パイロット PSRF < 1.05、本番 PSRF < 1.01、WS > 0.10、コア差 <= 0.10）および中核クレード 8 系統の定義は v2.1 から無変更。",
+        "3. (D2) strict 再確認として stage3a_C_sdollo_strict の 20M × 2 チェーン (seed 42-43, -resume 分割対応) を準備する。",
+        "4. (D4) ucld 感度解析の MCMC 実行は停止（D1 枝速度監査により本土 46 方言の 5-10 年バースト＋末端速度 1.6-2.9 化と上代日本語基底固定が判明）。"
+      ]
+    },
+    {
+      "amendment_id": "AMEND-2026-12-14-v2.3-DRAFT",
+      "amended_at": "2026-12-14T20:50:00+09:00",
+      "stage": "PRE_PRODUCTION_DRAFT (before production MCMC start)",
+      "reason": "strict 20M x 2 の条件付きGo（樹形のみ・年代No-Go）を受け、本番MCMC実施前の事前登録v2.3を準備",
+      "changes": [
+        "1. 解析目的を『樹形および中核クレード事後確率の推定のみ（topology-only）』に正式限定。年代（TreeHeight）・語彙置換速度・本土内部の分岐順は主張しない。",
+        "2. 本番設計（Duet推奨・案A）: 完全新規シード 4 本 (seed 101, 102, 103, 104) × 20,000,000 ステップ（logEvery=2000, -resume 10M チャンク分割）。既存 seed 42-43 を含める案Bを採る場合は『結果を見た後の指定 (post-hoc inclusion)』と明記する。",
+        "3. 全チェーンの完全トレース（burn-in 前含む 4 分位推移）と若い山 (TreeHeight < 2,500 BP) の最終出現ステップ・burn-in 境界までの余裕幅を chain_trace_audit.csv として必須報告化（burn-in 比率は 0.25 維持 vs 0.30 引き上げを決定待ち項目とする）。",
+        "4. 開示必須事項を固定: (i) strict 20M x 2 の最大 PSRF は 1.0082 (likelihood、基準 1.01 に対し余裕小)、(ii) v2.2 の TreeHeight WS ゲート分離は 5M 結果確認後の改訂、(iii) D1 枝速度の負相関 (rho=-0.4798) は地域内では本土 rho=0.002・琉球 rho=-0.40 であり単独語彙集中仮説の棄却とは主張しない。",
+        "5. 感度分析の扱い: (i) Dataset A 無マスク版 (stage3a_A_sdollo_strict) を借用マスク頑健性の主要感度分析とする（本数・ステップ数は決定待ち）、(ii) BDSKY rho=0.1/0.3 は年代非主張のため任意・低優先、(iii) ucld は D4 停止継続、(iv) 本土内部は Neighbor-Net (Delta=0.392) と並置して網状信号として記述。"
+      ]
+    },
+    {
+      "amendment_id": "AMEND-2026-12-14-v2.3",
+      "amended_at": "2026-12-14T21:02:00+09:00",
+      "stage": "PRE_EXECUTION_REGISTRATION (production, before any production chain is started)",
+      "reason": "strict 20M x 2 (seed 42-43) で repilot_go=true。評価役の確定案（Drive 本番MCMC設計確定案_v2.3本文案つき_20261214.md）に基づき本番設計と判定規則を正式確定・ロックする。",
+      "production_design": {
+        "model": "stage3a_C_sdollo_strict",
+        "xml_path": "results/phase3/repilot_v2_seed42/xml/stage3a_C_sdollo_strict.xml",
+        "xml_sha256": "a4ce7fc1e8500d7f412a29ecc84e9cfa69440d7d3414541b4194ea19dd38e1d9",
+        "derived_execution_xml_dir": "results/phase3/production_v2.3/xml",
+        "beast_version": "2.7.7 (bioconda beast2-2.7.7-he65b2d3_1)",
+        "seeds": [
+          101,
+          102,
+          103,
+          104
+        ],
+        "chain_length": 20000000,
+        "resume_chunk_steps": 10000000,
+        "log_every": 2000,
+        "trees_every": 2000,
+        "burnin_fraction": 0.25,
+        "prior_only": {
+          "seed": 201,
+          "chain_length": 20000000,
+          "log_every": 2000,
+          "min_ess_treeheight_deathrate": 200,
+          "extend_if_below": 10000000
+        },
+        "excluded_runs": "strict 20M x 2 (seed 42-43) is a pre-production check and is not pooled into the production posterior",
+        "environment": "Google Colab 2 vCPU, two chains in parallel per batch",
+        "drive_output_dir": "comp-hist-ling/phase3_beast2/production_strict_4x20M_v2.3/"
+      },
+      "mode_check_per_chain": {
+        "M1_old_mode": "all post-burnin samples TreeHeight >= 2000 BP",
+        "M2_same_plateau": "post-burnin mean likelihood within 5.0 of the median of the 4 chain means",
+        "M3_settle_step": "S <= 0.8 x burnin_step; S = first step after which the 100-sample rolling mean of likelihood stays >= (post-burnin mean - 10) and TreeHeight stays >= 2000 BP"
+      },
+      "production_gates": {
+        "min_ess_per_chain": 200,
+        "ess_params": [
+          "posterior",
+          "likelihood",
+          "prior",
+          "TreeHeight",
+          "deathRate.SDollo",
+          "BDSKY.birthRate",
+          "BDSKY.deathRate",
+          "BDSKY.samplingRate",
+          "height(OldJapanese)",
+          "height(MiddleJapanese)"
+        ],
+        "max_psrf": 1.01,
+        "psrf_source": "09_evaluate_beast2_trees.py summary.json only",
+        "core_clades_max_diff": 0.1,
+        "width_shrinkage_params": [
+          "deathRate.SDollo"
+        ],
+        "min_width_shrinkage": 0.1,
+        "width_shrinkage_prior_log": "prior-only seed 201, 20M"
+      },
+      "failure_handling": {
+        "order": "M1-M3 then ESS, PSRF, core clades, width shrinkage",
+        "extension": "if any of M1-M3, ESS, PSRF or core fails: extend all 4 chains by 10M with -resume and re-evaluate with burnin 25%; at most 2 extensions (max 40M)",
+        "width_shrinkage_fail": "no extension; claim reduction to tier A only",
+        "claim_reduction_after_40M": {
+          "M1_or_M2_fail": "no pooled summary; claim only clades with p >= 0.95 in every chain individually",
+          "psrf_1.01_to_1.05": "claim tier A only, flagged as insufficient convergence",
+          "psrf_ge_1.05": "same as M1 fail",
+          "ess_only_fail_with_all_ess_ge_100": "claim tiers A and B, flagged",
+          "core_fail": "move only the failing clade to tier C"
+        }
+      },
+      "dating_policy": "NO_DATED_CLAIMS. Root age, node ages and rates are not claimed regardless of results; TreeHeight summary is reported in the supplement as prior-range dependent.",
+      "claim_tiers": {
+        "A": "pooled p >= 0.95 and every chain p >= 0.95 and chain diff <= 0.10",
+        "B": "0.50 <= pooled p < 0.95 and chain diff <= 0.10; reported with posterior probability as moderate support",
+        "C": "otherwise; not reported as a finding (supplement table only)",
+        "targets": "8 core clades, OldJapanese+MiddleJapanese, Hachijyo+OldJapanese+MiddleJapanese",
+        "mainland_internal": "never claimed in main text regardless of probability (Neighbor-Net Delta 0.392)",
+        "conditionality": "strict clock, SDollo, BDSKY rho 0.25, root U(1300, 6000) BP, dataset C"
+      },
+      "sensitivity": {
+        "run_after_primary_passes": true,
+        "models": {
+          "stage3a_A_sdollo_strict": [
+            301,
+            302
+          ],
+          "stage3a_C_sdollo_strict_rho0.1": [
+            401,
+            402
+          ],
+          "stage3a_C_sdollo_strict_rho0.3": [
+            501,
+            502
+          ]
+        },
+        "chain_length": 20000000,
+        "log_every": 2000,
+        "burnin_fraction": 0.25,
+        "same_mode_check_and_gates": true,
+        "drive_output_dir": "comp-hist-ling/phase3_beast2/production_sensitivity_v2.3/",
+        "rule": "a primary tier A clade below 0.95 in any sensitivity model is reported as setting-dependent; a primary tier B clade below 0.50 is demoted to tier C",
+        "ucld": "PAUSED (v2.2 D4); not run"
+      },
+      "reporting": {
+        "trace_figures": "per chain, full run including burn-in, TreeHeight and likelihood vs step, burn-in line and S marker",
+        "trace_summary_csv": "seed, chain_length, burnin_step, S, M1 result and count of post-burnin TreeHeight < 2000, post-burnin mean likelihood, M2 diff, young-mode interval, likelihood plateau change step",
+        "include_pre_production_runs": "strict 20M x 2 (seed 42-43) and 5M re-pilot traces in the supplement"
+      },
+      "disclosures": [
+        "D-1 TreeHeight width-shrinkage gate moved to dating_reference in v2.2 after seeing the 5M re-pilot results (before the 20M run). Under v2.1 the 20M TreeHeight shrinkage was 0.5244 (> 0.10), so the 20M verdict is unchanged.",
+        "D-2 PSRF of strict 20M x 2: the value reported in chat (1.00019) does not appear in any output file; summary.json and an independent recomputation give 1.0082 (likelihood). 1.0082 is the recorded value.",
+        "D-3 D1 UCLD branch-rate audit: the negative rank correlation between singleton counts and terminal rates (-0.48, 59 taxa) is between-region; within mainland it is 0.002 (n=46) and within Ryukyuan -0.40 (n=10). It cannot be written as a rejection of the singleton-concentration hypothesis.",
+        "D-4 UCLD sensitivity model paused: in the 5M re-pilot both chains moved to ucldStdev about 1.4 and BDSKY rates about 90-300 times the prior median, the root moved to Old Japanese versus the rest, and no gate was passed.",
+        "D-5 Run history: 1M pilot No-Go, five 1M diagnostics No-Go, 5M re-pilot No-Go (v2.1), strict 20M x 2 repilot_go=true (v2.2), then production (v2.3).",
+        "D-6 Mode switches in strict 20M x 2: seed42 young mode until about 4.03M steps (S = 4.19M), seed43 young mode until about 0.2M and likelihood plateau change at about 2.9M (S = 3.10M). The 5M re-pilot chains stayed on a lower likelihood plateau (about -8712); its link to topology is unverified.",
+        "D-7 Prior-only log: the 20M and earlier evaluations used a 2M prior-only log; production uses a 20M prior-only run as required by protocol section 3."
+      ]
+    },
+    {
+      "amendment_id": "AMEND-2026-12-15-v2.3-DISCLOSURE-D8-D9",
+      "amended_at": "2026-12-15T11:52:00+09:00",
+      "stage": "POST_V23_CLOSURE_AND_S2_HANDOFF",
+      "reason": "v2.3本番4本（20M×4）不合格確定に伴う事前登録逸脱開示（D-8・D-9）およびS2移行記録（Duet評価メモ 2026-12-15 準拠）",
+      "disclosures_added": [
+        "D-8 v2.3 extension rule non-application (deviation from v2.3 preregistration): production_strict_4x20M_v2.3 (seed 101-104) failed with min_ESS=5.07 (likelihood), max_PSRF=1.6023 (likelihood), M2 fail (seed 102 plateau -8691.1 vs median -8707.5), and M3 fail (seed 104 last young-mode 4.476M). Although v2.3 section 3-4(a) formally triggers 10M extensions up to 40M, extensions are NOT applied because: (a) raw extrapolated length to ESS=200 is 788.9M (1.18B with 1.5x safety), ~20x above the 40M cap; (b) failure is caused by multimodality/plateau splitting rather than slow mixing; and (c) M0 fails known-answer checks K1/K2/K4/K5. No claims are made from v2.3; project transitions to S2.",
+        "D-9 Post-stop execution of seed 103/104: chains seed 103 and 104 ran after the 2026-12-14 18:17Z stop decision (already queued in Colab before stop), and production_strict_4x20M_v2.3/eval/summary.json pools all 4 chains (101-104). All 4 chains are archived as old-design records only and are not used for any phylogenetic or dating claim."
+      ],
+      "s2_seed_registry": "docs/s2_seed_registry.json"
+    },
+    {
+      "amendment_id": "RECORD-2026-12-15-S2-1-K5-GATE",
+      "amended_at": "2026-12-15T11:59:00+09:00",
+      "stage": "S2_1_K5_SIMULATOR_CROSSCHECK_GATE_RECORD",
+      "verdict": "PASS_ON_50TREES_X_10REPLICATES",
+      "summary": "S2-1 K5シミュレータ相互照合ゲート（chain_seed105 同一50樹, pick_seed=799）は、同一50樹×10反復（各500標本）で全7統計量が0.20 SD以内（最大0.1366 SD, T6_d_OJ_Kyoto）となりPASSとして記録。ただし、50樹×1反復（単発50標本）ではT3_mean_pairwise_distance（0.3160 SD）とT4a_delta_mainland46（0.2366 SD）が0.20 SD基準を超過していた旨を併記する（50標本独立模擬の理論中央値差MC SE≈0.251 SDによる変動）。",
+      "single50_exceeded_stats": {
+        "T3_mean_pairwise_distance": 0.316,
+        "T4a_delta_mainland46": 0.2366
+      },
+      "rep10x50_max_ratio_sd": 0.1366,
+      "evidence_files": [
+        "results/discovery_s2/k5_crosscheck_50trees/k5_crosscheck_50trees.csv",
+        "results/discovery_s2/k5_crosscheck_50trees/k5_crosscheck_50trees.json"
+      ],
+      "dating_claims": "NONE",
+      "sealed_nichiryuulex": "UNOPENED"
+    }
+  ],
+  "active_criteria": {
+    "ucld_reg_prior": "Exponential(mean=0.10), lower=0.0, no upper bound (upper=0.5 removed)",
+    "go_criteria_repilot_to_production": {
+      "extrapolation_safety_factor": 1.5,
+      "max_extrapolated_steps_for_ess200": 60000000,
+      "min_ess_repilot_equivalent_at_5M": 25.0,
+      "max_psrf": 1.05,
+      "core_clades_max_diff": 0.1,
+      "prior_vs_posterior_min_width_shrinkage": 0.1,
+      "width_shrinkage_params": [
+        "deathRate.SDollo"
+      ],
+      "width_shrinkage_missing_prior_policy": "FAIL_CLOSED (repilot_go=false with status=FAIL_MISSING_PRIOR_LOG)"
+    },
+    "production_pass_criteria": {
+      "min_ess_per_chain": 200.0,
+      "max_psrf": 1.01,
+      "core_clades_max_diff": 0.1,
+      "prior_vs_posterior_min_width_shrinkage": 0.1,
+      "width_shrinkage_params": [
+        "deathRate.SDollo"
+      ]
+    },
+    "dating_reference_thresholds": {
+      "role": "REFERENCE_ONLY_NOT_A_GATE",
+      "root_height_lower_bound_min_bp": 1350.0,
+      "root_height_upper_bound_max_bp": 5900.0,
+      "note": "境界張り付き（<1350 BP または >5900 BP）は参考指標として出力・報告するが、repilot_go の合否ゲートには含めない。",
+      "treeheight_ws_policy": "Report treeheight_width_shrinkage inside dating_reference; set TH_ws_valid=false whenever pinned_lower or pinned_upper is true (apparent shrinkage due to boundary clipping)."
+    },
+    "strict_recheck_design": {
+      "model": "stage3a_C_sdollo_strict",
+      "chain_length": 20000000,
+      "chains": 2,
+      "seeds": [
+        42,
+        43
+      ],
+      "log_every": 2000,
+      "burnin": 0.25,
+      "resume_chunk_steps": 10000000,
+      "ucld_status": "PAUSED_D4"
+    },
+    "production_v23_design_draft": {
+      "scope": "TOPOLOGY_AND_CLADE_POSTERIORS_ONLY (NO_DATING_CLAIMS)",
+      "primary_model": "stage3a_C_sdollo_strict",
+      "seed_options": {
+        "option_A_recommended": {
+          "seeds": [
+            101,
+            102,
+            103,
+            104
+          ],
+          "label": "PREREGISTERED_FRESH_4_CHAINS"
+        },
+        "option_B_reuse": {
+          "seeds": [
+            42,
+            43,
+            44,
+            45
+          ],
+          "label": "POST_HOC_INCLUSION_OF_42_43_DISCLOSURE_REQUIRED"
+        }
+      },
+      "chain_length": 20000000,
+      "log_every": 2000,
+      "resume_chunk_steps": 10000000,
+      "burnin_options": {
+        "default_v22": 0.25,
+        "recommended_v23": 0.3
+      },
+      "trace_audit_required": {
+        "young_mode_treeheight_threshold_bp": 2500.0,
+        "min_margin_to_burnin_steps": 1000000,
+        "report_file": "chain_trace_audit.csv"
+      },
+      "sensitivity_plan": {
+        "dataset_A_strict": "stage3a_A_sdollo_strict (primary topology sensitivity for borrowing mask)",
+        "bdsky_rho_0.1_0.3": "optional_low_priority (dating not claimed)",
+        "ucld_reg": "PAUSED_D4 (not run in production)",
+        "neighbor_net": "paired_for_mainland_reticulation (Delta=0.392)"
+      },
+      "mandatory_disclosures": [
+        "strict 20M x 2 (seed 42-43) max PSRF = 1.0082 (likelihood), passing < 1.01 with narrow margin; seed 42 remained in young mode until ~4.03M steps (~1M margin to 25% burn-in).",
+        "v2.2 separation of TreeHeight width_shrinkage into dating_reference (TH_ws_valid) was amended after inspecting 5M re-pilot results.",
+        "D1 branch-rate negative correlation (overall rho=-0.4798) does NOT refute the singleton-concentration hypothesis: within-region correlations are Mainland rho~0.002 and Ryukyuan rho~-0.40.",
+        "Claims are restricted to Ryukyuan and its major subclades (PP 0.998-1.0); Yaeyama+Yonaguni (~0.85), Mainland_46 (~0.86), and Hachijyo+OJ/MJ (~0.72-0.75) are reported with explicit posterior probabilities; Mainland internal branching order, root age, and substitution rate are not claimed."
+      ]
+    },
+    "production_v23_locked": {
+      "amendment_id": "AMEND-2026-12-14-v2.3",
+      "amended_at": "2026-12-14T21:02:00+09:00",
+      "stage": "PRE_EXECUTION_REGISTRATION (production, before any production chain is started)",
+      "reason": "strict 20M x 2 (seed 42-43) で repilot_go=true。評価役の確定案（Drive 本番MCMC設計確定案_v2.3本文案つき_20261214.md）に基づき本番設計と判定規則を正式確定・ロックする。",
+      "production_design": {
+        "model": "stage3a_C_sdollo_strict",
+        "xml_path": "results/phase3/repilot_v2_seed42/xml/stage3a_C_sdollo_strict.xml",
+        "xml_sha256": "a4ce7fc1e8500d7f412a29ecc84e9cfa69440d7d3414541b4194ea19dd38e1d9",
+        "derived_execution_xml_dir": "results/phase3/production_v2.3/xml",
+        "beast_version": "2.7.7 (bioconda beast2-2.7.7-he65b2d3_1)",
+        "seeds": [
+          101,
+          102,
+          103,
+          104
+        ],
+        "chain_length": 20000000,
+        "resume_chunk_steps": 10000000,
+        "log_every": 2000,
+        "trees_every": 2000,
+        "burnin_fraction": 0.25,
+        "prior_only": {
+          "seed": 201,
+          "chain_length": 20000000,
+          "log_every": 2000,
+          "min_ess_treeheight_deathrate": 200,
+          "extend_if_below": 10000000
+        },
+        "excluded_runs": "strict 20M x 2 (seed 42-43) is a pre-production check and is not pooled into the production posterior",
+        "environment": "Google Colab 2 vCPU, two chains in parallel per batch",
+        "drive_output_dir": "comp-hist-ling/phase3_beast2/production_strict_4x20M_v2.3/"
+      },
+      "mode_check_per_chain": {
+        "M1_old_mode": "all post-burnin samples TreeHeight >= 2000 BP",
+        "M2_same_plateau": "post-burnin mean likelihood within 5.0 of the median of the 4 chain means",
+        "M3_settle_step": "S <= 0.8 x burnin_step; S = first step after which the 100-sample rolling mean of likelihood stays >= (post-burnin mean - 10) and TreeHeight stays >= 2000 BP"
+      },
+      "production_gates": {
+        "min_ess_per_chain": 200,
+        "ess_params": [
+          "posterior",
+          "likelihood",
+          "prior",
+          "TreeHeight",
+          "deathRate.SDollo",
+          "BDSKY.birthRate",
+          "BDSKY.deathRate",
+          "BDSKY.samplingRate",
+          "height(OldJapanese)",
+          "height(MiddleJapanese)"
+        ],
+        "max_psrf": 1.01,
+        "psrf_source": "09_evaluate_beast2_trees.py summary.json only",
+        "core_clades_max_diff": 0.1,
+        "width_shrinkage_params": [
+          "deathRate.SDollo"
+        ],
+        "min_width_shrinkage": 0.1,
+        "width_shrinkage_prior_log": "prior-only seed 201, 20M"
+      },
+      "failure_handling": {
+        "order": "M1-M3 then ESS, PSRF, core clades, width shrinkage",
+        "extension": "if any of M1-M3, ESS, PSRF or core fails: extend all 4 chains by 10M with -resume and re-evaluate with burnin 25%; at most 2 extensions (max 40M)",
+        "width_shrinkage_fail": "no extension; claim reduction to tier A only",
+        "claim_reduction_after_40M": {
+          "M1_or_M2_fail": "no pooled summary; claim only clades with p >= 0.95 in every chain individually",
+          "psrf_1.01_to_1.05": "claim tier A only, flagged as insufficient convergence",
+          "psrf_ge_1.05": "same as M1 fail",
+          "ess_only_fail_with_all_ess_ge_100": "claim tiers A and B, flagged",
+          "core_fail": "move only the failing clade to tier C"
+        }
+      },
+      "dating_policy": "NO_DATED_CLAIMS. Root age, node ages and rates are not claimed regardless of results; TreeHeight summary is reported in the supplement as prior-range dependent.",
+      "claim_tiers": {
+        "A": "pooled p >= 0.95 and every chain p >= 0.95 and chain diff <= 0.10",
+        "B": "0.50 <= pooled p < 0.95 and chain diff <= 0.10; reported with posterior probability as moderate support",
+        "C": "otherwise; not reported as a finding (supplement table only)",
+        "targets": "8 core clades, OldJapanese+MiddleJapanese, Hachijyo+OldJapanese+MiddleJapanese",
+        "mainland_internal": "never claimed in main text regardless of probability (Neighbor-Net Delta 0.392)",
+        "conditionality": "strict clock, SDollo, BDSKY rho 0.25, root U(1300, 6000) BP, dataset C"
+      },
+      "sensitivity": {
+        "run_after_primary_passes": true,
+        "models": {
+          "stage3a_A_sdollo_strict": [
+            301,
+            302
+          ],
+          "stage3a_C_sdollo_strict_rho0.1": [
+            401,
+            402
+          ],
+          "stage3a_C_sdollo_strict_rho0.3": [
+            501,
+            502
+          ]
+        },
+        "chain_length": 20000000,
+        "log_every": 2000,
+        "burnin_fraction": 0.25,
+        "same_mode_check_and_gates": true,
+        "drive_output_dir": "comp-hist-ling/phase3_beast2/production_sensitivity_v2.3/",
+        "rule": "a primary tier A clade below 0.95 in any sensitivity model is reported as setting-dependent; a primary tier B clade below 0.50 is demoted to tier C",
+        "ucld": "PAUSED (v2.2 D4); not run"
+      },
+      "reporting": {
+        "trace_figures": "per chain, full run including burn-in, TreeHeight and likelihood vs step, burn-in line and S marker",
+        "trace_summary_csv": "seed, chain_length, burnin_step, S, M1 result and count of post-burnin TreeHeight < 2000, post-burnin mean likelihood, M2 diff, young-mode interval, likelihood plateau change step",
+        "include_pre_production_runs": "strict 20M x 2 (seed 42-43) and 5M re-pilot traces in the supplement"
+      },
+      "disclosures": [
+        "D-1 TreeHeight width-shrinkage gate moved to dating_reference in v2.2 after seeing the 5M re-pilot results (before the 20M run). Under v2.1 the 20M TreeHeight shrinkage was 0.5244 (> 0.10), so the 20M verdict is unchanged.",
+        "D-2 PSRF of strict 20M x 2: the value reported in chat (1.00019) does not appear in any output file; summary.json and an independent recomputation give 1.0082 (likelihood). 1.0082 is the recorded value.",
+        "D-3 D1 UCLD branch-rate audit: the negative rank correlation between singleton counts and terminal rates (-0.48, 59 taxa) is between-region; within mainland it is 0.002 (n=46) and within Ryukyuan -0.40 (n=10). It cannot be written as a rejection of the singleton-concentration hypothesis.",
+        "D-4 UCLD sensitivity model paused: in the 5M re-pilot both chains moved to ucldStdev about 1.4 and BDSKY rates about 90-300 times the prior median, the root moved to Old Japanese versus the rest, and no gate was passed.",
+        "D-5 Run history: 1M pilot No-Go, five 1M diagnostics No-Go, 5M re-pilot No-Go (v2.1), strict 20M x 2 repilot_go=true (v2.2), then production (v2.3).",
+        "D-6 Mode switches in strict 20M x 2: seed42 young mode until about 4.03M steps (S = 4.19M), seed43 young mode until about 0.2M and likelihood plateau change at about 2.9M (S = 3.10M). The 5M re-pilot chains stayed on a lower likelihood plateau (about -8712); its link to topology is unverified.",
+        "D-7 Prior-only log: the 20M and earlier evaluations used a 2M prior-only log; production uses a 20M prior-only run as required by protocol section 3."
+      ]
+    }
+  },
+  "previous_amendment_commit": "78acdd8"
+}

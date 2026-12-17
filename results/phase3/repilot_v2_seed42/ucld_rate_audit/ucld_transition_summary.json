@@ -1,0 +1,219 @@
+{
+  "n_total_singletons_matrix_C": 236,
+  "trees_parsed": {
+    "42": 1319,
+    "43": 1839
+  },
+  "transitions": {
+    "seed42": {
+      "transition_state": 2164000,
+      "post_eval_start_state": 2364000,
+      "pre_transition": {
+        "n_samples": 1914,
+        "TreeHeight_med": 1313.4,
+        "ucldStdev_med": 0.7791,
+        "likelihood_med": -8528.4,
+        "BDSKY_birth_med": 0.041387,
+        "BDSKY_death_med": 0.037182,
+        "deathRate_SDollo_med": 0.001373
+      },
+      "post_transition": {
+        "n_samples": 2637,
+        "TreeHeight_med": 1679.2,
+        "ucldStdev_med": 1.4082,
+        "likelihood_med": -8411.2,
+        "BDSKY_birth_med": 0.186197,
+        "BDSKY_death_med": 0.186493,
+        "deathRate_SDollo_med": 0.006886
+      }
+    },
+    "seed43": {
+      "transition_state": 1123000,
+      "post_eval_start_state": 1323000,
+      "pre_transition": {
+        "n_samples": 873,
+        "TreeHeight_med": 1317.1,
+        "ucldStdev_med": 0.8599,
+        "likelihood_med": -8534.6,
+        "BDSKY_birth_med": 0.054414,
+        "BDSKY_death_med": 0.050585,
+        "deathRate_SDollo_med": 0.001596
+      },
+      "post_transition": {
+        "n_samples": 3678,
+        "TreeHeight_med": 1620.6,
+        "ucldStdev_med": 1.3918,
+        "likelihood_med": -8403.9,
+        "BDSKY_birth_med": 0.200369,
+        "BDSKY_death_med": 0.200828,
+        "deathRate_SDollo_med": 0.007582
+      }
+    }
+  },
+  "chain_rate_spearman": {
+    "rho": 0.9013,
+    "p": 2.2815035600550033e-22
+  },
+  "rate_vs_singletons_spearman": {
+    "rho": -0.4798,
+    "p": 0.00012031176023940158
+  },
+  "rate_vs_missing_spearman": {
+    "rho": -0.1458,
+    "p": 0.27049528142363466
+  },
+  "region_summary": {
+    "hachijyo": {
+      "n_taxa": 1,
+      "rate_med_median": 1.0921,
+      "rate_med_max": 1.0921,
+      "singletons_sum": 9,
+      "singletons_mean": 9.0
+    },
+    "historical": {
+      "n_taxa": 2,
+      "rate_med_median": 0.012,
+      "rate_med_max": 0.0144,
+      "singletons_sum": 14,
+      "singletons_mean": 7.0
+    },
+    "mainland": {
+      "n_taxa": 46,
+      "rate_med_median": 1.6201,
+      "rate_med_max": 2.8631,
+      "singletons_sum": 70,
+      "singletons_mean": 1.5217
+    },
+    "ryukyu": {
+      "n_taxa": 10,
+      "rate_med_median": 0.7031,
+      "rate_med_max": 0.9595,
+      "singletons_sum": 143,
+      "singletons_mean": 14.3
+    }
+  },
+  "top10_fastest_terminal_branches": [
+    {
+      "taxon": "Akita",
+      "region": "mainland",
+      "rate_med_combined": 2.8631,
+      "n_singletons": 0,
+      "frac_missing": 0.0325,
+      "branch_len_med_yr": 5.9
+    },
+    {
+      "taxon": "Iwate",
+      "region": "mainland",
+      "rate_med_combined": 2.8623,
+      "n_singletons": 1,
+      "frac_missing": 0.031,
+      "branch_len_med_yr": 5.1
+    },
+    {
+      "taxon": "Miyagi",
+      "region": "mainland",
+      "rate_med_combined": 2.5975,
+      "n_singletons": 2,
+      "frac_missing": 0.0783,
+      "branch_len_med_yr": 4.4
+    },
+    {
+      "taxon": "Yamagata",
+      "region": "mainland",
+      "rate_med_combined": 2.4446,
+      "n_singletons": 3,
+      "frac_missing": 0.0606,
+      "branch_len_med_yr": 9.7
+    },
+    {
+      "taxon": "Aomori",
+      "region": "mainland",
+      "rate_med_combined": 2.2825,
+      "n_singletons": 2,
+      "frac_missing": 0.0502,
+      "branch_len_med_yr": 4.4
+    },
+    {
+      "taxon": "Fukushima",
+      "region": "mainland",
+      "rate_med_combined": 2.2274,
+      "n_singletons": 2,
+      "frac_missing": 0.0384,
+      "branch_len_med_yr": 5.6
+    },
+    {
+      "taxon": "Nagano",
+      "region": "mainland",
+      "rate_med_combined": 1.9904,
+      "n_singletons": 3,
+      "frac_missing": 0.0487,
+      "branch_len_med_yr": 7.1
+    },
+    {
+      "taxon": "Kyoto",
+      "region": "mainland",
+      "rate_med_combined": 1.9119,
+      "n_singletons": 1,
+      "frac_missing": 0.0355,
+      "branch_len_med_yr": 2.4
+    },
+    {
+      "taxon": "Shiga",
+      "region": "mainland",
+      "rate_med_combined": 1.9069,
+      "n_singletons": 0,
+      "frac_missing": 0.0473,
+      "branch_len_med_yr": 5.5
+    },
+    {
+      "taxon": "Kochi",
+      "region": "mainland",
+      "rate_med_combined": 1.9,
+      "n_singletons": 2,
+      "frac_missing": 0.0443,
+      "branch_len_med_yr": 7.9
+    }
+  ],
+  "bottom5_slowest_terminal_branches": [
+    {
+      "taxon": "Ishigaki",
+      "region": "ryukyu",
+      "rate_med_combined": 0.474,
+      "n_singletons": 13,
+      "frac_missing": 0.0857,
+      "branch_len_med_yr": 36.4
+    },
+    {
+      "taxon": "Taketomi",
+      "region": "ryukyu",
+      "rate_med_combined": 0.4637,
+      "n_singletons": 14,
+      "frac_missing": 0.062,
+      "branch_len_med_yr": 36.4
+    },
+    {
+      "taxon": "Yonaguni",
+      "region": "ryukyu",
+      "rate_med_combined": 0.168,
+      "n_singletons": 34,
+      "frac_missing": 0.1359,
+      "branch_len_med_yr": 351.6
+    },
+    {
+      "taxon": "MiddleJapanese",
+      "region": "historical",
+      "rate_med_combined": 0.0144,
+      "n_singletons": 4,
+      "frac_missing": 0.0059,
+      "branch_len_med_yr": 811.8
+    },
+    {
+      "taxon": "OldJapanese",
+      "region": "historical",
+      "rate_med_combined": 0.0097,
+      "n_singletons": 10,
+      "frac_missing": 0.0369,
+      "branch_len_med_yr": 384.7
+    }
+  ]
+}

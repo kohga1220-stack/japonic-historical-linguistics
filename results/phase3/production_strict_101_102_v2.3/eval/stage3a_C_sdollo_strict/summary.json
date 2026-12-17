@@ -1,0 +1,134 @@
+{
+  "name": "stage3a_C_sdollo_strict",
+  "chains": [
+    "chain_seed101",
+    "chain_seed102"
+  ],
+  "burnin": 0.25,
+  "n_samples_per_chain": [
+    7501,
+    7501
+  ],
+  "n_trees_per_chain": [
+    7501,
+    7501
+  ],
+  "min_ess": 5.070056849575071,
+  "min_ess_parameter": "likelihood",
+  "max_psrf": 1.978708403718717,
+  "max_psrf_parameter": "likelihood",
+  "max_clade_diff": 1.0,
+  "asdsf_ge_0.1": 0.3284477894529887,
+  "n_clades_compared": 126,
+  "mcc_source_index": 8792,
+  "mcc_log_clade_credibility": -15.267059921743382,
+  "root_height_median": 5511.022468421488,
+  "rf": [
+    {
+      "reference": "nj_phase1",
+      "path": "results/language_tree/nj_tree.nwk",
+      "n_taxa": 59,
+      "splits_a": 56,
+      "splits_b": 56,
+      "shared": 30,
+      "rf": 52,
+      "rf_max": 112,
+      "rf_norm": 0.4642857142857143
+    }
+  ],
+  "prior_vs_posterior": {
+    "prior_log": "stage3a_C_sdollo_strict.log",
+    "n_params_compared": 10,
+    "treeheight": [
+      {
+        "parameter": "TreeHeight",
+        "prior_median": 3537.8936,
+        "prior_q025": 1559.515092,
+        "prior_q975": 5820.348644,
+        "post_median": 5511.022468,
+        "post_q025": 3965.333939,
+        "post_q975": 5980.188773,
+        "prior_width95": 4260.833552,
+        "post_width95": 2014.854834,
+        "width_shrinkage": 0.5271,
+        "interval_overlap": 0.4196
+      }
+    ]
+  },
+  "trace_audit": [
+    {
+      "chain_index": 1,
+      "chain_dir": "chain_seed101",
+      "max_sample": 20000000,
+      "burnin_cutoff_sample": 5000000,
+      "last_young_mode_sample_TH_lt_2500": 260000,
+      "margin_to_burnin_steps": 4740000,
+      "post_burnin_young_frac": 0.0,
+      "likelihood_q1_mean": -8743.82,
+      "likelihood_q2_mean": -8720.33,
+      "likelihood_q3_mean": -8706.9,
+      "likelihood_q4_mean": -8704.16
+    },
+    {
+      "chain_index": 2,
+      "chain_dir": "chain_seed102",
+      "max_sample": 20000000,
+      "burnin_cutoff_sample": 5000000,
+      "last_young_mode_sample_TH_lt_2500": 390000,
+      "margin_to_burnin_steps": 4610000,
+      "post_burnin_young_frac": 0.0,
+      "likelihood_q1_mean": -8710.85,
+      "likelihood_q2_mean": -8691.05,
+      "likelihood_q3_mean": -8691.06,
+      "likelihood_q4_mean": -8691.08
+    }
+  ],
+  "prereg_eval": {
+    "preregistration_version": "phase3_production_v2.3_2026-12-14",
+    "chain_length": 20000000,
+    "safety_factor": 1.5,
+    "raw_extrapolated_steps_for_ess200": 788945788.7114711,
+    "safe_extrapolated_steps_for_ess200": 1183418683.0672066,
+    "extrapolated_steps_pass": false,
+    "recommended_production_chain_length": null,
+    "core_max_clade_diff": 0.04826023196907081,
+    "core_clades_pass": true,
+    "repilot_psrf_threshold": 1.05,
+    "repilot_psrf_pass": false,
+    "production_psrf_threshold": 1.01,
+    "production_psrf_pass": false,
+    "width_shrinkage_threshold": 0.1,
+    "width_shrinkage_params": [
+      "deathRate.SDollo"
+    ],
+    "width_shrinkage_values": {
+      "deathRate.SDollo": 0.9619
+    },
+    "width_shrinkage_status": "PASS",
+    "width_shrinkage_pass": true,
+    "repilot_go": false,
+    "production_pass_core": false,
+    "dating_reference": {
+      "role": "REFERENCE_ONLY_NOT_A_GATE",
+      "treeheight_ci95_bp": [
+        3965.3339391065633,
+        5511.022468421488,
+        5980.188773231387
+      ],
+      "lower_bound_ref_bp": 1350.0,
+      "upper_bound_ref_bp": 5900.0,
+      "pinned_lower": false,
+      "pinned_upper": true,
+      "dating_interpretable_ref": false,
+      "treeheight_width_shrinkage": 0.5271,
+      "TH_ws_valid": false,
+      "TH_ws_note": "境界張り付きによる見かけの幅縮小のため無効 (TH_ws_valid=false)"
+    }
+  },
+  "pass": false,
+  "criteria": {
+    "min_ess": 200.0,
+    "max_psrf": 1.05,
+    "max_clade_diff": 0.1
+  }
+}

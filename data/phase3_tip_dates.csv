@@ -1,0 +1,3 @@
+Language_ID,lower_bp,upper_bp,basis,status
+OldJapanese,1200,1300,上代日本語 (奈良時代 710-794 年前後の文献語) の時代区分による幅。基準年 = 西暦2000年 (BP=2000-西暦),"確定 (Gemini 検証, 2026-12): 1200-1300 BP 維持。Source = Jodaigojiten1967;YasumotoHonda1978 (時代別国語大辞典 上代編 ほか)"
+MiddleJapanese,350,650,"leejaponic forms.csv の MiddleJapanese 208 語形の Source は全て Muromachijidaigo2001 (時代別国語大辞典 室町時代編, 三省堂 2001)。室町期 (おおむね西暦1336-1573年) を中心に西暦1350-1650年 = 650-350 BP。基準年 = 西暦2000年","確定 (Gemini 検証, 2026-12): 350-650 BP。平安期資料が混在する場合でも上限は 800 BP まで。sources.bib 上は平安期資料の混在なし"

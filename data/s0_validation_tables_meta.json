@@ -1,0 +1,13 @@
+{
+  "coordinates_file": "data/leejaponic_coordinates.csv",
+  "n_varieties": 59,
+  "n_cldf_coords": 9,
+  "n_proxy_coords": 50,
+  "wold_file": "data/leejaponic_wold_borrowing.csv",
+  "wold_source_url": "https://raw.githubusercontent.com/lexibank/wold/master/cldf/parameters.csv",
+  "wold_source_sha256": "c06348f803fc4d5a607d60e8d94d8dfe47d09afae11f623ea3083a5998251964",
+  "n_concepts": 210,
+  "n_wold_matched": 179,
+  "n_wold_unmatched": 31,
+  "n_classical_only_12": 12
+}

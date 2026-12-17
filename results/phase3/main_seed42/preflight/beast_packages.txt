@@ -1,0 +1,5 @@
+BEAST.base                | 2.7.7             | 2.7.8          |                                                                                       | BEAST base
+BEAST.app                 | 2.7.7             | 2.7.8          | BEAST.base                                                                            | BEAST base applications
+Babel                     | 0.4.2             | 0.4.2          | BEAST.base, BEASTLabs, BEAST.app                                                      | BABEL = BEAST analysis backing effective linguistics
+BDSKY                     | 1.5.1             | 1.5.1          | BEAST.app, BEAST.base                                                                 | birth death skyline - handles serially sampled tips, piecewise constant rate changes through time and sampled ancestors
+BEASTLabs                 | 2.0.3             | 2.0.3          | BEAST.app, BEAST.base                                                                 | BEAST utilities, such as Script, multi monophyletic constraints

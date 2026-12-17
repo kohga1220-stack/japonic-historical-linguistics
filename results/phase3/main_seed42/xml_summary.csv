@@ -1,0 +1,13 @@
+xml,stage,dataset,model,n_taxa,n_sites_lex,n_tipdated,tree_prior,bdsky_rho,bytes,sha256,n_sites_grambank
+stage3a_A_sdollo.xml,3A,A,sdollo,59,677,2,bdsky,0.25,60196,f9c119470a1d2cd5c6338d644c3994c956df397ac76624beb4a8a1c13e95589b,
+stage3a_A_ctmc.xml,3A,A,ctmc,59,677,2,bdsky,0.25,60427,73b83b681590796c50578eba0f84238f185bb73690312504e629b7d66be7e744,
+stage3a_B_sdollo.xml,3A,B,sdollo,59,659,2,bdsky,0.25,59134,4700660883a20537e47bbe411aee3f322959d44941ff6eaa60a501fe35edf737,
+stage3a_B_ctmc.xml,3A,B,ctmc,59,659,2,bdsky,0.25,59365,e340a308d8c36bcc37b89883f55192002aa0a14845873fefc952bf98fb615846,
+stage3a_C_sdollo.xml,3A,C,sdollo,59,677,2,bdsky,0.25,60196,e0a94055099ae6f0f5cbce42bbd4cdaffbf5a4bc51550c7c26f41464dd44bac4,
+stage3a_C_ctmc.xml,3A,C,ctmc,59,677,2,bdsky,0.25,60427,d2ab6625d25e8f602f2d6f24259e1418de4b5ce82f012012d15aec6a1f7fa18e,
+stage3b_3B_sdollo.xml,3B,3B,sdollo,9,447,0,gernhard08,,19353,fb5486fa849b50b51fe3fd29fe6fa00d46c67428bd6776401ec14cf5dc5aa739,189.0
+stage3b_3B_ctmc.xml,3B,3B,ctmc,9,447,0,gernhard08,,19534,3df25290b6ad894ffbbebcc364f1360b97af485f764ba2110a73147ee8006a3c,189.0
+stage3a_C_sdollo_rho0.1.xml,3A,C,sdollo,59,677,2,bdsky,0.1,60209,e2f3c3c252f44758e74d20091e68baf0dc27f83d99f9c2e3ae2e348a32d81cfb,
+stage3a_C_ctmc_rho0.1.xml,3A,C,ctmc,59,677,2,bdsky,0.1,60440,03f9a896ecaf8147138cad69540710f79575f087b9c5e4e2847a69d9f2cd2786,
+stage3a_C_sdollo_rho0.3.xml,3A,C,sdollo,59,677,2,bdsky,0.3,60209,2e1e1839aa3edcfc619dc0044a1aa94bb456eb51b19d8e468812cc9787b60ed0,
+stage3a_C_ctmc_rho0.3.xml,3A,C,ctmc,59,677,2,bdsky,0.3,60440,198d5d59459c77a3770ff6e2436cc8d6703e4363bada30d97b6527022d3d6415,

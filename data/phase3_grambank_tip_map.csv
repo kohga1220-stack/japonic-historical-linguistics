@@ -1,0 +1,11 @@
+grambank_glottocode,grambank_name,Language_ID,phase1_match_type,status,stage3b
+cent2126,Central Okinawan,Okinawa,descendant,第1フェーズ対応の採用,yes
+ikem1234,Ikema-Irabu,Ikema,ancestor,第1フェーズ対応の採用 (候補1変種のみ),yes
+irab1238,Irabu-Jima,Irafu,exact,第1フェーズ対応の採用,yes
+nucl1643,Japanese,Tokyo,ancestor,"確定 (Gemini 検証, 2026-12): Tokyo を代表として維持。本土46変種が nucl1643 に集約、標準語の記述が主",yes
+ogam1239,Ogami,Hirara,relative,第1フェーズ対応の採用,yes
+okin1246,Oki-No-Erabu,,none,Stage 3B から除外 (確定仕様 2026-12): leejaponic に該当変種なく語彙が全欠測となり rogue taxon 化の恐れ。旧方針 (GB_okin1246 として語彙全欠測で加える) は廃止,no
+sout2954,Southern Amami-Oshima,Naze,relative,第1フェーズ対応の採用,yes
+tara1319,Tarama-Minna,Tarama,exact,第1フェーズ対応の採用,yes
+yaey1239,Yaeyama,Ishigaki,ancestor,"確定 (Gemini 検証, 2026-12): Ishigaki を代表として維持 (候補 Hateruma/Ishigaki/Taketomi)",yes
+yona1241,Yonaguni,Yonaguni,exact,第1フェーズ対応の採用,yes

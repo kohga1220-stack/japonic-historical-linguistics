@@ -1,0 +1,6 @@
+xml,stage,dataset,model,clock,death_rate_prior,bdsky_prior_s,updown_bdsky,n_taxa,n_sites_lex,n_tipdated,tree_prior,bdsky_rho,bytes,sha256
+stage3a_A_sdollo_strict.xml,3A,A,sdollo,strict,lognormal,1.0,True,59,677,2,bdsky,0.25,59062,fbc334b9bbbeca4d4628ed9be9b7ac6f24435fa89c687dfed5ce41d76a7d95eb
+stage3a_C_sdollo_strict.xml,3A,C,sdollo,strict,lognormal,1.0,True,59,677,2,bdsky,0.25,59062,a4ce7fc1e8500d7f412a29ecc84e9cfa69440d7d3414541b4194ea19dd38e1d9
+stage3a_C_sdollo_strict_rho0.1.xml,3A,C,sdollo,strict,lognormal,1.0,True,59,677,2,bdsky,0.1,59075,6612e8f7c675347163aa5d8d62770b15150247fd2e899f1f156ee36c0fdf1657
+stage3a_C_sdollo_strict_rho0.3.xml,3A,C,sdollo,strict,lognormal,1.0,True,59,677,2,bdsky,0.3,59075,2c36d1d98613b1048b05fb8dc992b59fd0663235ce0380c1376ce30a9794ad1d
+stage3a_C_sdollo_ucld_reg.xml,3A,C,sdollo,ucld-reg,lognormal,1.0,True,59,677,2,bdsky,0.25,60346,7afb4358e271e09841b76bc11e121f36debe82c58e06a8ffa80789a29329eb61

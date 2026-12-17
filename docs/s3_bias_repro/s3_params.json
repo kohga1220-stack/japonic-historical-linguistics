@@ -1,0 +1,120 @@
+{
+ "scenarios": {
+  "T1": {
+   "truth_nwk": "truth_T1_ml500.nwk",
+   "truth_json": "truth_T1_ml500.json",
+   "ML": 500,
+   "alpha": 0.8,
+   "base_seed0": 300000
+  },
+  "T2": {
+   "truth_nwk": "truth_T2_ml750.nwk",
+   "truth_json": "truth_T2_ml750.json",
+   "ML": 750,
+   "alpha": 0.8,
+   "base_seed0": 310000
+  }
+ },
+ "conditions": {
+  "N0": {
+   "scenario": "T1",
+   "r": 0.00017,
+   "rho1": 0,
+   "rho2": 0,
+   "rho3": 0,
+   "lam": 0,
+   "kappa": 0,
+   "drop12": 0
+  },
+  "B1": {
+   "scenario": "T1",
+   "r": 0.00017,
+   "rho1": 0.517,
+   "rho2": 0,
+   "rho3": 0,
+   "lam": 0,
+   "kappa": 0,
+   "drop12": 0
+  },
+  "B2": {
+   "scenario": "T1",
+   "r": 0.00017,
+   "rho1": 0,
+   "rho2": 0.255,
+   "rho3": 0,
+   "lam": 0,
+   "kappa": 0,
+   "drop12": 0
+  },
+  "B3": {
+   "scenario": "T1",
+   "r": 0.00017,
+   "rho1": 0,
+   "rho2": 0,
+   "rho3": 0.526,
+   "lam": 0,
+   "kappa": 0,
+   "drop12": 0
+  },
+  "B4": {
+   "scenario": "T1",
+   "r": 0.00017,
+   "rho1": 0,
+   "rho2": 0,
+   "rho3": 0,
+   "lam": 0.033,
+   "kappa": 0,
+   "drop12": 0
+  },
+  "BA": {
+   "scenario": "T1",
+   "r": 0.00017,
+   "rho1": 0.517,
+   "rho2": 0.255,
+   "rho3": 0.526,
+   "lam": 0.033,
+   "kappa": 0,
+   "drop12": 0
+  },
+  "X12": {
+   "scenario": "T1",
+   "r": 0.00017,
+   "rho1": 0.517,
+   "rho2": 0.255,
+   "rho3": 0.526,
+   "lam": 0.033,
+   "kappa": 0,
+   "drop12": 1
+  },
+  "C4": {
+   "scenario": "T1",
+   "r": 0.00017,
+   "rho1": 0,
+   "rho2": 0,
+   "rho3": 0,
+   "lam": 0,
+   "kappa": 0.7,
+   "drop12": 0
+  },
+  "T2N0": {
+   "scenario": "T2",
+   "r": 0.00011,
+   "rho1": 0,
+   "rho2": 0,
+   "rho3": 0,
+   "lam": 0,
+   "kappa": 0,
+   "drop12": 0
+  },
+  "T2BA": {
+   "scenario": "T2",
+   "r": 0.00011,
+   "rho1": 0.852,
+   "rho2": 0.353,
+   "rho3": 0.583,
+   "lam": 0.05,
+   "kappa": 0,
+   "drop12": 0
+  }
+ }
+}

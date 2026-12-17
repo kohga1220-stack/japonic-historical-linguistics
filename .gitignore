@@ -1,7 +1,12 @@
 # 取得データ本体はリポジトリに含めない
 data/leejaponic/
 data/grambank/
+data/sealed/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 data/derived/
+.tools/
+results/discovery_s2/m1_c/runs/
+results/discovery_s3/pkg/
+results/discovery_s3/work/

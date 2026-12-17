@@ -1,0 +1,70 @@
+{
+  "exact_match_vs_judge_stageC": true,
+  "verdict_match_vs_judge_stageC": true,
+  "cells_match_vs_judge_stageC": true,
+  "K1_match_vs_judge_stageC": true,
+  "two_chain_match_vs_judge_stageC": true,
+  "stageA_cells_match_vs_judge_stageA": true,
+  "stageA_K1_match_vs_judge_stageA": true,
+  "stageA_two_chain_match_vs_judge_stageA": true,
+  "recalc_verdict": {
+    "overall_T1_M0": "否定",
+    "N0": {
+      "sis": "非再現",
+      "time": "非再現",
+      "K1": "中間"
+    },
+    "BA": {
+      "sis": "非再現",
+      "time": "非再現",
+      "K1": "中間"
+    },
+    "multimodal_flag": false,
+    "two_chain_pairs": 4,
+    "stage_A_next": "B を省き C の T2N0・T2BA だけ回す",
+    "secondary": {
+      "B1": {
+        "sis": "判定不能",
+        "time": "判定不能"
+      },
+      "B2": {
+        "sis": "判定不能",
+        "time": "判定不能"
+      },
+      "B3": {
+        "sis": "判定不能",
+        "time": "判定不能"
+      },
+      "B4": {
+        "sis": "判定不能",
+        "time": "判定不能"
+      },
+      "C4": {
+        "sis": "判定不能",
+        "time": "判定不能"
+      },
+      "X12": {
+        "sis": "判定不能",
+        "time": "判定不能"
+      },
+      "T2N0": {
+        "sis": "非再現",
+        "time": "非再現"
+      },
+      "T2BA": {
+        "sis": "非再現",
+        "time": "中間"
+      }
+    },
+    "M1": {
+      "N0": {
+        "sis": "非再現",
+        "time": "非再現"
+      },
+      "BA": {
+        "sis": "非再現",
+        "time": "中間"
+      }
+    }
+  }
+}

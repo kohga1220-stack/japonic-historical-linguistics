@@ -1,0 +1,31 @@
+{
+  "mode": "hybrid",
+  "stat_top": 0.01,
+  "min_segments": 3,
+  "min_strong": 2,
+  "score_cut": 0.8375119035299101,
+  "p90": {
+    "f1_corr_irregularity": 1.0,
+    "f2_cross_region_similarity": 1.0,
+    "f4_cogset_other_region_share": 0.82
+  },
+  "features": "data/derived/phase2/smoke_seed42/borrowing_features_all.tsv",
+  "features_sha256": "674c031eec38a442bb19f1fcad7a63297309e554d0081203402451eb9225ef5e",
+  "annotations": "なし (`results/phase2/annotated_borrowing_top100.csv` が無い → 照合済みゼロとして扱う)",
+  "n_forms": 11363,
+  "n_masked": 13,
+  "n_masked_annotation": 0,
+  "n_masked_statistical": 13,
+  "n_kept_by_annotation": 0,
+  "masked_by_language_top10": {
+    "Okinawa": 5,
+    "Hateruma": 2,
+    "Ishigaki": 1,
+    "Yonaguni": 1,
+    "Naze": 1,
+    "Kyoto": 1,
+    "Kochi": 1,
+    "Hyogo": 1
+  },
+  "n_cogsets_touched": 12
+}
