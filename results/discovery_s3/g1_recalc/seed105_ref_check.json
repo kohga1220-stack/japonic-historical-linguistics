@@ -1,0 +1,52 @@
+{
+  "source_files": [
+    "seed105_0-20000000.trees.gz.part1",
+    "seed105_0-20000000.trees.gz.part2"
+  ],
+  "burnin_fraction": 0.25,
+  "n_trees_total": 10001,
+  "n_trees_used": 7501,
+  "dating_policy": "NO_DATED_CLAIMS (diagnostic reference metrics only)",
+  "Root_height_diag": {
+    "median": 5507.57,
+    "hpd95": [
+      4273.58,
+      5999.98
+    ]
+  },
+  "OJ_tip_diag": {
+    "median": 1233.97,
+    "hpd95": [
+      1200.01,
+      1289.24
+    ]
+  },
+  "MJ_tip_diag": {
+    "median": 602.07,
+    "hpd95": [
+      455.63,
+      650.0
+    ]
+  },
+  "K2_TokyoKyoto_MRCA_diag": {
+    "median": 2512.03,
+    "hpd95": [
+      1912.58,
+      2965.51
+    ]
+  },
+  "K2_P_TK_younger_than_OJ": 0.0,
+  "K3_Hokkaido_parent_diag": {
+    "median": 313.42,
+    "hpd95": [
+      174.19,
+      465.45
+    ]
+  },
+  "K4_P_MJ_outside_M46_and_sister_OJ": 1.0,
+  "P_MJ_outside_M46": 1.0,
+  "P_OJ_outside_M46": 1.0,
+  "P_OJ_MJ_sister": 1.0,
+  "P_Ryukyuan10_monophyletic": 1.0,
+  "P_Mainland46_monophyletic": 0.8772
+}

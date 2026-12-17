@@ -1,0 +1,21 @@
+{
+  "start_utc": "2026-12-17T19:41:39Z",
+  "end_utc": "2026-12-17T19:41:52Z",
+  "hostname": "mikoMac-mini.local",
+  "arch": "arm64",
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "inputs_verified_count": 177,
+  "inputs_all_match": true,
+  "chains_recalculated": 84,
+  "beast_executed": false,
+  "sealed_nichiryuulex": "UNOPENED",
+  "dating_policy": "NO_DATED_CLAIMS",
+  "script_sha256": {
+    "eval_s3.py": "41170e783cc3f5a6c35643bb20b623529fd55554544d57ce0824dc2ddd44b263",
+    "s3tree.py": "90e5a5c37c7c3a8e801c4bf06f567e46b6411dd6f1618ad5f4ee9258722f5ece",
+    "s3_judge.py": "797623227884b10d4af4b0d0dabc1f26630bda50f6bff96373985e771a621173",
+    "g1_recalc_script.py": "0ebaa04b50d8da62262b95804e6e6bca782b2a67c770117deea9e5c736143dc3"
+  }
+}
