@@ -1,0 +1,85 @@
+{
+ "label": "S3_N0_r07_M0",
+ "n_log": 2001,
+ "n_trees_total": 2001,
+ "n_trees_used": 1501,
+ "last_state": 5000000,
+ "P_OJ_MJ_sister": 0.0,
+ "P_MJ_outside_M46": 0.8248,
+ "K4_P_MJ_outside_M46_and_sister_OJ": 0.0,
+ "P_OJ_outside_M46": 1.0,
+ "P_TK_younger_than_OJ": 1.0,
+ "OJ_tip": {
+  "median": 1238.1,
+  "hpd95": [
+   1200.0,
+   1291.5
+  ],
+  "truth": 1250,
+  "ratio_median_to_truth": 0.99
+ },
+ "MJ_tip": {
+  "median": 623.7,
+  "hpd95": [
+   550.3,
+   650.0
+  ],
+  "truth": 500,
+  "ratio_median_to_truth": 1.247
+ },
+ "TK_MRCA": {
+  "median": 568.8,
+  "hpd95": [
+   474.7,
+   697.8
+  ],
+  "truth": 415.4,
+  "ratio_median_to_truth": 1.369
+ },
+ "M46_crown": {
+  "median": 636.7,
+  "hpd95": [
+   542.1,
+   784.4
+  ],
+  "truth": 500,
+  "ratio_median_to_truth": 1.273
+ },
+ "root": {
+  "median": 2290.0,
+  "hpd95": [
+   1932.9,
+   2785.8
+  ],
+  "truth": 2200,
+  "ratio_median_to_truth": 1.041
+ },
+ "Hokkaido_parent": {
+  "median": 114.9,
+  "hpd95": [
+   63.7,
+   171.7
+  ],
+  "truth": 51.9,
+  "ratio_median_to_truth": 2.215
+ },
+ "Ryukyu_crown": {
+  "median": 1172.3,
+  "hpd95": [
+   925.0,
+   1492.1
+  ],
+  "truth": 1100,
+  "ratio_median_to_truth": 1.066
+ },
+ "ESS_likelihood": 1143.6,
+ "median_likelihood": -4737.79631818575,
+ "ESS_TreeHeight": 801.1,
+ "median_TreeHeight": 2290.036415795343,
+ "ESS_deathRate.SDollo": 634.6,
+ "median_deathRate.SDollo": 0.0001201955188204935,
+ "ESS_tree_TK_MRCA": 719.1,
+ "ESS_tree_OJ_tip": 1121.6,
+ "ESS_tree_MJ_tip": 1097.7,
+ "ESS_tree_M46_crown": 723.9
+}
