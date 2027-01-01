@@ -1,0 +1,81 @@
+{
+ "label": "NEG_T1",
+ "n_log": 4,
+ "n_trees_total": 4,
+ "n_trees_used": 3,
+ "last_state": 3000,
+ "P_OJ_MJ_sister": 0.0,
+ "P_MJ_outside_M46": 1.0,
+ "K4_P_MJ_outside_M46_and_sister_OJ": 0.0,
+ "P_OJ_outside_M46": 1.0,
+ "P_TK_younger_than_OJ": 1.0,
+ "OJ_tip": {
+  "median": 1250.0,
+  "hpd95": [
+   1250.0,
+   1250.0
+  ],
+  "truth": 1250,
+  "ratio_median_to_truth": 1.0
+ },
+ "MJ_tip": {
+  "median": 500.0,
+  "hpd95": [
+   500.0,
+   500.0
+  ],
+  "truth": 500,
+  "ratio_median_to_truth": 1.0
+ },
+ "TK_MRCA": {
+  "median": 415.4,
+  "hpd95": [
+   415.4,
+   415.4
+  ],
+  "truth": 415.4,
+  "ratio_median_to_truth": 1.0
+ },
+ "M46_crown": {
+  "median": 500.0,
+  "hpd95": [
+   500.0,
+   500.0
+  ],
+  "truth": 500,
+  "ratio_median_to_truth": 1.0
+ },
+ "root": {
+  "median": 2200.0,
+  "hpd95": [
+   2200.0,
+   2200.0
+  ],
+  "truth": 2200,
+  "ratio_median_to_truth": 1.0
+ },
+ "Hokkaido_parent": {
+  "median": 51.9,
+  "hpd95": [
+   51.9,
+   51.9
+  ],
+  "truth": 51.9,
+  "ratio_median_to_truth": 1.0
+ },
+ "Ryukyu_crown": {
+  "median": 1100.0,
+  "hpd95": [
+   1100.0,
+   1100.0
+  ],
+  "truth": 1100,
+  "ratio_median_to_truth": 1.0
+ },
+ "ESS_likelihood": NaN,
+ "median_likelihood": -1.0,
+ "ESS_tree_TK_MRCA": NaN,
+ "ESS_tree_OJ_tip": NaN,
+ "ESS_tree_MJ_tip": NaN,
+ "ESS_tree_M46_crown": NaN
+}
