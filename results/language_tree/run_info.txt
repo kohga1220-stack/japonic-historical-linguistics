@@ -1,0 +1,6 @@
+varieties: 59
+concepts: 210
+forms without cognate set: 0
+distance: 1 - shared cognate proportion over jointly attested concepts
+tree: Neighbor-Joining, midpoint-rooted
+bootstrap: 1000 replicates over concepts, seed=20261211

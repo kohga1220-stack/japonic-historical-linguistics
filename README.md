@@ -19,8 +19,12 @@
 
 ## 構成
 
-- `data/` 取得スクリプト（データ本体は含めない）
+- `data/` 取得スクリプトと外部マッピング表（データ本体は含めない）
+  - `fetch_leejaponic.py`, `fetch_grambank.py`: CLDF 取得（SHA256 を記録）
+  - `glottocode_corrections.csv`: Glottocode 修正表（原データは改変しない）
 - `scripts/` 前処理・解析スクリプト
+  - `build_language_tree.py`: 専門家同源判定による NJ 系統樹（第0フェーズ補足）
+  - `01_diagnose_glottocodes.py` / `02_lexstat_benchmark.py` / `03_error_analysis.py`: 第1フェーズ
 - `notebooks/` 探索用ノートブック
 - `results/` 解析結果（要約のみ）
 - `docs/` 設計メモ

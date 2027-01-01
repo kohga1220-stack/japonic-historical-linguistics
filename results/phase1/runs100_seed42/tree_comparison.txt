@@ -1,0 +1,4 @@
+lexstat@0.60: RF=66/112 (normalized 0.589), expert NJ splits recovered 23/56
+sca@0.50: RF=72/112 (normalized 0.643), expert NJ splits recovered 20/56
+edit-dist@0.80: RF=72/112 (normalized 0.643), expert NJ splits recovered 20/56
+turchin: RF=94/112 (normalized 0.839), expert NJ splits recovered 9/56
