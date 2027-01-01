@@ -1,0 +1,201 @@
+{
+ "N|main": {
+  "false_yes": 0.005,
+  "false_yes_by_combo": {
+   "(0, 0, 0)": 0.0,
+   "(0, 0, 1)": 0.0,
+   "(0, 1, 0)": 0.0,
+   "(0, 1, 1)": 0.02
+  },
+  "true_yes": 0.6225,
+  "true_yes_by_combo": {
+   "(1, 0, 0)": 0.39,
+   "(1, 0, 1)": 0.61,
+   "(1, 1, 0)": 0.71,
+   "(1, 1, 1)": 0.78
+  },
+  "true_no": 0.985,
+  "false_no": 0.2,
+  "robust_false_yes": {
+   "V1": 0.0,
+   "V2": 0.0025,
+   "V3": 0.0125,
+   "V4": 0.0075
+  },
+  "J1_false_yes": true,
+  "J2_true_yes": false,
+  "J3_true_no": true,
+  "J4_robust": true,
+  "passed": false
+ },
+ "N|weighted": {
+  "false_yes": 0.00625,
+  "false_yes_by_combo": {
+   "(0, 0, 0)": 0.0,
+   "(0, 0, 1)": 0.0,
+   "(0, 1, 0)": 0.0,
+   "(0, 1, 1)": 0.025
+  },
+  "true_yes": 0.61125,
+  "true_yes_by_combo": {
+   "(1, 0, 0)": 0.38,
+   "(1, 0, 1)": 0.595,
+   "(1, 1, 0)": 0.705,
+   "(1, 1, 1)": 0.765
+  },
+  "true_no": 0.98375,
+  "false_no": 0.19625,
+  "robust_false_yes": {
+   "V1": 0.0,
+   "V2": 0.0025,
+   "V3": 0.01,
+   "V4": 0.0075
+  },
+  "J1_false_yes": true,
+  "J2_true_yes": false,
+  "J3_true_no": true,
+  "J4_robust": true,
+  "passed": false
+ },
+ "N": {
+  "shortcut": 0.5375,
+  "weighted_required": false,
+  "passed": false
+ },
+ "H|main": {
+  "false_yes": 0.02125,
+  "false_yes_by_combo": {
+   "(0, 0, 0)": 0.0,
+   "(0, 0, 1)": 0.0,
+   "(1, 0, 0)": 0.04,
+   "(1, 0, 1)": 0.045
+  },
+  "true_yes": 0.255,
+  "true_yes_by_combo": {
+   "(0, 1, 0)": 0.155,
+   "(0, 1, 1)": 0.25,
+   "(1, 1, 0)": 0.29,
+   "(1, 1, 1)": 0.325
+  },
+  "true_no": 0.80875,
+  "false_no": 0.155,
+  "robust_false_yes": {
+   "V1": 0.0,
+   "V2": 0.0225,
+   "V3": 0.0425,
+   "V4": 0.02
+  },
+  "center_top2": 0.16125,
+  "J1_false_yes": true,
+  "J2_true_yes": false,
+  "J3_true_no": true,
+  "J4_robust": true,
+  "J5_center_top2": false,
+  "passed": false
+ },
+ "H|weighted": {
+  "false_yes": 0.02375,
+  "false_yes_by_combo": {
+   "(0, 0, 0)": 0.0,
+   "(0, 0, 1)": 0.0,
+   "(1, 0, 0)": 0.045,
+   "(1, 0, 1)": 0.05
+  },
+  "true_yes": 0.2525,
+  "true_yes_by_combo": {
+   "(0, 1, 0)": 0.15,
+   "(0, 1, 1)": 0.25,
+   "(1, 1, 0)": 0.295,
+   "(1, 1, 1)": 0.315
+  },
+  "true_no": 0.805,
+  "false_no": 0.165,
+  "robust_false_yes": {
+   "V1": 0.0,
+   "V2": 0.03,
+   "V3": 0.04,
+   "V4": 0.0175
+  },
+  "center_top2": 0.16125,
+  "J1_false_yes": true,
+  "J2_true_yes": false,
+  "J3_true_no": true,
+  "J4_robust": true,
+  "J5_center_top2": false,
+  "passed": false
+ },
+ "H": {
+  "shortcut": 0.49475,
+  "weighted_required": false,
+  "passed": false
+ },
+ "C|main": {
+  "false_yes": 0.035,
+  "false_yes_by_combo": {
+   "(0, 0, 0)": 0.0,
+   "(0, 1, 0)": 0.045,
+   "(1, 0, 0)": 0.015,
+   "(1, 1, 0)": 0.08
+  },
+  "true_yes": 0.1925,
+  "true_yes_by_combo": {
+   "(0, 0, 1)": 0.295,
+   "(0, 1, 1)": 0.14,
+   "(1, 0, 1)": 0.095,
+   "(1, 1, 1)": 0.24
+  },
+  "true_no": 0.4225,
+  "false_no": 0.12,
+  "robust_false_yes": {
+   "V1": 0.0325,
+   "V2": 0.0425,
+   "V3": 0.0725,
+   "V4": 0.065
+  },
+  "J1_false_yes": true,
+  "J2_true_yes": false,
+  "J3_true_no": false,
+  "J4_robust": true,
+  "passed": false
+ },
+ "C|weighted": {
+  "false_yes": 0.04875,
+  "false_yes_by_combo": {
+   "(0, 0, 0)": 0.0,
+   "(0, 1, 0)": 0.07,
+   "(1, 0, 0)": 0.03,
+   "(1, 1, 0)": 0.095
+  },
+  "true_yes": 0.245,
+  "true_yes_by_combo": {
+   "(0, 0, 1)": 0.37,
+   "(0, 1, 1)": 0.195,
+   "(1, 0, 1)": 0.12,
+   "(1, 1, 1)": 0.295
+  },
+  "true_no": 0.4125,
+  "false_no": 0.13,
+  "robust_false_yes": {
+   "V1": 0.035,
+   "V2": 0.05,
+   "V3": 0.0825,
+   "V4": 0.0775
+  },
+  "J1_false_yes": true,
+  "J2_true_yes": false,
+  "J3_true_no": false,
+  "J4_robust": true,
+  "passed": false
+ },
+ "C": {
+  "shortcut": 0.55275,
+  "weighted_required": false,
+  "passed": false
+ },
+ "hub_accuracy": {
+  "Tokyo": 0.8441247002398081,
+  "Kyoto": 0.825065274151436
+ },
+ "hub_named": true,
+ "stage1_pass": false
+}
