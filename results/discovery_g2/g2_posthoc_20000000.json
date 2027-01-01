@@ -1,0 +1,494 @@
+{
+ "steps": 20000000,
+ "ppc": [
+  {
+   "delta": {
+    "obs": 0.3863160312175751,
+    "sim_q025": 0.17296167612075805,
+    "sim_median": 0.21602578461170197,
+    "sim_q975": 0.26246767938137056,
+    "p": 1.0
+   },
+   "meandist": {
+    "obs": 0.21899962425231934,
+    "sim_q025": 0.47962541356682775,
+    "sim_median": 0.5269731283187866,
+    "sim_q975": 0.5786286234855652,
+    "p": 0.0
+   },
+   "singletons": {
+    "obs": 84,
+    "sim_q025": 173.0,
+    "sim_median": 192.0,
+    "sim_q975": 214.0,
+    "p": 0.0
+   }
+  },
+  {
+   "delta": {
+    "obs": 0.3863160312175751,
+    "sim_q025": 0.17260160744190217,
+    "sim_median": 0.21684814989566803,
+    "sim_q975": 0.26758861318230626,
+    "p": 1.0
+   },
+   "meandist": {
+    "obs": 0.21899962425231934,
+    "sim_q025": 0.47746999859809874,
+    "sim_median": 0.5269657969474792,
+    "sim_q975": 0.5873534694314002,
+    "p": 0.0
+   },
+   "singletons": {
+    "obs": 84,
+    "sim_q025": 172.0,
+    "sim_median": 193.0,
+    "sim_q975": 216.0,
+    "p": 0.0
+   }
+  },
+  {
+   "delta": {
+    "obs": 0.3863160312175751,
+    "sim_q025": 0.1747818525880575,
+    "sim_median": 0.21705783903598785,
+    "sim_q975": 0.2671528302133083,
+    "p": 1.0
+   },
+   "meandist": {
+    "obs": 0.21899962425231934,
+    "sim_q025": 0.48210989087820055,
+    "sim_median": 0.5284008681774139,
+    "sim_q975": 0.5799909710884095,
+    "p": 0.0
+   },
+   "singletons": {
+    "obs": 84,
+    "sim_q025": 173.0,
+    "sim_median": 193.0,
+    "sim_q975": 214.0,
+    "p": 0.0
+   }
+  },
+  {
+   "delta": {
+    "obs": 0.3863160312175751,
+    "sim_q025": 0.1824364073574543,
+    "sim_median": 0.21703779697418213,
+    "sim_q975": 0.2641749337315559,
+    "p": 1.0
+   },
+   "meandist": {
+    "obs": 0.21899962425231934,
+    "sim_q025": 0.4727614685893059,
+    "sim_median": 0.5265651047229767,
+    "sim_q975": 0.5776903286576272,
+    "p": 0.0
+   },
+   "singletons": {
+    "obs": 84,
+    "sim_q025": 173.0,
+    "sim_median": 193.0,
+    "sim_q975": 214.52499999999998,
+    "p": 0.0
+   }
+  }
+ ],
+ "loglik_mean": [
+  -5293.05,
+  -5292.58,
+  -5292.45,
+  -5294.63
+ ],
+ "loglik_max": [
+  -5275.86,
+  -5279.52,
+  -5277.0,
+  -5280.26
+ ],
+ "split_clades": [
+  {
+   "members": [
+    "Aichi",
+    "Gifu",
+    "Shimane",
+    "Shizuoka",
+    "Tottori"
+   ],
+   "freq": [
+    0.915,
+    0.989,
+    0.999,
+    0.041
+   ]
+  },
+  {
+   "members": [
+    "Shimane",
+    "Shizuoka",
+    "Tottori"
+   ],
+   "freq": [
+    0.917,
+    0.988,
+    0.995,
+    0.042
+   ]
+  },
+  {
+   "members": [
+    "Aichi",
+    "Gifu",
+    "Kyoto",
+    "Mie",
+    "Nara",
+    "Osaka",
+    "Shiga",
+    "Shimane",
+    "Shizuoka",
+    "Tottori",
+    "Wakayama"
+   ],
+   "freq": [
+    0.896,
+    0.973,
+    0.99,
+    0.04
+   ]
+  },
+  {
+   "members": [
+    "Nagano",
+    "Niigata"
+   ],
+   "freq": [
+    0.997,
+    1.0,
+    0.997,
+    0.106
+   ]
+  },
+  {
+   "members": [
+    "Nagano",
+    "Shizuoka"
+   ],
+   "freq": [
+    0,
+    0,
+    0,
+    0.89
+   ]
+  },
+  {
+   "members": [
+    "Akita",
+    "Aomori",
+    "Chiba",
+    "Fukui",
+    "Fukushima",
+    "Gunma",
+    "Hokkaido",
+    "Ibaraki",
+    "Ishikawa",
+    "Iwate",
+    "Kanagawa",
+    "Miyagi",
+    "Nagano",
+    "Niigata",
+    "Saitama",
+    "Tochigi",
+    "Tokyo",
+    "Toyama",
+    "Yamagata",
+    "Yamanashi"
+   ],
+   "freq": [
+    0.995,
+    0.994,
+    0.996,
+    0.106
+   ]
+  },
+  {
+   "members": [
+    "Aichi",
+    "Ehime",
+    "Fukuoka",
+    "Gifu",
+    "Hiroshima",
+    "Hyogo",
+    "Kagawa",
+    "Kagoshima",
+    "Kochi",
+    "Kumamoto",
+    "Kyoto",
+    "Mie",
+    "Miyazaki",
+    "Nagasaki",
+    "Nara",
+    "Oita",
+    "Okayama",
+    "Osaka",
+    "Saga",
+    "Shiga",
+    "Shimane",
+    "Shizuoka",
+    "Tokushima",
+    "Tottori",
+    "Wakayama",
+    "Yamaguchi"
+   ],
+   "freq": [
+    0.974,
+    0.974,
+    0.973,
+    0.104
+   ]
+  },
+  {
+   "members": [
+    "Shimane",
+    "Tottori",
+    "Yamaguchi"
+   ],
+   "freq": [
+    0.079,
+    0.009,
+    0,
+    0.872
+   ]
+  },
+  {
+   "members": [
+    "Ehime",
+    "Hyogo",
+    "Kagawa",
+    "Kochi",
+    "Okayama",
+    "Tokushima"
+   ],
+   "freq": [
+    0.069,
+    0.009,
+    0,
+    0.755
+   ]
+  },
+  {
+   "members": [
+    "Ehime",
+    "Kagawa",
+    "Kochi",
+    "Yamaguchi"
+   ],
+   "freq": [
+    0.48,
+    0.594,
+    0.645,
+    0.002
+   ]
+  },
+  {
+   "members": [
+    "Ehime",
+    "Fukuoka",
+    "Hiroshima",
+    "Kagawa",
+    "Kagoshima",
+    "Kochi",
+    "Kumamoto",
+    "Miyazaki",
+    "Nagasaki",
+    "Oita",
+    "Saga",
+    "Yamaguchi"
+   ],
+   "freq": [
+    0.477,
+    0.593,
+    0.637,
+    0.002
+   ]
+  },
+  {
+   "members": [
+    "Aichi",
+    "Gifu",
+    "Hyogo",
+    "Kyoto",
+    "Mie",
+    "Nara",
+    "Okayama",
+    "Osaka",
+    "Shiga",
+    "Shimane",
+    "Shizuoka",
+    "Tokushima",
+    "Tottori",
+    "Wakayama"
+   ],
+   "freq": [
+    0.477,
+    0.593,
+    0.637,
+    0.002
+   ]
+  },
+  {
+   "members": [
+    "Akita",
+    "Aomori",
+    "Chiba",
+    "Fukui",
+    "Fukushima",
+    "Gunma",
+    "Hokkaido",
+    "Ibaraki",
+    "Ishikawa",
+    "Iwate",
+    "Kanagawa",
+    "Miyagi",
+    "Nagano",
+    "Niigata",
+    "Saitama",
+    "Shizuoka",
+    "Tochigi",
+    "Tokyo",
+    "Toyama",
+    "Yamagata",
+    "Yamanashi"
+   ],
+   "freq": [
+    0,
+    0,
+    0,
+    0.555
+   ]
+  },
+  {
+   "members": [
+    "Fukui",
+    "Ishikawa",
+    "Nagano",
+    "Niigata",
+    "Toyama"
+   ],
+   "freq": [
+    0.6,
+    0.576,
+    0.673,
+    0.069
+   ]
+  },
+  {
+   "members": [
+    "Aichi",
+    "Ehime",
+    "Fukuoka",
+    "Gifu",
+    "Hiroshima",
+    "Hyogo",
+    "Kagawa",
+    "Kagoshima",
+    "Kochi",
+    "Kumamoto",
+    "Kyoto",
+    "Mie",
+    "Miyazaki",
+    "Nagasaki",
+    "Nara",
+    "Oita",
+    "Okayama",
+    "Osaka",
+    "Saga",
+    "Shiga",
+    "Shimane",
+    "Tokushima",
+    "Tottori",
+    "Wakayama",
+    "Yamaguchi"
+   ],
+   "freq": [
+    0,
+    0,
+    0,
+    0.548
+   ]
+  }
+ ],
+ "n_clades_sd_gt_0_1": 40,
+ "clades_ge_0_95_all": [
+  [
+   "Tokyo",
+   "Yamanashi"
+  ],
+  [
+   "Shimane",
+   "Tottori"
+  ],
+  [
+   "Hokkaido",
+   "Tokyo",
+   "Yamanashi"
+  ],
+  [
+   "Chiba",
+   "Kanagawa"
+  ],
+  [
+   "Kyoto",
+   "Osaka"
+  ],
+  [
+   "Akita",
+   "Aomori",
+   "Iwate",
+   "Miyagi",
+   "Yamagata"
+  ],
+  [
+   "Ehime",
+   "Kagawa"
+  ],
+  [
+   "Fukui",
+   "Ishikawa",
+   "Toyama"
+  ],
+  [
+   "Fukui",
+   "Ishikawa"
+  ],
+  [
+   "Hokkaido",
+   "Tochigi",
+   "Tokyo",
+   "Yamanashi"
+  ],
+  [
+   "Fukushima",
+   "Ibaraki"
+  ],
+  [
+   "Kagoshima",
+   "Kumamoto",
+   "Miyazaki",
+   "Oita"
+  ],
+  [
+   "Aichi",
+   "Gifu"
+  ],
+  [
+   "Gunma",
+   "Saitama"
+  ],
+  [
+   "Chiba",
+   "Gunma",
+   "Kanagawa",
+   "Saitama"
+  ]
+ ]
+}
